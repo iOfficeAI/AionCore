@@ -2,6 +2,8 @@ use super::*;
 use std::cell::Cell;
 use std::io::{Error as IoError, ErrorKind};
 
+const DARWIN_ARM64_SHA256: &str = "0be2ab2816a4fa02d1acff014a434f29f56d8d956f5af6a98b70ced6c5f4d201";
+
 fn write_file(path: &Path) {
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent).expect("create parent");
@@ -415,6 +417,7 @@ fn managed_runtime_official_source_uses_nodejs_org() {
         archive_ext: "tar.gz",
         runtime_key: "darwin-arm64",
         executable: "bin/node",
+        sha256: DARWIN_ARM64_SHA256,
     });
 
     assert_eq!(source.source, "nodejs.org");
@@ -422,7 +425,7 @@ fn managed_runtime_official_source_uses_nodejs_org() {
         source.url,
         "https://nodejs.org/dist/v24.11.0/node-v24.11.0-darwin-arm64.tar.gz"
     );
-    assert_eq!(source.sha256, None);
+    assert_eq!(source.sha256.as_deref(), Some(DARWIN_ARM64_SHA256));
 }
 
 #[test]
@@ -438,6 +441,7 @@ fn managed_node_contract_uses_runtime_key_and_exported_root() {
         archive_ext: "tar.gz",
         runtime_key: "darwin-arm64",
         executable: "bin/node",
+        sha256: DARWIN_ARM64_SHA256,
     };
 
     let contract = managed_node_contract_for_export_with_spec(&bundle_root, &exported, spec).expect("contract");
@@ -455,6 +459,17 @@ fn managed_runtime_checksum_verification_detects_mismatch() {
 
     let error = verify_archive_checksum(&path, "deadbeef").unwrap_err();
     assert!(error.to_string().contains("checksum mismatch"));
+}
+
+#[test]
+fn managed_runtime_checksum_verification_accepts_matching_digest() {
+    let tmp = tempfile::tempdir().unwrap();
+    let path = tmp.path().join("node.tar.gz");
+    std::fs::write(&path, b"not-node").unwrap();
+    let digest = hex::encode(Sha256::digest(b"not-node"));
+
+    verify_archive_checksum(&path, &digest).expect("matching digest");
+    verify_archive_checksum(&path, &digest.to_ascii_uppercase()).expect("digest comparison ignores case");
 }
 
 #[test]
@@ -537,6 +552,7 @@ async fn bundled_runtime_validation_failure_does_not_fallback_to_remote_download
             archive_ext: "tar.gz",
             runtime_key: "darwin-arm64",
             executable: "bin/node",
+            sha256: DARWIN_ARM64_SHA256,
         },
         None,
     )
