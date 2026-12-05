@@ -19,6 +19,7 @@ use super::types::{
     ResolvedNodeRuntime, ResolvedNodeSource,
 };
 
+// Bump together with the `PlatformSpec::sha256` values from nodejs.org/dist/v<version>/SHASUMS256.txt.
 const MANAGED_NODE_VERSION: &str = "24.11.0";
 const MANAGED_NODE_CONNECT_TIMEOUT: Duration = Duration::from_secs(20);
 const MANAGED_NODE_DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(600);
@@ -46,6 +47,7 @@ struct PlatformSpec {
     archive_ext: &'static str,
     runtime_key: &'static str,
     executable: &'static str,
+    sha256: &'static str,
 }
 
 impl PlatformSpec {
@@ -217,36 +219,42 @@ fn platform_spec() -> Result<PlatformSpec, NodeRuntimeError> {
             archive_ext: "tar.gz",
             runtime_key: "darwin-arm64",
             executable: "bin/node",
+            sha256: "0be2ab2816a4fa02d1acff014a434f29f56d8d956f5af6a98b70ced6c5f4d201",
         }),
         ("macos", "x86_64") => Ok(PlatformSpec {
             folder_suffix: "darwin-x64",
             archive_ext: "tar.gz",
             runtime_key: "darwin-x64",
             executable: "bin/node",
+            sha256: "3884671e87f46f773832d98a0a6cabcc5ec4f637084f0f3515b69e66ea27f2f1",
         }),
         ("linux", "aarch64") => Ok(PlatformSpec {
             folder_suffix: "linux-arm64",
             archive_ext: "tar.gz",
             runtime_key: "linux-arm64",
             executable: "bin/node",
+            sha256: "4786d00c4d259d3ff0b2328307f764ef3ced65f2d6e9502d433e68d66238509d",
         }),
         ("linux", "x86_64") => Ok(PlatformSpec {
             folder_suffix: "linux-x64",
             archive_ext: "tar.gz",
             runtime_key: "linux-x64",
             executable: "bin/node",
+            sha256: "b3c071cdf47aab867c3b2aa287257df12ec5d7c962bf922b32fd33226c4295fd",
         }),
         ("windows", "x86_64") => Ok(PlatformSpec {
             folder_suffix: "win-x64",
             archive_ext: "zip",
             runtime_key: "win32-x64",
             executable: "node.exe",
+            sha256: "1054540bce22b54ec7e50ebc078ec5d090700a77657607a58f6a64df21f49fdd",
         }),
         ("windows", "aarch64") => Ok(PlatformSpec {
             folder_suffix: "win-arm64",
             archive_ext: "zip",
             runtime_key: "win32-arm64",
             executable: "node.exe",
+            sha256: "12d3b1aa9696b7411e115a4fa2aef57f95560b5ee16bb62cd69843e535ec72be",
         }),
         (os, arch) => Err(NodeRuntimeError::unsupported_platform(format!(
             "managed node runtime unsupported on {os}/{arch}"
@@ -688,7 +696,7 @@ impl ManagedNodeDownloadSource {
     fn official(spec: PlatformSpec) -> Self {
         Self {
             url: spec.official_download_url(),
-            sha256: None,
+            sha256: Some(spec.sha256.to_owned()),
             source: "nodejs.org",
         }
     }
