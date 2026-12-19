@@ -41,7 +41,7 @@ use agent_client_protocol::{
 };
 use aionui_common::ErrorChain;
 use futures_util::{SinkExt, StreamExt, TryStreamExt};
-use tokio::process::{ChildStdin, ChildStdout};
+use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::sync::{broadcast, mpsc, oneshot};
 use tokio_util::codec::{FramedRead, FramedWrite, LinesCodec};
 use tracing::{debug, info, warn};
@@ -174,16 +174,20 @@ impl AcpProtocol {
     /// here because only the caller knows whether this launch still has to
     /// install its package — see [`crate::protocol::acp_init_budget`].
     #[allow(clippy::too_many_arguments)]
-    pub async fn connect(
-        stdin: ChildStdin,
-        stdout: ChildStdout,
+    pub async fn connect<W, R>(
+        stdin: W,
+        stdout: R,
         event_tx: broadcast::Sender<AgentStreamEvent>,
         permission_tx: mpsc::Sender<PermissionRequest>,
         notification_tx: mpsc::Sender<SessionNotification>,
         terminal_label: &str,
         terminal_cwd: Option<std::path::PathBuf>,
         init_budget: InitBudget,
-    ) -> Result<Self, AcpError> {
+    ) -> Result<Self, AcpError>
+    where
+        W: AsyncWrite + Send + 'static,
+        R: AsyncRead + Send + 'static,
+    {
         let alive = Arc::new(AtomicBool::new(true));
         let replay_suppression = Arc::new(AtomicBool::new(false));
         let terminal_registry = Arc::new(crate::terminal::TerminalRegistry::new(terminal_label, terminal_cwd));
@@ -607,9 +611,9 @@ impl Drop for ReplaySuppressionGuard<'_> {
 /// handlers, execute the initialize handshake, publish the connection
 /// handle, then park on the shutdown signal until [`AcpProtocol`] is dropped.
 #[allow(clippy::too_many_arguments)]
-async fn run_sdk_background(
-    stdin: ChildStdin,
-    stdout: ChildStdout,
+async fn run_sdk_background<W, R>(
+    stdin: W,
+    stdout: R,
     event_tx: broadcast::Sender<AgentStreamEvent>,
     permission_tx: mpsc::Sender<PermissionRequest>,
     notification_tx: mpsc::Sender<SessionNotification>,
@@ -619,7 +623,10 @@ async fn run_sdk_background(
     alive: Arc<AtomicBool>,
     replay_suppression: Arc<AtomicBool>,
     terminal_registry: Arc<crate::terminal::TerminalRegistry>,
-) {
+) where
+    W: AsyncWrite + Send + 'static,
+    R: AsyncRead + Send + 'static,
+{
     // Tolerant transport: intercept incoming lines *before* the SDK parses them
     // so CodeBuddy's non-standard dialect notifications (`session_end` /
     // `compact-maxtoken`) are absorbed into an internal signal instead of
@@ -730,8 +737,26 @@ async fn run_sdk_background(
             {
                 let registry = Arc::clone(&terminal_registry);
                 let event_tx = event_tx.clone();
-                async move |request: WaitForTerminalExitRequest, responder, _cx| {
-                    handle_terminal_wait(request, responder, &registry, &event_tx).await;
+                async move |request: WaitForTerminalExitRequest, responder, cx| {
+                    // `terminal/wait_for_exit` is unbounded by protocol design:
+                    // a command may run for minutes or forever. Awaiting it in
+                    // this callback would hold the SDK dispatch loop and block
+                    // every later terminal/output, terminal/kill, and
+                    // session/update message on the same connection. Move the
+                    // responder into connection-scoped work instead; the SDK
+                    // explicitly supports this pattern for long-running
+                    // requests.
+                    let wait_registry = Arc::clone(&registry);
+                    let wait_event_tx = event_tx.clone();
+                    if let Err(error) = cx.spawn(async move {
+                        handle_terminal_wait(request, responder, &wait_registry, &wait_event_tx).await;
+                        Ok(())
+                    }) {
+                        // If the SDK task channel is already closed, the
+                        // connection is going away and no wire response can
+                        // usefully be sent anymore.
+                        warn!(error = %error, "failed to spawn terminal/wait_for_exit handler");
+                    }
                     Ok(())
                 }
             },
@@ -960,16 +985,26 @@ async fn handle_terminal_wait(
     event_tx: &broadcast::Sender<AgentStreamEvent>,
 ) {
     let terminal_id = request.terminal_id.to_string();
-    match registry.wait_for_exit(&terminal_id).await {
-        Some(exit) => {
+    let cancellation = responder.cancellation();
+    let wait_result = cancellation
+        .run_until_cancelled(async {
+            Ok::<_, agent_client_protocol::Error>(registry.wait_for_exit(&terminal_id).await)
+        })
+        .await;
+
+    match wait_result {
+        Ok(Some(exit)) => {
             // Make sure the UI sees the terminal frame even if the poller
             // lost a race with process exit.
             emit_terminal_snapshot(registry, &terminal_id, event_tx).await;
             let response = WaitForTerminalExitResponse::new(wire_exit_status(exit));
             let _ = responder.respond(response);
         }
-        None => {
+        Ok(None) => {
             let _ = responder.respond_with_internal_error(format!("unknown terminal: {terminal_id}"));
+        }
+        Err(error) => {
+            let _ = responder.respond_with_error(error);
         }
     }
 }
@@ -1602,5 +1637,223 @@ mod tests {
         // fs stays undeclared in P1 (read service is P2).
         assert_eq!(v["clientCapabilities"]["fs"]["readTextFile"], serde_json::json!(false));
         assert_eq!(v["clientCapabilities"]["fs"]["writeTextFile"], serde_json::json!(false));
+    }
+
+    async fn write_wire_frame<W>(writer: &mut W, frame: serde_json::Value)
+    where
+        W: AsyncWrite + Unpin,
+    {
+        use tokio::io::AsyncWriteExt as _;
+
+        let mut bytes = serde_json::to_vec(&frame).expect("test frame serializes");
+        bytes.push(b'\n');
+        writer.write_all(&bytes).await.expect("test frame writes");
+        writer.flush().await.expect("test frame flushes");
+    }
+
+    async fn read_wire_frame<R>(reader: &mut tokio::io::BufReader<R>) -> serde_json::Value
+    where
+        R: AsyncRead + Unpin,
+    {
+        use tokio::io::AsyncBufReadExt as _;
+
+        let mut line = String::new();
+        let read = reader.read_line(&mut line).await.expect("test frame reads");
+        assert!(read > 0, "agent-side wire closed unexpectedly");
+        serde_json::from_str(&line).expect("test frame parses as JSON")
+    }
+
+    fn rpc_request(id: &str, method: &str, params: serde_json::Value) -> serde_json::Value {
+        serde_json::json!({
+            "jsonrpc": "2.0",
+            "id": id,
+            "method": method,
+            "params": params,
+        })
+    }
+
+    /// Scripted agent endpoint for the in-memory ACP connection test below.
+    /// It performs just enough of the wire protocol to exercise the client's
+    /// inbound terminal dispatch without depending on an external CLI.
+    async fn terminal_agent_script(agent_input: tokio::io::DuplexStream, agent_output: tokio::io::DuplexStream) {
+        let mut reader = tokio::io::BufReader::new(agent_input);
+        let mut writer = agent_output;
+
+        let initialize = read_wire_frame(&mut reader).await;
+        assert_eq!(initialize["method"], "initialize");
+        let initialize_result = serde_json::to_value(InitializeResponse::new(ProtocolVersion::LATEST))
+            .expect("initialize response serializes");
+        write_wire_frame(
+            &mut writer,
+            serde_json::json!({
+                "jsonrpc": "2.0",
+                "id": initialize["id"].clone(),
+                "result": initialize_result,
+            }),
+        )
+        .await;
+
+        write_wire_frame(
+            &mut writer,
+            rpc_request(
+                "terminal-create",
+                "terminal/create",
+                serde_json::json!({
+                    "sessionId": "sess-terminal-dispatch",
+                    "command": "sleep 30",
+                }),
+            ),
+        )
+        .await;
+        let create_response = read_wire_frame(&mut reader).await;
+        assert!(
+            create_response.get("error").is_none(),
+            "terminal/create must succeed: {create_response}"
+        );
+        let terminal_id = create_response["result"]["terminalId"]
+            .as_str()
+            .expect("terminal/create returns terminalId")
+            .to_string();
+
+        // The wait is intentionally followed immediately by another terminal
+        // request. If the wait handler itself awaits process exit in the SDK
+        // dispatch loop, this second request cannot even be read until the
+        // 30s command finishes.
+        write_wire_frame(
+            &mut writer,
+            rpc_request(
+                "terminal-wait",
+                "terminal/wait_for_exit",
+                serde_json::json!({
+                    "sessionId": "sess-terminal-dispatch",
+                    "terminalId": terminal_id,
+                }),
+            ),
+        )
+        .await;
+        write_wire_frame(
+            &mut writer,
+            rpc_request(
+                "terminal-output",
+                "terminal/output",
+                serde_json::json!({
+                    "sessionId": "sess-terminal-dispatch",
+                    "terminalId": terminal_id,
+                }),
+            ),
+        )
+        .await;
+
+        let output_response = tokio::time::timeout(std::time::Duration::from_secs(2), read_wire_frame(&mut reader))
+            .await
+            .expect("terminal/output must be dispatched while terminal/wait_for_exit is pending");
+        assert_eq!(output_response["id"], "terminal-output");
+        assert!(
+            output_response.get("result").is_some(),
+            "terminal/output must receive a successful response: {output_response}"
+        );
+
+        // A second pending wait exercises the cooperative cancellation path:
+        // once the wait is outside the dispatch loop, `$/cancel_request` can
+        // itself be dispatched and must settle only that one request.
+        write_wire_frame(
+            &mut writer,
+            rpc_request(
+                "terminal-wait-cancel",
+                "terminal/wait_for_exit",
+                serde_json::json!({
+                    "sessionId": "sess-terminal-dispatch",
+                    "terminalId": terminal_id,
+                }),
+            ),
+        )
+        .await;
+        write_wire_frame(
+            &mut writer,
+            serde_json::json!({
+                "jsonrpc": "2.0",
+                "method": "$/cancel_request",
+                "params": {"requestId": "terminal-wait-cancel"},
+            }),
+        )
+        .await;
+        let cancel_response = tokio::time::timeout(std::time::Duration::from_secs(2), read_wire_frame(&mut reader))
+            .await
+            .expect("cancelled terminal/wait_for_exit must be settled");
+        assert_eq!(cancel_response["id"], "terminal-wait-cancel");
+        assert_eq!(
+            cancel_response["error"]["code"], -32800,
+            "cancellation must use the JSON-RPC request-cancelled error: {cancel_response}"
+        );
+
+        write_wire_frame(
+            &mut writer,
+            rpc_request(
+                "terminal-kill",
+                "terminal/kill",
+                serde_json::json!({
+                    "sessionId": "sess-terminal-dispatch",
+                    "terminalId": terminal_id,
+                }),
+            ),
+        )
+        .await;
+
+        let mut saw_kill = false;
+        let mut wait_response = None;
+        for _ in 0..2 {
+            let frame = tokio::time::timeout(std::time::Duration::from_secs(2), read_wire_frame(&mut reader))
+                .await
+                .expect("kill and deferred wait responses must arrive");
+            match frame["id"].as_str() {
+                Some("terminal-kill") => {
+                    assert!(frame.get("result").is_some(), "terminal/kill failed: {frame}");
+                    saw_kill = true;
+                }
+                Some("terminal-wait") => {
+                    wait_response = Some(frame);
+                }
+                other => panic!("unexpected response id {other:?}: {frame}"),
+            }
+        }
+        assert!(saw_kill, "terminal/kill response missing");
+        let wait_response = wait_response.expect("deferred terminal/wait_for_exit response missing");
+        assert!(
+            wait_response.get("result").is_some(),
+            "terminal/wait_for_exit must still complete after the process exits: {wait_response}"
+        );
+    }
+
+    #[tokio::test]
+    async fn terminal_wait_for_exit_does_not_block_following_terminal_requests() {
+        // In-memory full-duplex wiring: data written to client_stdin is read
+        // by the scripted agent, and data written by that agent is read as
+        // client_stdout. This exercises the real SDK dispatch loop rather
+        // than a mock of the terminal registry.
+        let (client_stdin, agent_input) = tokio::io::duplex(64 * 1024);
+        let (agent_output, client_stdout) = tokio::io::duplex(64 * 1024);
+        let agent_task = tokio::spawn(terminal_agent_script(agent_input, agent_output));
+
+        let (event_tx, _) = broadcast::channel(16);
+        let (permission_tx, _) = mpsc::channel(1);
+        let (notification_tx, _) = mpsc::channel(1);
+        let protocol = AcpProtocol::connect(
+            client_stdin,
+            client_stdout,
+            event_tx,
+            permission_tx,
+            notification_tx,
+            "terminal-dispatch-test",
+            None,
+            InitBudget {
+                timeout: std::time::Duration::from_secs(2),
+                cold_start: false,
+            },
+        )
+        .await
+        .expect("in-memory ACP initialize succeeds");
+
+        agent_task.await.expect("scripted agent completes");
+        drop(protocol);
     }
 }
