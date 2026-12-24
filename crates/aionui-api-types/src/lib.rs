@@ -22,6 +22,7 @@ mod extension;
 mod file;
 mod lifecycle;
 mod mcp;
+mod mcp_apps;
 mod office;
 mod project;
 mod provider;
@@ -138,6 +139,10 @@ pub use mcp::{
     ImportMcpServerRequest, McpAuthMethod, McpConnectionTestErrorCode, McpConnectionTestResult, McpServerResponse,
     McpToolResponse, McpTransport, OAuthCheckStatusRequest, OAuthLoginRequest, OAuthLoginResponse, OAuthLogoutRequest,
     OAuthStatusResponse, TestMcpConnectionRequest, UpdateMcpServerRequest,
+};
+pub use mcp_apps::{
+    McpAppDescriptor, McpAppHostContext, McpAppResourceResponse, McpAppUiAction, McpAppsRpcEnvelope, McpAppsRpcError,
+    McpAppsRpcRequest, McpAppsRpcResponse, OpenMcpAppViewRequest, OpenMcpAppViewResponse,
 };
 pub use office::{
     CellCoord, CellRange, ConversionResultDto, ConversionTarget, DocumentConversionRequest, DocumentConversionResponse,

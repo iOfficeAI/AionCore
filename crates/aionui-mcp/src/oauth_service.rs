@@ -31,6 +31,12 @@ const DEFAULT_CLIENT_ID: &str = "aionui";
 /// Token expiry safety margin (refresh 5 minutes before expiration).
 const EXPIRY_MARGIN_MS: i64 = 5 * 60 * 1000;
 
+/// Upper bound for the per-`(user, server)` refresh locks.
+///
+/// Hit only by pathological callers; clearing the map costs at most one
+/// extra refresh because the DB remains the single source of truth.
+const MAX_REFRESH_LOCKS: usize = 256;
+
 // ---------------------------------------------------------------------------
 // Discovery response
 // ---------------------------------------------------------------------------
@@ -58,6 +64,12 @@ struct PendingLogin {
     redirect_url: String,
 }
 
+/// Pending login state keyed by `(user_id, oauth_state)`.
+type PendingLogins = Arc<Mutex<HashMap<(String, String), PendingLogin>>>;
+
+/// Refresh locks keyed by `(user_id, server_url)`.
+type RefreshLocks = Arc<Mutex<HashMap<(String, String), Arc<Mutex<()>>>>>;
+
 // ---------------------------------------------------------------------------
 // McpOAuthService
 // ---------------------------------------------------------------------------
@@ -71,7 +83,11 @@ pub struct McpOAuthService {
     token_repo: Arc<dyn IOAuthTokenRepository>,
     http_client: reqwest::Client,
     /// Mutex protecting pending login state by (user_id, oauth_state).
-    pending: Arc<Mutex<HashMap<(String, String), PendingLogin>>>,
+    pending: PendingLogins,
+    /// Per-`(user_id, server_url)` locks that serialize 401-triggered
+    /// refreshes.  Concurrent views share one refresh instead of racing N
+    /// refreshes against the token endpoint.
+    refresh_locks: RefreshLocks,
 }
 
 impl McpOAuthService {
@@ -80,6 +96,7 @@ impl McpOAuthService {
             token_repo,
             http_client,
             pending: Arc::new(Mutex::new(HashMap::new())),
+            refresh_locks: Arc::new(Mutex::new(HashMap::new())),
         }
     }
 
@@ -192,6 +209,50 @@ impl McpOAuthService {
         }
 
         Ok(Some(row.access_token))
+    }
+
+    /// Resolve the bearer token to retry with after the server answered 401.
+    ///
+    /// Serialized per `(user_id, server_url)`: a concurrent caller that
+    /// observed the same `stale_token` waits for the in-flight refresh and
+    /// then sees the rotated token instead of issuing a second refresh.
+    ///
+    /// Returns `None` when the server has no stored token (anonymous server),
+    /// so the caller can surface the original 401 without retrying.
+    pub async fn refresh_after_unauthorized(
+        &self,
+        user_id: &str,
+        server_url: &str,
+        stale_token: Option<&str>,
+    ) -> Result<Option<String>, McpError> {
+        let lock = self.refresh_lock(user_id, server_url).await;
+        let _guard = lock.lock().await;
+
+        let Some(row) = self.token_repo.get_by_url(user_id, server_url).await? else {
+            return Ok(None);
+        };
+        // Another task refreshed while this one waited for the lock.
+        if stale_token != Some(row.access_token.as_str()) {
+            return Ok(Some(row.access_token));
+        }
+        let Some(refresh_token) = row.refresh_token.as_deref() else {
+            return Err(McpError::OAuth(format!(
+                "access token for '{server_url}' was rejected and no refresh token is stored; re-authenticate the server"
+            )));
+        };
+        self.refresh_token(user_id, server_url, refresh_token).await.map(Some)
+    }
+
+    /// Get (creating on first use) the refresh lock for one `(user, server)`.
+    async fn refresh_lock(&self, user_id: &str, server_url: &str) -> Arc<Mutex<()>> {
+        let mut locks = self.refresh_locks.lock().await;
+        if locks.len() >= MAX_REFRESH_LOCKS {
+            locks.clear();
+        }
+        locks
+            .entry((user_id.to_owned(), server_url.to_owned()))
+            .or_insert_with(|| Arc::new(Mutex::new(())))
+            .clone()
     }
 
     // -----------------------------------------------------------------------
@@ -842,6 +903,45 @@ mod tests {
         }
     }
 
+    /// Token rotated after a concurrent 401 refresh: the stored access token
+    /// no longer matches the caller's stale one.
+    struct RotatedTokenRepo;
+
+    #[async_trait::async_trait]
+    impl IOAuthTokenRepository for RotatedTokenRepo {
+        async fn get_by_url(
+            &self,
+            _: &str,
+            _: &str,
+        ) -> Result<Option<aionui_db::models::OAuthTokenRow>, aionui_db::DbError> {
+            Ok(Some(aionui_db::models::OAuthTokenRow {
+                user_id: TEST_USER_ID.to_string(),
+                server_url: "https://example.com".to_string(),
+                access_token: "rotated_token".to_string(),
+                refresh_token: Some("refresh_token".to_string()),
+                token_type: "bearer".to_string(),
+                expires_at: None,
+                created_at: now_ms(),
+                updated_at: now_ms(),
+            }))
+        }
+
+        async fn upsert(
+            &self,
+            _: UpsertOAuthTokenParams<'_>,
+        ) -> Result<aionui_db::models::OAuthTokenRow, aionui_db::DbError> {
+            panic!("a rotated token must not trigger a second refresh");
+        }
+
+        async fn delete(&self, _: &str, _: &str) -> Result<(), aionui_db::DbError> {
+            Ok(())
+        }
+
+        async fn list_authenticated_urls(&self, _: &str) -> Result<Vec<String>, aionui_db::DbError> {
+            Ok(vec![])
+        }
+    }
+
     struct NoExpiryTokenRepo;
 
     #[async_trait::async_trait]
@@ -963,5 +1063,45 @@ mod tests {
         // Expired token with no refresh_token: returns the expired token as-is.
         let token = svc.get_token(TEST_USER_ID, "https://example.com").await.unwrap();
         assert_eq!(token.as_deref(), Some("expired_token"));
+    }
+
+    // -- refresh_after_unauthorized -----------------------------------------
+
+    #[tokio::test]
+    async fn refresh_after_unauthorized_returns_none_without_stored_token() {
+        // Anonymous server: the caller surfaces the 401 instead of retrying.
+        let svc = McpOAuthService::new(Arc::new(MockTokenRepo), reqwest::Client::new());
+        let token = svc
+            .refresh_after_unauthorized(TEST_USER_ID, "https://example.com", Some("stale"))
+            .await
+            .unwrap();
+        assert!(token.is_none());
+    }
+
+    #[tokio::test]
+    async fn refresh_after_unauthorized_sees_the_token_rotated_by_another_task() {
+        // The stored token no longer matches the one that got the 401, so a
+        // concurrent refresh already happened — do not hit the token endpoint
+        // again.  `RotatedTokenRepo` panics on upsert, so a second refresh
+        // would fail the test.
+        let svc = McpOAuthService::new(Arc::new(RotatedTokenRepo), reqwest::Client::new());
+        let token = svc
+            .refresh_after_unauthorized(TEST_USER_ID, "https://example.com", Some("stale_token"))
+            .await
+            .unwrap();
+        assert_eq!(token.as_deref(), Some("rotated_token"));
+    }
+
+    #[tokio::test]
+    async fn refresh_after_unauthorized_without_refresh_token_requires_relogin() {
+        // The stored token is the rejected one and cannot be renewed: the
+        // user has to log in again, which the error message must say.
+        let svc = McpOAuthService::new(Arc::new(ExpiredTokenRepo), reqwest::Client::new());
+        let error = svc
+            .refresh_after_unauthorized(TEST_USER_ID, "https://example.com", Some("expired_token"))
+            .await
+            .unwrap_err();
+        assert!(matches!(error, McpError::OAuth(_)), "got {error:?}");
+        assert!(error.to_string().contains("re-authenticate"), "{error}");
     }
 }

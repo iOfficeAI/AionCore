@@ -729,6 +729,7 @@ dependencies = [
  "axum",
  "dashmap",
  "dirs",
+ "futures-util",
  "oauth2",
  "open",
  "reqwest",
@@ -740,6 +741,7 @@ dependencies = [
  "toml 0.8.23",
  "tracing",
  "tracing-subscriber",
+ "uuid",
 ]
 
 [[package]]

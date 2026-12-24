@@ -206,10 +206,12 @@ fn tool_fields_preserved_through_conversion() {
         "required": ["path"]
     });
 
+    let meta = serde_json::json!({ "ui": { "resourceUri": "ui://demo/app.html" } });
     let tool = McpTool {
         name: "read_file".into(),
         description: Some("Read a file from disk".into()),
         input_schema: Some(schema.clone()),
+        meta: Some(meta.clone()),
     };
 
     // Domain -> API response
@@ -217,6 +219,7 @@ fn tool_fields_preserved_through_conversion() {
     assert_eq!(resp.name, "read_file");
     assert_eq!(resp.description.as_deref(), Some("Read a file from disk"));
     assert_eq!(resp.input_schema, Some(schema.clone()));
+    assert_eq!(resp.meta, Some(meta));
 
     // API response -> domain
     let back: McpTool = resp.into();

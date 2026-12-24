@@ -23,6 +23,11 @@ pub struct SystemSettingsResponse {
     /// schema's `NOT NULL DEFAULT 1`.
     #[serde(default = "enabled_by_default")]
     pub cross_session_message_enabled: bool,
+    /// MCP Apps host master switch. Positive wording, default on; disabling it
+    /// makes `/api/mcp/apps/*` answer 404 (the feature looks absent rather
+    /// than broken).
+    #[serde(default = "enabled_by_default")]
+    pub mcp_apps_enabled: bool,
 }
 
 fn enabled_by_default() -> bool {
@@ -38,6 +43,7 @@ impl Default for SystemSettingsResponse {
             command_queue_enabled: false,
             save_upload_to_workspace: false,
             cross_session_message_enabled: true,
+            mcp_apps_enabled: true,
         }
     }
 }
@@ -54,6 +60,7 @@ pub struct UpdateSettingsRequest {
     pub command_queue_enabled: Option<bool>,
     pub save_upload_to_workspace: Option<bool>,
     pub cross_session_message_enabled: Option<bool>,
+    pub mcp_apps_enabled: Option<bool>,
 }
 
 impl UpdateSettingsRequest {
@@ -65,6 +72,7 @@ impl UpdateSettingsRequest {
             && self.command_queue_enabled.is_none()
             && self.save_upload_to_workspace.is_none()
             && self.cross_session_message_enabled.is_none()
+            && self.mcp_apps_enabled.is_none()
     }
 }
 
@@ -203,6 +211,10 @@ mod tests {
             resp.cross_session_message_enabled,
             "a payload predating the field must read as ENABLED, matching the schema default"
         );
+        assert!(
+            resp.mcp_apps_enabled,
+            "a payload predating the field must read as ENABLED, matching the schema default"
+        );
     }
 
     #[test]
@@ -214,6 +226,7 @@ mod tests {
             command_queue_enabled: true,
             save_upload_to_workspace: true,
             cross_session_message_enabled: false,
+            mcp_apps_enabled: false,
         };
         let json = serde_json::to_string(&original).unwrap();
         let parsed: SystemSettingsResponse = serde_json::from_str(&json).unwrap();

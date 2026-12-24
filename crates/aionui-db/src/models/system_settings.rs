@@ -17,5 +17,8 @@ pub struct SystemSettings {
     /// 040), so "default on" is expressed by the schema rather than re-derived
     /// at every read site.
     pub cross_session_message_enabled: bool,
+    /// MCP Apps host master switch. `NOT NULL DEFAULT 1` (migration 045):
+    /// disabling it makes `/api/mcp/apps/*` answer 404.
+    pub mcp_apps_enabled: bool,
     pub updated_at: TimestampMs,
 }

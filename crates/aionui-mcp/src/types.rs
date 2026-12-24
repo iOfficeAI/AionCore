@@ -151,6 +151,12 @@ pub struct McpTool {
     pub name: String,
     pub description: Option<String>,
     pub input_schema: Option<serde_json::Value>,
+    /// Opaque `_meta` from `tools/list`, preserved verbatim.
+    ///
+    /// MCP Apps advertise their view via `_meta.ui.resourceUri` (modern) or
+    /// `_meta["ui/resourceUri"]` (legacy). Normalization happens in the apps
+    /// layer; this layer only stores the raw value.
+    pub meta: Option<serde_json::Value>,
 }
 
 impl From<McpToolResponse> for McpTool {
@@ -159,6 +165,7 @@ impl From<McpToolResponse> for McpTool {
             name: r.name,
             description: r.description,
             input_schema: r.input_schema,
+            meta: r.meta,
         }
     }
 }
@@ -169,6 +176,7 @@ impl From<McpTool> for McpToolResponse {
             name: t.name,
             description: t.description,
             input_schema: t.input_schema,
+            meta: t.meta,
         }
     }
 }
@@ -414,15 +422,18 @@ mod tests {
 
     #[test]
     fn tool_from_response() {
+        let meta = serde_json::json!({"ui": {"resourceUri": "ui://demo/app.html"}});
         let resp = McpToolResponse {
             name: "read_file".into(),
             description: Some("Read a file".into()),
             input_schema: Some(serde_json::json!({"type": "object"})),
+            meta: Some(meta.clone()),
         };
         let tool = McpTool::from(resp);
         assert_eq!(tool.name, "read_file");
         assert_eq!(tool.description.as_deref(), Some("Read a file"));
         assert!(tool.input_schema.is_some());
+        assert_eq!(tool.meta, Some(meta));
     }
 
     #[test]
@@ -431,10 +442,12 @@ mod tests {
             name: "write_file".into(),
             description: None,
             input_schema: None,
+            meta: None,
         };
         let resp = McpToolResponse::from(tool);
         assert_eq!(resp.name, "write_file");
         assert!(resp.description.is_none());
+        assert!(resp.meta.is_none());
     }
 
     // -- McpServer::from_row --------------------------------------------------
@@ -553,6 +566,7 @@ mod tests {
                 name: "read_file".into(),
                 description: None,
                 input_schema: None,
+                meta: None,
             }],
             last_test_status: McpServerStatus::Connected,
             last_connected: Some(1000),

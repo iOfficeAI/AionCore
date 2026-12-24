@@ -47,6 +47,12 @@ pub struct McpToolResponse {
     pub description: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub input_schema: Option<serde_json::Value>,
+    /// Opaque MCP tool metadata (`_meta`), preserved verbatim.
+    ///
+    /// MCP Apps advertise their view through `_meta.ui.resourceUri`; other
+    /// servers may use `_meta` for arbitrary purposes, so it is stored unparsed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meta: Option<serde_json::Value>,
 }
 
 // ---------------------------------------------------------------------------
@@ -475,6 +481,7 @@ mod tests {
                 name: "read_file".into(),
                 description: Some("Read a file".into()),
                 input_schema: None,
+                meta: None,
             }]),
             error: None,
             code: None,

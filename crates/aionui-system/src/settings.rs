@@ -38,6 +38,7 @@ impl SettingsService {
                 command_queue_enabled: s.command_queue_enabled,
                 save_upload_to_workspace: s.save_upload_to_workspace,
                 cross_session_message_enabled: s.cross_session_message_enabled,
+                mcp_apps_enabled: s.mcp_apps_enabled,
             }),
         )
     }
@@ -65,6 +66,7 @@ impl SettingsService {
         let cross_session_message_enabled = req
             .cross_session_message_enabled
             .unwrap_or(current.cross_session_message_enabled);
+        let mcp_apps_enabled = req.mcp_apps_enabled.unwrap_or(current.mcp_apps_enabled);
 
         let row = self
             .repo
@@ -76,6 +78,7 @@ impl SettingsService {
                 command_queue_enabled,
                 save_upload_to_workspace,
                 cross_session_message_enabled,
+                mcp_apps_enabled,
             )
             .await
             .map_err(|e| SystemError::Internal(format!("Failed to update settings: {e}")))?;
@@ -87,6 +90,7 @@ impl SettingsService {
             command_queue_enabled: row.command_queue_enabled,
             save_upload_to_workspace: row.save_upload_to_workspace,
             cross_session_message_enabled: row.cross_session_message_enabled,
+            mcp_apps_enabled: row.mcp_apps_enabled,
         })
     }
 }
@@ -275,6 +279,41 @@ mod tests {
         // field there would make the panic button silently do nothing.
         let request = UpdateSettingsRequest {
             cross_session_message_enabled: Some(false),
+            ..Default::default()
+        };
+        assert!(!request.is_empty());
+    }
+
+    // ── MCP Apps master switch (migration 045) ──────────────────────
+
+    #[tokio::test]
+    async fn mcp_apps_defaults_to_enabled() {
+        let svc = setup().await;
+        let settings = svc.get_settings(TEST_USER_ID).await.unwrap();
+        assert!(settings.mcp_apps_enabled);
+    }
+
+    #[tokio::test]
+    async fn mcp_apps_can_be_turned_off_and_survives_a_reread() {
+        let svc = setup().await;
+        svc.update_settings(
+            TEST_USER_ID,
+            UpdateSettingsRequest {
+                mcp_apps_enabled: Some(false),
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
+
+        let settings = svc.get_settings(TEST_USER_ID).await.unwrap();
+        assert!(!settings.mcp_apps_enabled);
+    }
+
+    #[tokio::test]
+    async fn turning_the_mcp_apps_toggle_off_is_not_an_empty_update() {
+        let request = UpdateSettingsRequest {
+            mcp_apps_enabled: Some(false),
             ..Default::default()
         };
         assert!(!request.is_empty());
