@@ -2704,6 +2704,7 @@ mod tests {
                 raw_output: None,
                 content: None,
                 locations: None,
+                ui: None,
             },
             meta: None,
         }))
@@ -2721,6 +2722,7 @@ mod tests {
                 raw_output: Some(json!("Exit code: 0\nSTDOUT:\nSTDERR:")),
                 content: None,
                 locations: None,
+                ui: None,
             },
             meta: None,
         }))
@@ -2800,6 +2802,7 @@ mod tests {
                 raw_output: None,
                 content: None,
                 locations: None,
+                ui: None,
             },
             meta: None,
         }))
@@ -2827,6 +2830,7 @@ mod tests {
                 })),
                 content: None,
                 locations: None,
+                ui: None,
             },
             meta: None,
         }))
