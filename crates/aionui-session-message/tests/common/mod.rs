@@ -405,7 +405,7 @@ impl Ctx {
 
     pub async fn disable_feature(&self, user_id: &str) {
         self.settings_repo
-            .upsert_settings(user_id, "en-US", true, false, false, false, false)
+            .upsert_settings(user_id, "en-US", true, false, false, false, false, true)
             .await
             .unwrap();
     }

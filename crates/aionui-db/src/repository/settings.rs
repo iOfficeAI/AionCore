@@ -28,5 +28,6 @@ pub trait ISettingsRepository: Send + Sync {
         command_queue_enabled: bool,
         save_upload_to_workspace: bool,
         cross_session_message_enabled: bool,
+        mcp_apps_enabled: bool,
     ) -> Result<SystemSettings, DbError>;
 }

@@ -1,6 +1,7 @@
 use agent_client_protocol::schema::v1::{
-    ContentBlock, PermissionOption, PermissionOptionKind as SdkPermissionOptionKind, RequestPermissionRequest,
-    SessionNotification, SessionUpdate, ToolCallContent as SdkToolCallContent, ToolCallLocation as SdkToolCallLocation,
+    ContentBlock, EmbeddedResource, EmbeddedResourceResource, PermissionOption,
+    PermissionOptionKind as SdkPermissionOptionKind, RequestPermissionRequest, SessionNotification, SessionUpdate,
+    ToolCallContent as SdkToolCallContent, ToolCallLocation as SdkToolCallLocation,
     ToolCallStatus as SdkToolCallStatus, ToolCallUpdate as SdkToolCallUpdate, ToolKind as SdkToolKind,
 };
 use tracing::debug;
@@ -13,7 +14,7 @@ use super::session_updates::{AvailableCommandsEventData, PlanEventData, Thinking
 use super::tool_call::{
     AcpToolCallContentItem, AcpToolCallEventData, AcpToolCallKind, AcpToolCallLocationItem,
     AcpToolCallSessionUpdateKind, AcpToolCallStatus, AcpToolCallTextBlock, AcpToolCallTextBlockType,
-    AcpToolCallUpdateData,
+    AcpToolCallUpdateData, McpAppRef,
 };
 use super::{AgentStreamEvent, TextEventData};
 
@@ -57,6 +58,7 @@ pub(crate) fn session_notification_to_events(notif: &SessionNotification) -> Vec
                     raw_output: None,
                     content: map_tool_call_content(&tc.content),
                     locations: map_tool_call_locations(&tc.locations),
+                    ui: extract_mcp_app_ref(tc.meta.as_ref(), tc.raw_output.as_ref()),
                 },
                 meta: tc.meta.clone(),
             }));
@@ -66,6 +68,7 @@ pub(crate) fn session_notification_to_events(notif: &SessionNotification) -> Vec
             let mut raw_output = sanitize_raw_output(tcu.fields.raw_output.clone());
             let status = normalize_tool_status(tcu.fields.status.as_ref(), raw_output.as_ref());
             normalize_raw_output_status(&mut raw_output, status.as_ref());
+            let ui = extract_mcp_app_ref(tcu.meta.as_ref(), raw_output.as_ref());
 
             events.push(AgentStreamEvent::AcpToolCall(AcpToolCallEventData {
                 session_id,
@@ -87,6 +90,7 @@ pub(crate) fn session_notification_to_events(notif: &SessionNotification) -> Vec
                         .locations
                         .as_ref()
                         .and_then(|locations| map_tool_call_locations(locations)),
+                    ui,
                 },
                 meta: tcu.meta.clone(),
             }));
@@ -355,6 +359,14 @@ fn map_tool_call_content(content: &[SdkToolCallContent]) -> Option<Vec<AcpToolCa
                         text: text.text.clone(),
                     },
                 }),
+                ContentBlock::ResourceLink(link) => Some(AcpToolCallContentItem::ResourceLink {
+                    uri: link.uri.clone(),
+                    name: link.name.clone(),
+                    mime_type: link.mime_type.clone(),
+                    description: link.description.clone(),
+                    meta: link.meta.clone().map(serde_json::Value::Object),
+                }),
+                ContentBlock::Resource(resource) => map_embedded_resource(resource),
                 _ => None,
             },
             SdkToolCallContent::Diff(diff) => Some(AcpToolCallContentItem::Diff {
@@ -370,6 +382,99 @@ fn map_tool_call_content(content: &[SdkToolCallContent]) -> Option<Vec<AcpToolCa
     if items.is_empty() { None } else { Some(items) }
 }
 
+/// Map an embedded resource block onto the wire item, keeping its payload and
+/// `_meta` (an MCP App may embed its `ui://` document here).
+fn map_embedded_resource(resource: &EmbeddedResource) -> Option<AcpToolCallContentItem> {
+    match &resource.resource {
+        EmbeddedResourceResource::TextResourceContents(text) => Some(AcpToolCallContentItem::Resource {
+            uri: text.uri.clone(),
+            mime_type: text.mime_type.clone(),
+            text: Some(text.text.clone()),
+            blob: None,
+            meta: text.meta.clone().map(serde_json::Value::Object),
+        }),
+        EmbeddedResourceResource::BlobResourceContents(blob) => Some(AcpToolCallContentItem::Resource {
+            uri: blob.uri.clone(),
+            mime_type: blob.mime_type.clone(),
+            text: None,
+            blob: Some(blob.blob.clone()),
+            meta: blob.meta.clone().map(serde_json::Value::Object),
+        }),
+        _ => None,
+    }
+}
+
+// ---------------------------------------------------------------------------
+// MCP App detection
+// ---------------------------------------------------------------------------
+
+/// Extract the MCP App binding for a tool call, if any.
+///
+/// The adapters used by P1 drop MCP tool `_meta`, so the only reliable
+/// signal is the namespaced tool name `mcp__<server>__<tool>` carried in
+/// `_meta.claudeCode.toolName`.  When an adapter does forward `_meta.ui`
+/// (modern) or `_meta["ui/resourceUri"]` (legacy), the resource URI is
+/// attached too; a `rawOutput` that embeds the MCP tool result's `_meta` is
+/// accepted as a last resort.
+fn extract_mcp_app_ref(
+    meta: Option<&agent_client_protocol::schema::v1::Meta>,
+    raw_output: Option<&serde_json::Value>,
+) -> Option<McpAppRef> {
+    let meta_value = meta.map(|meta| serde_json::Value::Object(meta.clone()));
+
+    let (server_name, tool_name) = meta_value
+        .as_ref()
+        .and_then(|meta| meta.pointer("/claudeCode/toolName"))
+        .and_then(serde_json::Value::as_str)
+        .and_then(parse_mcp_tool_name)?;
+
+    let resource_uri = meta_value
+        .as_ref()
+        .and_then(resource_uri_from_meta)
+        .or_else(|| raw_output.and_then(resource_uri_from_tool_result));
+
+    Some(McpAppRef {
+        server_name: Some(server_name),
+        tool_name,
+        resource_uri,
+        title: None,
+        meta: meta_value,
+    })
+}
+
+/// Parse Claude's MCP tool name convention `mcp__<server>__<tool>`.
+fn parse_mcp_tool_name(name: &str) -> Option<(String, String)> {
+    let rest = name.strip_prefix("mcp__")?;
+    let (server, tool) = rest.split_once("__")?;
+    if server.is_empty() || tool.is_empty() {
+        return None;
+    }
+    Some((server.to_owned(), tool.to_owned()))
+}
+
+/// Read `ui.resourceUri` (modern), `ui/resourceUri` (legacy), or
+/// `ui.resourceUri` (defensive) from a `_meta` object.
+fn resource_uri_from_meta(meta: &serde_json::Value) -> Option<String> {
+    meta.get("ui")
+        .and_then(|ui| ui.get("resourceUri"))
+        .and_then(serde_json::Value::as_str)
+        .or_else(|| meta.get("ui/resourceUri").and_then(serde_json::Value::as_str))
+        .or_else(|| meta.get("ui.resourceUri").and_then(serde_json::Value::as_str))
+        .map(str::to_owned)
+}
+
+/// Pull an app resource URI out of a serialized MCP tool result.
+///
+/// The adapter forwards `structuredContent` as a JSON string; a future
+/// adapter may forward the entire result (including `_meta`) instead.
+fn resource_uri_from_tool_result(raw_output: &serde_json::Value) -> Option<String> {
+    let parsed = match raw_output {
+        serde_json::Value::String(text) => serde_json::from_str::<serde_json::Value>(text).ok()?,
+        other => other.clone(),
+    };
+    resource_uri_from_meta(parsed.get("_meta")?)
+}
+
 fn map_tool_call_locations(locations: &[SdkToolCallLocation]) -> Option<Vec<AcpToolCallLocationItem>> {
     (!locations.is_empty()).then(|| {
         locations
@@ -379,4 +484,296 @@ fn map_tool_call_locations(locations: &[SdkToolCallLocation]) -> Option<Vec<AcpT
             })
             .collect()
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn notification(value: serde_json::Value) -> SessionNotification {
+        serde_json::from_value(value).expect("valid ACP notification")
+    }
+
+    fn tool_call_events(notification: &SessionNotification) -> Vec<AcpToolCallEventData> {
+        session_notification_to_events(notification)
+            .into_iter()
+            .filter_map(|event| match event {
+                AgentStreamEvent::AcpToolCall(data) => Some(data),
+                _ => None,
+            })
+            .collect()
+    }
+
+    // -- Tool name parsing -------------------------------------------------
+
+    #[test]
+    fn mcp_tool_name_parses_server_and_tool() {
+        assert_eq!(
+            parse_mcp_tool_name("mcp__mock-app__render_demo"),
+            Some(("mock-app".to_owned(), "render_demo".to_owned()))
+        );
+        assert_eq!(
+            parse_mcp_tool_name("mcp__server__nested_tool"),
+            Some(("server".to_owned(), "nested_tool".to_owned()))
+        );
+    }
+
+    #[test]
+    fn non_mcp_tool_names_are_rejected() {
+        assert_eq!(parse_mcp_tool_name("Read"), None);
+        assert_eq!(parse_mcp_tool_name("mcp__"), None);
+        assert_eq!(parse_mcp_tool_name("mcp__server"), None);
+        assert_eq!(parse_mcp_tool_name("mcp____tool"), None);
+        assert_eq!(parse_mcp_tool_name(""), None);
+    }
+
+    // -- ui extraction -----------------------------------------------------
+
+    #[test]
+    fn tool_call_emits_ui_ref_from_claude_meta() {
+        let events = tool_call_events(&notification(json!({
+            "sessionId": "session-1",
+            "update": {
+                "sessionUpdate": "tool_call",
+                "toolCallId": "call-1",
+                "title": "mock-app: render_demo",
+                "kind": "other",
+                "status": "pending",
+                "rawInput": {},
+                "content": [],
+                "_meta": { "claudeCode": { "toolName": "mcp__mock-app__render_demo" } }
+            }
+        })));
+
+        let ui = events[0]
+            .update
+            .ui
+            .as_ref()
+            .expect("tool call should carry the app ref");
+        assert_eq!(ui.server_name.as_deref(), Some("mock-app"));
+        assert_eq!(ui.tool_name, "render_demo");
+        assert!(ui.resource_uri.is_none(), "P1 adapters drop _meta.ui");
+        assert_eq!(
+            ui.meta.as_ref().unwrap()["claudeCode"]["toolName"],
+            "mcp__mock-app__render_demo"
+        );
+    }
+
+    #[test]
+    fn non_mcp_tool_call_has_no_ui_ref() {
+        let events = tool_call_events(&notification(json!({
+            "sessionId": "session-1",
+            "update": {
+                "sessionUpdate": "tool_call",
+                "toolCallId": "call-1",
+                "title": "Read",
+                "kind": "read",
+                "status": "pending",
+                "content": []
+            }
+        })));
+        assert!(events[0].update.ui.is_none());
+    }
+
+    #[test]
+    fn modern_ui_meta_is_attached() {
+        let events = tool_call_events(&notification(json!({
+            "sessionId": "session-1",
+            "update": {
+                "sessionUpdate": "tool_call",
+                "toolCallId": "call-1",
+                "title": "render",
+                "kind": "other",
+                "status": "pending",
+                "content": [],
+                "_meta": {
+                    "claudeCode": { "toolName": "mcp__demo__render" },
+                    "ui": { "resourceUri": "ui://demo/app.html" }
+                }
+            }
+        })));
+        assert_eq!(
+            events[0].update.ui.as_ref().unwrap().resource_uri.as_deref(),
+            Some("ui://demo/app.html")
+        );
+    }
+
+    #[test]
+    fn legacy_ui_resource_uri_is_attached() {
+        let events = tool_call_events(&notification(json!({
+            "sessionId": "session-1",
+            "update": {
+                "sessionUpdate": "tool_call",
+                "toolCallId": "call-1",
+                "title": "render",
+                "kind": "other",
+                "status": "pending",
+                "content": [],
+                "_meta": {
+                    "claudeCode": { "toolName": "mcp__demo__render" },
+                    "ui/resourceUri": "ui://demo/app.html"
+                }
+            }
+        })));
+        assert_eq!(
+            events[0].update.ui.as_ref().unwrap().resource_uri.as_deref(),
+            Some("ui://demo/app.html")
+        );
+    }
+
+    #[test]
+    fn tool_result_meta_resource_uri_is_attached() {
+        let events = tool_call_events(&notification(json!({
+            "sessionId": "session-1",
+            "update": {
+                "sessionUpdate": "tool_call_update",
+                "toolCallId": "call-1",
+                "status": "completed",
+                "rawOutput": "{\"_meta\":{\"ui\":{\"resourceUri\":\"ui://demo/app.html\"}}}",
+                "_meta": { "claudeCode": { "toolName": "mcp__demo__render" } }
+            }
+        })));
+        assert_eq!(
+            events[0].update.ui.as_ref().unwrap().resource_uri.as_deref(),
+            Some("ui://demo/app.html")
+        );
+    }
+
+    #[test]
+    fn tool_result_without_meta_has_no_resource_uri() {
+        let events = tool_call_events(&notification(json!({
+            "sessionId": "session-1",
+            "update": {
+                "sessionUpdate": "tool_call_update",
+                "toolCallId": "call-1",
+                "status": "completed",
+                "rawOutput": "{\"ok\":true}",
+                "_meta": { "claudeCode": { "toolName": "mcp__demo__render" } }
+            }
+        })));
+        let ui = events[0].update.ui.as_ref().unwrap();
+        assert_eq!(ui.tool_name, "render");
+        assert!(ui.resource_uri.is_none());
+    }
+
+    // -- resource content items -------------------------------------------
+
+    #[test]
+    fn resource_link_content_is_mapped() {
+        let content: Vec<SdkToolCallContent> = serde_json::from_value(json!([{
+            "type": "content",
+            "content": {
+                "type": "resource_link",
+                "uri": "ui://demo/app.html",
+                "name": "demo",
+                "mimeType": "text/html;profile=mcp-app",
+                "_meta": { "ui": { "domain": "demo.example.com" } }
+            }
+        }]))
+        .unwrap();
+
+        match &map_tool_call_content(&content).unwrap()[0] {
+            AcpToolCallContentItem::ResourceLink {
+                uri,
+                name,
+                mime_type,
+                meta,
+                ..
+            } => {
+                assert_eq!(uri, "ui://demo/app.html");
+                assert_eq!(name, "demo");
+                assert_eq!(mime_type.as_deref(), Some("text/html;profile=mcp-app"));
+                assert_eq!(meta.as_ref().unwrap()["ui"]["domain"], "demo.example.com");
+            }
+            other => panic!("expected ResourceLink, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn embedded_text_resource_is_mapped() {
+        let content: Vec<SdkToolCallContent> = serde_json::from_value(json!([{
+            "type": "content",
+            "content": {
+                "type": "resource",
+                "resource": {
+                    "text": "<html></html>",
+                    "uri": "ui://demo/app.html",
+                    "mimeType": "text/html;profile=mcp-app"
+                }
+            }
+        }]))
+        .unwrap();
+
+        match &map_tool_call_content(&content).unwrap()[0] {
+            AcpToolCallContentItem::Resource {
+                uri,
+                mime_type,
+                text,
+                blob,
+                ..
+            } => {
+                assert_eq!(uri, "ui://demo/app.html");
+                assert_eq!(mime_type.as_deref(), Some("text/html;profile=mcp-app"));
+                assert_eq!(text.as_deref(), Some("<html></html>"));
+                assert!(blob.is_none());
+            }
+            other => panic!("expected Resource, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn embedded_blob_resource_is_mapped() {
+        let content: Vec<SdkToolCallContent> = serde_json::from_value(json!([{
+            "type": "content",
+            "content": {
+                "type": "resource",
+                "resource": {
+                    "blob": "aGVsbG8=",
+                    "uri": "ui://demo/icon.png",
+                    "mimeType": "image/png"
+                }
+            }
+        }]))
+        .unwrap();
+
+        match &map_tool_call_content(&content).unwrap()[0] {
+            AcpToolCallContentItem::Resource { text, blob, .. } => {
+                assert!(text.is_none());
+                assert_eq!(blob.as_deref(), Some("aGVsbG8="));
+            }
+            other => panic!("expected Resource, got {other:?}"),
+        }
+    }
+
+    // -- captured adapter evidence ----------------------------------------
+
+    #[test]
+    fn captured_mcp_app_events_carry_ui_ref() {
+        let raw = include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/mcp_apps/acp_events_capture.json"
+        ));
+        let notifications: Vec<SessionNotification> = serde_json::from_str(raw).expect("valid capture");
+        assert_eq!(notifications.len(), 22, "capture was taken on 2026-12-21");
+
+        let mut with_ui = Vec::new();
+        for notification in &notifications {
+            for event in tool_call_events(notification) {
+                if let Some(ui) = event.update.ui {
+                    with_ui.push(ui);
+                }
+            }
+        }
+
+        // The capture has one `tool_call`, two `tool_call_update`s (an
+        // intermediate toolResponse frame and the terminal one), and every
+        // frame repeats `_meta.claudeCode.toolName`.
+        assert_eq!(with_ui.len(), 3, "every MCP tool frame carries the app ref");
+        for ui in &with_ui {
+            assert_eq!(ui.server_name.as_deref(), Some("mock-app"));
+            assert_eq!(ui.tool_name, "render_demo");
+            assert!(ui.resource_uri.is_none(), "the adapter drops _meta.ui");
+        }
+    }
 }

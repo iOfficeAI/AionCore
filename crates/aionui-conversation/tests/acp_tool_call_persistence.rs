@@ -66,6 +66,7 @@ async fn run_acp_tool_call_update_without_insert_creates_placeholder() {
             raw_output: Some(json!("done")),
             content: None,
             locations: None,
+            ui: None,
         },
         meta: None,
     }))
@@ -145,6 +146,7 @@ async fn run_acp_tool_call_late_initial_event_merges_with_update_placeholder() {
             raw_output: Some(json!("exit 0")),
             content: None,
             locations: None,
+            ui: None,
         },
         meta: None,
     }))
@@ -161,6 +163,7 @@ async fn run_acp_tool_call_late_initial_event_merges_with_update_placeholder() {
             raw_output: None,
             content: None,
             locations: None,
+            ui: None,
         },
         meta: None,
     }))

@@ -1,0 +1,2035 @@
+[
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "available_commands_update",
+      "availableCommands": [
+        {
+          "name": "agent-audit-log",
+          "description": "Lightweight operational audit logging for AI assistants, agent workspaces, and personal automation systems. Use when you need a structured way to record high-value actions such as installs, config changes, updates, repository operations, external publishing, secret injection, deletions, export-safety checks, and follow-up risks. Also use when designing or improving an audit trail with JSONL logs, risk levels, target indexes, human summaries, and open-item tracking. (user)",
+          "input": null
+        },
+        {
+          "name": "knowledge",
+          "description": "Unified knowledge capture and retrieval for URLs, video/article/paper extracts, social posts, and agent research outputs. Use when saving anything worth re-finding later, summarizing external content, tracking sourced claims, or answering \"where did we store that?\" questions. (user)",
+          "input": null
+        },
+        {
+          "name": "agent-trend-dashboard",
+          "description": "Execute a full-dimension deep trend scan for AI Agent applications across 5 layers (code, product, user, strategy, social) with 12 parallel sub-agents, leveraging Kimi WebBridge for login-required data sources, perform cross-layer correlation analysis, identify 6-8 core trends with multi-layer evidence, provide 8 actionable indie developer direction suggestions, and generate a self-contained dark-themed responsive HTML dashboard. Use when the user asks for AI Agent trend analysis, market scanning, competitive landscape, or wants an \"agent trend dashboard\" or \"trend report\" with visual output. (user)",
+          "input": null
+        },
+        {
+          "name": "ascii-to-html-diagram",
+          "description": "Convert ASCII art diagrams into clean, visually polished HTML diagrams rendered inline or as downloadable files. Use this skill whenever the user pastes or uploads ASCII diagrams, box-drawing characters, flowcharts, architecture diagrams, sequence diagrams, network topologies, tree structures, or any text-based visual layout — even if they only say \"make this look better\", \"render this diagram\", \"convert this to HTML\", \"visualize this\", or \"turn this into a proper diagram\". Trigger even when the user pastes a block of text that looks like a diagram without explicitly asking for conversion. Always use this skill for ASCII art → HTML/visual output tasks. (user)",
+          "input": null
+        },
+        {
+          "name": "baoyu-design",
+          "description": "Create or edit visual design artifacts as self-contained HTML: UI mockups, interactive prototypes, wireframes, landing pages, dashboards, app screens, slide decks, print documents, résumés, animations, 3D objects, diagrams, fliers, HTML email, and visual research reports. Also author reusable design systems, UI kits, brand tokens, and component libraries, or export slide-structured decks made with this skill to PPTX. Use only when the task actually creates or edits a visual deliverable, even if the user does not say \"design\". Architecture or protocol analysis, rendering-engine or Rust/WASM/backend implementation, and technical Markdown do not trigger it by themselves. In a larger task, load it when visual creation or editing begins. (user)",
+          "input": null
+        },
+        {
+          "name": "cc-connect-mgmt",
+          "description": "Use when managing local cc-connect on Windows — installing, upgrading, starting/stopping/restarting the daemon, editing config.toml, diagnosing \"another instance running\" or black console window popups, or re-patching after reinstall (user)",
+          "input": null
+        },
+        {
+          "name": "claude-dashboard",
+          "description": "Use this for a local, data-backed dashboard, metrics page, KPI tracker, scorecard, data visualization or recurring report that opens in the bundled live editor: a page or scroll story of charts, numbers and tables over datasets (a CSV/TSV/JSON file the user has, or data you gather and attach), with a Sources panel that shows where every number comes from. Read it when creating, filling, refreshing or revising one. You write the datasets, then the page as plain HTML, into the dashboard's own store with this skill's script. Not for a static HTML mockup or a picture of a dashboard: that is the baoyu-design skill. (user)",
+          "input": null
+        },
+        {
+          "name": "claude-design",
+          "description": "Make and revise designs in the Design (canvas) artifact format (project/canvas.json plus one .dc.html Design Component file per artboard) as local files, then open them in a local canvas editor where the user can view the artboards side by side, retype copy and adjust tweaks. Use when the user asks for an editable canvas of artboards in this format, names claude-design or the Design (canvas) type, or wants to revise a folder that holds project/canvas.json. A one-off HTML prototype or design exploration outside this format is baoyu-design's. (user)",
+          "input": null
+        },
+        {
+          "name": "claude-design-system",
+          "description": "Create and revise design systems in the Design System artifact format (project/design-system.json, tokens.json, a README brand book, component previews, fonts and asset groups) as local files, then open them in a local design-system page where the user can browse and edit tokens, type, components and assets. Use when the user asks for a design system or brand kit in this format, built from a code repository, a design tool or scratch, names claude-design-system or the Design System type, or wants to revise a folder that holds project/design-system.json. claude-slides and claude-design install these systems. A free-form HTML style guide, UI kit or token page is baoyu-design's. (user)",
+          "input": null
+        },
+        {
+          "name": "claude-slides",
+          "description": "Make and revise slide decks in the Slides artifact format (project/deck.json plus one HTML file per slide) as local files, then open them in a local slide editor where the user can present, retype, drag, and export PDF, HTML or PowerPoint. Use when the user asks for an editable slide deck or presentation in this format, names claude-slides or the Slides type, or wants to revise a folder that holds project/deck.json. A one-off single-file HTML deck or prototype is baoyu-design's. (user)",
+          "input": null
+        },
+        {
+          "name": "clawdhub",
+          "description": "Use the ClawdHub CLI to search, install, update, and publish agent skills from clawdhub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish new/updated skill folders with the npm-installed clawdhub CLI. (user)",
+          "input": null
+        },
+        {
+          "name": "context-optimizer",
+          "description": "Advanced context management with auto-compaction and dynamic context optimization for DeepSeek's 64k context window. Features intelligent compaction (merging, summarizing, extracting), query-aware relevance scoring, and hierarchical memory system with context archive. Logs optimization events to chat. (user)",
+          "input": null
+        },
+        {
+          "name": "dataviz",
+          "description": "Use this skill whenever you are about to create ANY chart, graph, plot, dashboard, or data visualization, in ANY output medium (HTML/React artifact, inline SVG, matplotlib/plotly/d3/Recharts, PNG). Read it BEFORE writing the first line of chart code, choosing chart colors, building a stat tile / KPI row, or laying out a dashboard. Teaches a design-system-agnostic method - form heuristic, color formula with a runnable validator, mark specs, interaction rules. Default palette in references/palette.md. (user)",
+          "input": null
+        },
+        {
+          "name": "digital-employee-builder",
+          "description": "把「一堆散落查询」变成「一个能答对、能拒答、能验收」的确定性数字员工。适用于高频、有标准答案、1–3 步可查的事实型追问（是什么/在哪/哪个/多少/有没有），不适用于因果型推理。产出：catalog 单一事实源（每条写清「回答什么 / 不回答什么」）+ agent 单次选择 + 代码裁决（存在性 / 状态 / 参数 / 边界）+ 只读执行器 + 测 agent 的评测集（答错率 / 误拒率 / 一致性）+ 自包含评审视图。当用户说「做个数字员工」「让 Agent 稳定回答事实型追问」「把知识库/查询笔记变成可验收的问答」；想给已有问答 Agent 补 catalog / 评测集 / 评审视图；想评估「这个场景该不该做成确定性流水线」；或想把这套「可行性门 + 四阶段窄→深→闭环→复制」方法论迁移到新企业/新项目时使用。 (user)",
+          "input": null
+        },
+        {
+          "name": "document-wiki",
+          "description": "Generate professional Chinese knowledge base Wiki documents for software projects. Use when user requests \"generate documentation\", \"create knowledge base\", \"make wiki\", \"write project docs\", or needs comprehensive documentation including architecture, API reference, data models, and use cases. Outputs structured Markdown files ready for Word conversion. (user)",
+          "input": null
+        },
+        {
+          "name": "e2e-testing-patterns",
+          "description": "Build reliable, fast E2E test suites with Playwright and Cypress. Critical user journey coverage, flaky test elimination, CI/CD integration. (user)",
+          "input": null
+        },
+        {
+          "name": "find-skills",
+          "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill. (user)",
+          "input": null
+        },
+        {
+          "name": "fireworks-tech-graph",
+          "description": "Use when the user wants to create any technical diagram - architecture, data flow, flowchart, sequence, agent/memory, or concept map - and export as SVG+PNG. Trigger on: \"画图\" \"帮我画\" \"生成图\" \"做个图\" \"架构图\" \"流程图\" \"可视化一下\" \"出图\" \"generate diagram\" \"draw diagram\" \"visualize\" or any system/flow description the user wants illustrated. (user)",
+          "input": null
+        },
+        {
+          "name": "flow-viz-add-card",
+          "description": "为 OpenStack 流程可视化知识库(flow-viz)新增一个\"教学卡片场景\"——一个 mermaid 时序图 + 一组 6 块教学卡(发生了什么/命令/谁参与/易错/日志/文档)。当用户说\"给 flow-viz 加场景\"\"新增教学卡片\"\"接入 mermaid 流程图\"\"往流程可视化加一个排障/教学流程\",或要在 flow-viz 仓库(viewer/public/data/*.mermaid + viewer/src/App.jsx 的 DIAGRAMS 注册表)里新增可视化流程时使用。外部 agent 调此 skill 即可完成新增,无需了解 viewer 内部结构。 (user)",
+          "input": null
+        },
+        {
+          "name": "git-commit-log-logger",
+          "description": "Git Commit Log 规范化检查与生成 (user)",
+          "input": null
+        },
+        {
+          "name": "grok-pattern-helper",
+          "description": "Grok pattern construction, debugging, and optimization for log parsing. Use when users need to (1) write or fix Grok patterns for Logstash/Elasticsearch/Beidou, (2) match OpenStack/Nova/Cinder/Glance log formats, (3) debug Grok pattern mismatches, (4) convert log samples to Grok patterns. (user)",
+          "input": null
+        },
+        {
+          "name": "knowledge-system-builder",
+          "description": "引导式构建『知识驱动的确定性 Agent 体系』——把一个高频、有 SOP、结果可校验的领域知识，按五平面（知识/能力/执行/调度 + 横切治理）落地成可复现、带证据、可验收的知识系统。提供每平面『就绪检查』(plane_check)、『强校验 lint 门』(lint_knowledge) 两个度量器(只度量不生成)，以及『A 平面骨架 init』(scaffold：规范+目录+MOC+catalog+git 门，枚举可配；真 0→1 是先接通执行面 C——见 plane-C-onboarding)。Use when: 要为某领域（运维/客服/财务/研发…）搭知识库+ Agent 体系；要评估现有知识系统『每个平面缺什么、就绪度多少』；要把一套散落文档/查询沉淀成 Obsidian(md 真源)+ incident-kb(SQLite 检索) 的双存储体系；或迁移新项目(薄启动)/老项目(绞杀者)。不用于一键生成空架构(禁止一次铺满空目录)、也不用于因果推理类(那走 ReAct 编排)。 (user)",
+          "input": null
+        },
+        {
+          "name": "gws-docs",
+          "description": "Read and write Google Docs. (user)",
+          "input": null
+        },
+        {
+          "name": "ksyun-secure-coding",
+          "description": "Secure coding skill that makes generated code and configuration secure by default. Use whenever writing, creating, modifying, refactoring, or implementing code or configuration in any language — Java/Spring Boot, Python, Go, JavaScript/TypeScript, PHP, C, Next.js — even when the user never mentions security, because secrets management, strong password hashing, server-side authorization, parameterized queries, safe deserialization, and SSRF/path-traversal prevention must be built in at generation time. Applies trust-boundary judgment so legitimate patterns (mock test tokens, MD5 for cache keys or file dedup, fully hardcoded CI commands) are not blocked. Not for standalone security audits, vulnerability scanning, or penetration testing; skip for pure documentation, planning, translation, or Q&A without code output. (user)",
+          "input": null
+        },
+        {
+          "name": "OIDC统一登录认证",
+          "description": "一键对接金山云 OIDC 统一身份认证。自动生成登录、回调、登出、会话管理全套代码，支持 Go（Gin/net/http）、Java（Spring Boot）、Python（FastAPI/Flask）。当用户提到\"OIDC对接\"、\"统一身份认证\"、\"SSO登录\"、\"OIDC接入\"、\"单点登录\"时触发。 (user)",
+          "input": null
+        },
+        {
+          "name": "skill-ly-006",
+          "description": "test (user)",
+          "input": null
+        },
+        {
+          "name": "locust-test-generator",
+          "description": "Locust 压测脚本生成器 — 从测试场景描述生成可运行的 Locust 性能压测脚本。\n供刑部使用，支持限流并发测试、API性能压测等场景。 (user)",
+          "input": null
+        },
+        {
+          "name": "mcp-apps-migration",
+          "description": "把一个「自带 agent/LLM 推理 + 自带 GUI」的 app，改造成「零 LLM 的 MCP 内核 + MCP Apps 沙箱 iframe + PostgreSQL 状态」。当用户说「把这个应用改造成 MCP App」「剥离 agent 层，推理交给 Claude Desktop / 豆包 / WorkBuddy」「把 GUI 迁移到 MCP 宿主 iframe」「让宿主渲染我的界面」「统一成 MCP 工具 + ui:// 资源」「一份实现跨多个图形宿主」，或要评估/设计/实施「App → MCP 内核」的架构迁移时使用。产出：确定性的 Tools/Resources/Prompts + 单文件 View + 状态 schema + 三端宿主接入配方。 (user)",
+          "input": null
+        },
+        {
+          "name": "media-use",
+          "description": "Agent Media OS, the single skill for every media need in a HyperFrames project. Resolve BGM, SFX, image, icon, brand logo, voice, color grade, or LUT into a frozen local file or paste-ready block + ledger record (one verb, `resolve`); generate via TTS / music / image models when the catalog misses; produce voiceover, transcription, captions, and background removal through one shared audio engine; operate on media (cut / reframe / transform); and reuse assets across projects. Keeps search noise on disk, hands the agent one path or block. Use for any audio, image, icon, logo, voiceover, caption, color-grading, or media-asset need. (user)",
+          "input": null
+        },
+        {
+          "name": "mermaid-to-image",
+          "description": "Mermaid 图表生成器 (user)",
+          "input": null
+        },
+        {
+          "name": "obsidian-cli",
+          "description": "Skill for the official Obsidian CLI (v1.12+). Complete vault automation including files, daily notes, search, tasks, tags, properties, links, bookmarks, bases, templates, themes, plugins, sync, publish, workspaces, and developer tools. (user)",
+          "input": null
+        },
+        {
+          "name": "okr-generator",
+          "description": "Generate structured, well-formatted OKR (Objectives and Key Results) plans as interactive visual widgets. Use this skill whenever the user wants to create, draft, or visualize OKRs — including when they say \"帮我生成OKR\", \"写一份OKR\", \"制定OKR\", \"把我的任务整理成OKR\", or provides a list of tasks/goals and wants them formatted as OKR. Also trigger when the user uploads or pastes OKR-style content and asks to generate their own version. Always use this skill for any OKR-related request, even if phrased casually. (user)",
+          "input": null
+        },
+        {
+          "name": "tavily-search",
+          "description": "Web search via Tavily API (alternative to Brave). Use when the user asks to search the web / look up sources / find links and Brave web_search is unavailable or undesired. Returns a small set of relevant results (title, url, snippet) and can optionally include short answer summaries. (user)",
+          "input": null
+        },
+        {
+          "name": "preset-generator",
+          "description": "Automatically research a tech domain, discover information sources (WeChat, YouTube, GitHub, Twitter, Reddit, RSS), generate a tech-news-digest preset JSON, test it, and iterate. Use when user says \"create preset for X\", \"add a new domain\", \"research sources for X\", or when scheduled daily preset creation runs. Can check existing presets to avoid conflicts. (user)",
+          "input": null
+        },
+        {
+          "name": "release-skills",
+          "description": "Universal release workflow. Auto-detects version files and changelogs. Supports Node.js, Python, Rust, Claude Plugin, GitHub Releases, annotated tags, historical release backfill, and generic projects. Use when user says \"release\", \"发布\", \"new version\", \"bump version\", \"push\", \"推送\", \"release notes\", \"GitHub Release\", or \"回填 Release\". (user)",
+          "input": null
+        },
+        {
+          "name": "self-improving-agent",
+          "description": "--- (user)",
+          "input": null
+        },
+        {
+          "name": "server-diagnosis",
+          "description": "研发环境服务器诊断工具。使用 openstack-deploy MCP 工具诊断 OpenStack 服务和系统资源问题。当用户提到\"排查服务器\"、\"诊断节点\"、\"检查服务状态\"、\"内存/磁盘/CPU问题\"、\"服务器故障\"、\"健康检查\"、\"OpenStack 服务异常\"时触发此 skill。 (user)",
+          "input": null
+        },
+        {
+          "name": "skill-creator",
+          "description": "--- (user)",
+          "input": null
+        },
+        {
+          "name": "skill-vetter",
+          "description": "Security-first skill vetting for AI agents. Use before installing any skill from ClawdHub, GitHub, or other sources. Checks for red flags, permission scope, and suspicious patterns. (user)",
+          "input": null
+        },
+        {
+          "name": "speech-writer",
+          "description": "生成可直接上台的完整中文演讲稿，效果直逼真人，无需二次修改。适用于技术分享、团队内训、产品介绍、方法论传播等场景。\n当用户说以下任意一种时，立刻使用此 SKILL： - \"帮我写演讲稿 / 讲稿 / 分享稿\" - \"我要做一个分享 / 汇报 / 演讲\" - \"把这份 PPT / 文档 / 内容变成可以讲的稿子\" - \"我要上台讲，帮我准备\" - \"写一个不用改稿直接用的讲稿\" - 用户上传了 PPT、MD、大纲等素材并提到演讲/分享\n此 SKILL 的核心价值：输出的演讲稿带有完整的舞台指令（停顿、走位、语速变化）， 融合 MKBHD / Ali Abdaal / Kurzgesagt / 3Blue1Brown 等优秀创作者的风格技巧， 不是\"写出来读的文章\"，而是\"说出来听的语言\"。 (user)",
+          "input": null
+        },
+        {
+          "name": "summarize-pro",
+          "description": "When user asks to summarize text, articles, documents, meetings, emails, YouTube transcripts, books, PDFs, reports, conversations, or any long content. Also handles bullet points, key takeaways, action items, TL;DR, ELI5, executive summaries, chapter summaries, comparison summaries, translation summaries, thread summaries, and custom-length summaries. 20-feature AI summarizer with multiple formats, languages, and export options. All processing happens locally — NO external API calls, NO network requests, NO data sent to any server. (user)",
+          "input": null
+        },
+        {
+          "name": "tech-proposal-generator",
+          "description": "根据用户提供的设计思路、文档链接或对话上下文，自动生成符合公司规范的完整技术方案文档（Markdown 格式）。当用户说\"帮我写技术方案\"、\"生成技术方案\"、\"按技术方案模板输出\"、\"整理成技术方案\"、\"写个设计文档\"，或上传了技术方案模板文件时，必须使用此 Skill。即使用户只给出了粗略的设计思路或对话记录，也应主动触发此 Skill，梳理并补全所有章节内容，最终输出可直接使用的 Markdown 文件。 (user)",
+          "input": null
+        },
+        {
+          "name": "todo-manager",
+          "description": "Manage the user's personal task list via the `todo` CLI. Use this skill whenever the user mentions tasks, to-dos, things to do, pending work, or asks you to add/list/complete/update/delete tasks — even casually (\"帮我记一下\", \"还有哪些事没做\", \"把这个加到待办\"). Also use it proactively when a multi-step effort surfaces in conversation that clearly should outlive the current session: for 交接/专项/handover/跨会话项目, create ONE master task whose --desc carries 需求背景+已完成+当前进展+待完成+锚点footer(项目路径/关联memory/参考资料), updated in place rather than spawning sub-tasks. Do NOT use for one-off reminders that belong in a calendar. (user)",
+          "input": null
+        },
+        {
+          "name": "weekly-report-gen",
+          "description": "生成「云主机平台方向周报」内容。用户提供金山文档(KDocs, 365.kdocs.cn/l/xxx)周报链接并要求生成周报/写周报/整理本周进展/周报内容/出周报时触发——即使用户只贴个链接说\"帮我写周报\"也要用。流程: 读链接拿上周周报结构(项目花名册/负责人/里程碑) → 跑 `todo list` 拿当前任务 → 把任务映射到周报 4 板块(线上问题/研发月度重点工作/研发常规工作/上线安排) → 终端输出周报 markdown。不要用于其他团队格式的周报。 (user)",
+          "input": null
+        },
+        {
+          "name": "diagnose-review",
+          "description": "排查完成后,执行两步:先复盘,再沉淀。分步输出,不要合并。 (user)",
+          "input": null
+        },
+        {
+          "name": "generate-docs",
+          "description": "请为这个项目生成完整的知识库： (user)",
+          "input": null
+        },
+        {
+          "name": "retrospect",
+          "description": "根据会话记录，复盘本会话遇到的问题/故障，按下表回答。每个问题一行（或一块），逐列填写： (user)",
+          "input": null
+        },
+        {
+          "name": "save-diagnosis",
+          "description": "排查已完成,现在把排查方法沉淀到知识库。不要出复盘表格,只做沉淀。 (user)",
+          "input": null
+        },
+        {
+          "name": "session-retro",
+          "description": "从 history.jsonl 抽取单项目单 session 的原始提示词 timeline,并生成可粘回原 session 的复盘提示词。参数 `$ARGUMENTS` = history.j... (user)",
+          "input": null
+        },
+        {
+          "name": "deep-research",
+          "description": "Deep research harness — fan-out web searches, fetch sources, adversarially verify claims, synthesize a cited report. (dynamic workflow)",
+          "input": null
+        },
+        {
+          "name": "hivemind-pg:login",
+          "description": "(hivemind-pg) Log in to Hivemind and select your organization",
+          "input": null
+        },
+        {
+          "name": "hivemind-pg:update",
+          "description": "(hivemind-pg) Update the Hivemind plugin to the latest version",
+          "input": null
+        },
+        {
+          "name": "wiki-ingest",
+          "description": "(llm-wiki) Ingest a source file from raw/ into the LLM Wiki — read, discuss, write summary page, update cross-references across 5-15 pages, regenerate index, append to log. Usage /wiki-ingest <path-to-source>",
+          "input": null
+        },
+        {
+          "name": "wiki-init",
+          "description": "(llm-wiki) Bootstrap a fresh LLM Wiki vault with the three-layer structure, schema files, and starter templates. Usage /wiki-init <path> --topic \"<topic>\" [--tool all|kscc-code|codex|cursor|antigravity]",
+          "input": null
+        },
+        {
+          "name": "wiki-lint",
+          "description": "(llm-wiki) Run a health check on the LLM Wiki vault — mechanical checks (orphans, broken links, stale pages, missing frontmatter, log gap, duplicates) plus semantic checks (contradictions, cross-reference gaps, concepts missing their own page). Outputs a markdown report with suggested actions. Usage /wiki-lint [--stale-days N] [--log-gap-days N]",
+          "input": null
+        },
+        {
+          "name": "wiki-log",
+          "description": "(llm-wiki) Show recent entries from the LLM Wiki log (wiki/log.md). Uses the standardized",
+          "input": null
+        },
+        {
+          "name": "wiki-query",
+          "description": "(llm-wiki) Query the LLM Wiki — reads index.md first, drills into 3-10 relevant pages, synthesizes an answer with inline [[wikilink]] citations, and offers to file the answer back as a new comparison or synthesis page. Usage /wiki-query \"<question>\"",
+          "input": null
+        },
+        {
+          "name": "mem-search",
+          "description": "(kscc-mem-lite) Search persistent memory for past observations, decisions, summaries and prompts",
+          "input": null
+        },
+        {
+          "name": "self-improving-retrospective",
+          "description": "(kscc-mem-lite) Retrospective analysis of session history — extract bugs, patterns, anti-patterns, and meta-observations from kscc-mem-lite memory store",
+          "input": null
+        },
+        {
+          "name": "ad-copywriter",
+          "description": "(kimi-skills) 广告创意写作与优化技能，覆盖标题、描述、正文及完整广告方案的生成与迭代，适用于Google Ads、Meta、LinkedIn、TikTok、Twitter/X等主流付费广告平台。当用户需要撰写广告文案、进行创意生成、标题撰写，或请求批量生产广告变体、基于数据进行创意测试与效果优化时触发。",
+          "input": null
+        },
+        {
+          "name": "ad-creative",
+          "description": "(kimi-skills) When the user wants to generate, iterate, or scale ad creative — headlines, descriptions, primary text, or full ad variations — for any paid advertising platform. Also use when the user mentions 'ad copy variations,' 'ad creative,' 'generate headlines,' 'RSA headlines,' 'bulk ad copy,' 'ad iterations,' 'creative testing,' 'ad performance optimization,' 'write me some ads,' 'Facebook ad copy,' 'Google ad headlines,' 'LinkedIn ad text,' or 'I need more ad variations.' Use this whenever someone needs to produce ad copy at scale or iterate on existing ads.",
+          "input": null
+        },
+        {
+          "name": "batch-download",
+          "description": "(kimi-skills) Multi-agent batch download and data collection orchestration. Use this skill whenever the task requires discovering, validating, and downloading multiple files or datasets from the web — batch report downloads, multi-source data collection, structured web scraping, file archival, or any task demanding parallel discovery and retrieval with verification. This skill enforces plan-first decomposition, parallel sub-agent delegation, evidence-based URL discovery, strict output validation, and structured result integration. Do NOT use for: single file download, simple API calls, tasks that don't involve web discovery or file retrieval.",
+          "input": null
+        },
+        {
+          "name": "campaign-plan",
+          "description": "(kimi-skills) Generate a full campaign brief with objectives, audience, messaging, channel strategy, content calendar, and success metrics. Use when planning a product launch, lead-gen push, or awareness campaign, when you need a week-by-week content calendar with dependencies, or when translating a marketing goal into a structured, executable plan.",
+          "input": {
+            "hint": "<campaign objective or product>"
+          }
+        },
+        {
+          "name": "campaign-planner",
+          "description": "(kimi-skills) 生成完整的营销活动策划方案，涵盖目标设定、受众分析、核心信息、渠道策略、内容日历及效果指标。适用于产品发布、获客推广或品牌曝光等场景，擅长按周规划执行路径。当用户提出规划、设计、策划或搭建一个营销活动，或使用诸如“营销方案”、“活动策划”、“推广计划”、“campaign”等关键词时触发。",
+          "input": {
+            "hint": "<活动目标或产品>"
+          }
+        },
+        {
+          "name": "churn-prevention",
+          "description": "(kimi-skills) Reduce voluntary and involuntary churn through cancel flow design, save offers, exit surveys, and dunning sequences. Use when designing or optimizing a cancel flow, building save offers, setting up dunning emails, or reducing failed-payment churn. Trigger keywords: cancel flow, churn reduction, save offers, dunning, exit survey, payment recovery, win-back, involuntary churn, failed payments, cancel page. NOT for customer health scoring or expansion revenue.",
+          "input": null
+        },
+        {
+          "name": "cn-finance-data",
+          "description": "(kimi-skills) 通过 Tushare Pro 获取中国金融市场数据，覆盖 A 股、港股、美股、基金、期货、债券等 220+ 个数据接口，可查询股票行情、财务报表、指数成分、GDP/CPI 等宏观经济指标。当用户请求金融数据查询、股票历史行情、财务指标分析、宏观数据获取，或提及 Tushare、数据接口、量化数据源等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "code-arch-optimizer",
+          "description": "(kimi-skills) 探索代码库，识别架构摩擦点，并通过“加深浅模块”来提升可测试性，最终输出包含多种接口设计方案的详细重构建议与GitHub Issue RFC。当用户希望改进架构、寻找重构机会、合并紧耦合模块，或让代码库更易于AI导航和理解时触发。",
+          "input": null
+        },
+        {
+          "name": "code-safety-audit",
+          "description": "(kimi-skills) 扫描代码安全漏洞，检测依赖漏洞、密钥泄露和OWASP安全模式。当用户提到安全扫描、漏洞检测、依赖审计、密钥泄露、API key、OWASP、npm audit、pip-audit或SQL注入/XSS等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "code-to-chart",
+          "description": "(kimi-skills) 解析代码仓库的 import/依赖关系，自动生成架构图、流程图和组织架构图，输出 Mermaid 文本或 SVG 图片。支持 Python、JavaScript、TypeScript、Go 和 Java 项目。当用户需要可视化代码结构、分析模块依赖、生成架构文档，或提及“代码架构图”、“依赖关系图”、“流程图”、“组织架构图”、“Mermaid 图”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "competitive-seo-intel",
+          "description": "(kimi-skills) 深入分析竞争对手的SEO与GEO策略，涵盖关键词排名、内容打法、外链画像、技术SEO评估及AI引用模式，识别超越对手的市场机会，并提供竞品分析模板、战斗卡片等参考。当用户询问“分析竞品SEO”、“竞争对手为什么排名更高”、“竞品关键词和外链分析”或“内容策略对比”时触发。如需专项分析，可使用content-gap-analysis进行内容差距分析，或使用backlink-analyzer进行外链深度分析。",
+          "input": null
+        },
+        {
+          "name": "compliance-review-planner",
+          "description": "(kimi-skills) 为特定业务场景构建合规检查清单，覆盖 GDPR、个保法、广告法、数据安全法等主要法规，输出包含检查项、法规依据、风险等级和整改建议的结构化清单。当用户描述业务场景并提及合规检查、合规清单、GDPR 检查、个保法合规、广告法审查、数据合规、隐私合规、compliance checklist、数据出境评估、个人信息保护、合规自查、隐私影响评估（PIA/DPIA）、上线前合规审查或询问“这个功能合不合规”时触发。",
+          "input": null
+        },
+        {
+          "name": "content-research-writer",
+          "description": "(kimi-skills) Assists in writing high-quality content by conducting research, adding citations, improving hooks, iterating on outlines, and providing real-time feedback on each section. Transforms your writing process from solo effort to collaborative partnership.",
+          "input": null
+        },
+        {
+          "name": "copy-editing",
+          "description": "(kimi-skills) When the user wants to edit, review, or improve existing marketing copy. Also use when the user mentions 'edit this copy,' 'review my copy,' 'copy feedback,' 'proofread,' 'polish this,' 'make this better,' 'copy sweep,' 'tighten this up,' 'this reads awkwardly,' 'clean up this text,' 'too wordy,' or 'sharpen the messaging.' Use this when the user already has copy and wants it improved rather than rewritten from scratch.",
+          "input": null
+        },
+        {
+          "name": "copy-editor",
+          "description": "(kimi-skills) 优化营销文案，通过七轮专业编辑（清晰度、语气、关我什么事、证据、具体化、情感、风险消除）来润色、校对和强化表达，而非从零重写。当用户说“帮我改一下文案”、“优化表达”、“读起来不顺”、“太冗长”或需要文案编辑、精修、润色时触发。",
+          "input": null
+        },
+        {
+          "name": "copywriting",
+          "description": "(kimi-skills) When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says \"write copy for,\" \"improve this copy,\" \"rewrite this page,\" \"marketing copy,\" \"headline help,\" \"CTA copy,\" \"value proposition,\" \"tagline,\" \"subheadline,\" \"hero section copy,\" \"above the fold,\" \"this copy is weak,\" \"make this more compelling,\" or \"help me describe my product.\" Use this whenever someone is working on website text that needs to persuade or convert.",
+          "input": null
+        },
+        {
+          "name": "cron",
+          "description": "(kimi-skills) Author and manage recurring, one-time scheduled, or manually triggerable local-conversation automation when the current session exposes a `Cron` external tool. Use when the user wants scheduled local client conversations, one-shot future jobs, nightly jobs, manual trigger jobs, or asks to create, update, inspect, test, or debug cron jobs through a single `Cron` tool with action-based parameters.",
+          "input": null
+        },
+        {
+          "name": "customer-reply-craft",
+          "description": "(kimi-skills) 客服话术生成器，为售前咨询、售后服务、投诉处理、退换货四大场景生成专业回复，包含五级客户情绪安抚策略与禁忌用语规避。当用户说“帮我写个客服回复”、“客户很生气怎么办”、“退货话术怎么说”，或提及客服话术、客诉应对、情绪安抚、回复模板等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "daily-report",
+          "description": "(kimi-skills) Generate a professional daily intelligence brief PDF covering global geopolitics, macro policy, industrial supply chains, and tech trends. Use when user needs a comprehensive daily report similar to institutional research formats.",
+          "input": null
+        },
+        {
+          "name": "data-viz-gen",
+          "description": "(kimi-skills) 从 JSON 数据生成自包含的 HTML/SVG 信息图，支持 KPI 统计卡片、分组柱状图对比、流程图和混合仪表盘四种类型，提供 8 套配色方案和 24 个内置图标，输出完全自包含的 HTML 文件，无需外部依赖。当用户需要数据可视化、信息图、图表、仪表盘，或提及生成图表、制作 dashboard、展示统计数据等请求时触发。",
+          "input": null
+        },
+        {
+          "name": "database-inspector",
+          "description": "(kimi-skills) 探索 SQLite 或 PostgreSQL 数据库，执行安全只读查询，提供表列表、详细表结构（列/类型/约束/索引）、数据预览，并生成 Mermaid ER 图。当用户需要查看数据库架构、探索表关系、预览数据、执行只读查询，或提及 schema、ER 图、SQL 查询、数据预览、describe table、数据库探索等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "dataset-health-audit",
+          "description": "(kimi-skills) 执行数据质量检查，对CSV/Excel/TSV/JSON等表格数据进行12个维度的全面审计，输出质量评分、问题详情和修复建议。当用户需要进行数据质量检测、查看缺失值、重复行、异常值、格式问题、类型混淆，或提及数据质量、质检、数据清洗前检查、异常值检测、格式校验、空值、数据健康度、质量评分等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "ddd-glossary-gen",
+          "description": "(kimi-skills) 从当前对话中提取和规范领域术语，生成DDD风格统一语言术语表，识别歧义并给出规范用语建议，保存为UBIQUITOUS_LANGUAGE.md文件。当用户需要定义领域术语、构建术语表、统一词汇规范、创建统一语言，或在讨论中提及“领域模型”、“DDD”或“统一语言”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "deep-probe",
+          "description": "(kimi-skills) 对用户的方案或设计进行连环追问，逐一排查决策树的每个分支，直到双方达成共识。当用户希望压力测试某个方案、被深度质询设计思路，或提到“帮我审一下”、“追问一下”、“挑挑毛病”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "deep-research-swarm",
+          "description": "(kimi-skills) Multi-agent deep research orchestration with adaptive routing. Use this skill whenever comprehensive, multi-dimensional, evidence-backed investigation is required: competitive intelligence, market analysis, controversy investigation, policy evaluation, academic landscape review, risk assessment, file-based analysis, or any task demanding cross-verified, multi-source findings. Covers wide search, focused search, file-only research, and file-augmented research. Do NOT use for simple factual lookup or single-source Q&A.",
+          "input": null
+        },
+        {
+          "name": "dev-guide-writer",
+          "description": "(kimi-skills) 技术教程生成器：将任何技术主题转化为完整教程，包含前置知识、环境搭建、核心步骤、常见报错和进阶拓展，并生成速查表（Cheatsheet）。当用户提到编写教程、操作指南、入门手册、环境搭建步骤，或使用如“tutorial”、“step-by-step”、“getting started”、“how-to guide”、“速查表”、“快速上手”、“帮我写个教程”、“怎么从零开始搭这个环境”等关键词或请求时触发。",
+          "input": null
+        },
+        {
+          "name": "docx",
+          "description": "(kimi-skills) Create, edit, repair, and review Word documents (.docx). Use for docx-js document creation, in-place editing of existing .docx files, comments, tracked changes, and DOCX package validation/auto-repair.",
+          "input": null
+        },
+        {
+          "name": "ecom-copy-assistant",
+          "description": "(kimi-skills) 一站式生成电商平台商品详情页文案，包括标题、核心卖点、规格参数和FAQ问答，适配淘宝、京东、亚马逊三大平台的特定风格规范。当用户需要撰写或优化商品文案，提及产品标题、卖点提炼、商品详情页、listing文案、五点描述、规格表、产品FAQ，或直接提到淘宝标题、京东文案、亚马逊listing、A+页面、电商文案、商品上架等场景时触发。",
+          "input": null
+        },
+        {
+          "name": "email-manager",
+          "description": "(kimi-skills) 收发和管理邮件，支持查看未读邮件、搜索邮件、下载附件、发送带附件的邮件，并提供交互式配置向导。兼容Gmail、Outlook、163.com、126.com、QQ邮箱等主流服务商。当用户需要收发邮件、查看收件箱、搜索特定邮件、管理附件，或提及配置邮箱时触发。",
+          "input": null
+        },
+        {
+          "name": "equity-researcher",
+          "description": "(kimi-skills) 机构级投研报告生成技能。覆盖中国A股、港股、美股上市公司。输出模式：1）投资速览：3-5页，含公司概览、核心财务指标、估值倍数、投资逻辑与风险因素；2）深度研报：≥25页，含行业分析、产业链图谱、三表模型、DCF估值、情景分析与敏感性测试。触发条件：1）直接请求：分析/看看/研究/调研/介绍一下 + 公司名或股票；2）投资询问：你怎么看/能不能买/值得投吗/帮我看看/扒一扒 + 公司或股票；3）关键词：研报、投资简报、投资速览、公司一页纸、深度研报、深度研究、深度分析、个股分析、一页纸、速览、公司速览、投研报告；4）股票代码：标准格式（如 600519.SH、0700.HK、AAPL、TSLA、BYD）。意图不明确时主动询问输出模式，禁止默认推断。",
+          "input": null
+        },
+        {
+          "name": "financial-report-reader",
+          "description": "(kimi-skills) 财报三表（利润表、资产负债表、现金流量表）深度解读，自动进行同比/环比变动分析并执行多维度财务异常检测（如应收账款暴增、经营现金流与净利润背离、存货积压及毛利率突变等）。当用户需要解读财报、分析三表、做同比/环比比较、检测财务异常信号、评估现金流质量或计算关键财务比率时触发，关键词包括财报、三表、同比、环比、异常检测、应收账款、现金流背离、毛利率、financial statements、earnings report。",
+          "input": null
+        },
+        {
+          "name": "flashcard-studio",
+          "description": "(kimi-skills) 从学习材料（文本、Markdown、笔记）中提取核心知识点，生成符合间隔重复记忆原理的正面问题+反面答案闪卡，输出可直接导入Anki的CSV文件。当用户提到闪卡、Anki、记忆卡片、知识点提取、复习卡片、间隔重复，或需要将学习内容转换成问答对进行复习时触发。",
+          "input": null
+        },
+        {
+          "name": "fund-risk-analyzer",
+          "description": "(kimi-skills) ETF多维对比工具：基于用户提供的净值CSV数据，自动计算并对比多只ETF或基金的年化收益率、最大回撤、夏普比率，并生成相关性矩阵图表。当用户需要对比基金风险收益、计算年化收益/最大回撤/夏普比率、进行相关性分析，或提到关键词如ETF对比、净值分析、风险收益、波动率、Sharpe Ratio、max drawdown时触发。",
+          "input": null
+        },
+        {
+          "name": "fundraising-bp-planner",
+          "description": "(kimi-skills) 生成融资BP大纲，完整覆盖从问题定义到融资需求的六大核心模块，并为每个模块提供具体的数据呈现建议与视觉化指引。当用户提及融资BP、商业计划书、pitch deck、融资大纲等关键词，或表达如“帮我写个BP”、“理一下融资思路”、“准备投资人材料”等需求时触发。",
+          "input": null
+        },
+        {
+          "name": "gantt-chart-builder",
+          "description": "(kimi-skills) 根据任务列表和依赖关系生成交互式HTML甘特图，支持关键路径分析（CPM），可视化项目时间线、依赖关系和可延迟的浮动时间。当用户提到甘特图、项目时间线、关键路径、任务排期、项目进度图、依赖关系可视化、工期计算或直接说“帮我排一下项目时间”、“生成一个项目进度图”、“分析一下哪些任务是关键路径”时触发。",
+          "input": null
+        },
+        {
+          "name": "general-writing",
+          "description": "(kimi-skills) General writing skill — covers fiction, fanfiction, poetry, lyrics, drama, screenplay, essay, game writing, murder mystery, TRPG scenarios, letters, and all other writing genres. Routes to genre-specific sub-skills for execution. Do NOT use for: industry reports, market analysis, policy briefs, consulting deliverables, white papers, technical reports (use report-writing); academic papers, surveys, empirical research, literature reviews (use paper-writing).",
+          "input": null
+        },
+        {
+          "name": "git-repo-audit",
+          "description": "(kimi-skills) 深度分析 Git 仓库历史，识别高频变更的热点文件、分析代码的实际贡献归属关系、并扫描历史提交中的密钥泄露等安全隐患。当用户提及分析仓库、查看代码归属、寻找热点文件或安全风险扫描，或询问团队协作、代码审查分配、技术债务与安全审计等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "gitlab-cli-guide",
+          "description": "(kimi-skills) 提供 GitLab 命令行工具（glab）的完整参考与自动化脚本，涵盖超过30个子命令，包括合并请求创建与审查、CI/CD流水线调试、Issue管理、仓库操作和认证配置等核心工作流。适用于通过终端管理MR/Issue、调试CI失败任务、批量打标签、同步Fork和发布Release等场景。当用户提到glab、GitLab命令行、GitLab CLI、MR管理、流水线调试、glab auth、glab ci或glab mr等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "guizang-ppt-skill",
+          "description": "(kimi-skills) 生成横向翻页网页 PPT（单 HTML 文件），含 WebGL 背景、章节幕封、数据大字报、图片网格等模板。提供两种风格：① \"电子杂志 × 电子墨水\"（衬线 + 流体背景 + 暖色） ② \"瑞士国际主义\"（无衬线 + 网格点阵 + IKB/柠檬黄/柠檬绿/安全橙高亮）。当用户需要制作分享 / 演讲 / 发布会风格的网页 PPT，或提到\"杂志风 PPT\"、\"瑞士风 PPT\"、\"Swiss Style\"、\"horizontal swipe deck\"时使用。",
+          "input": null
+        },
+        {
+          "name": "html-email-builder",
+          "description": "(kimi-skills) 生成兼容 Gmail/Outlook 等主流邮件客户端 HTML Newsletter，使用 table 布局和 inline CSS 确保渲染一致，支持单栏、双栏、Hero Banner、内容摘要等多种版式。当用户需要制作公司周报、产品公告、营销邮件、活动邀请函或内容摘要邮件，或提及 Newsletter、HTML 邮件、邮件模板、兼容 Outlook 等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "html-mail-builder",
+          "description": "(kimi-skills) 生成兼容 Gmail/Outlook/Apple Mail 的 HTML 邮件模板，采用 table 布局和 inline CSS 确保一致渲染，支持响应式设计。适用于欢迎邮件、促销邮件、密码重置、通知邮件和订单确认邮件等场景。当用户需要创建或设计营销邮件（EDM）、事务性邮件、Newsletter，或提及邮件模板、HTML 邮件、兼容性设计等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "http-load-tester",
+          "description": "(kimi-skills) HTTP 阶梯式并发压测工具，自动执行多级并发压力测试，采集 p50/p90/p99 延迟百分位数，分析性能拐点（如延迟激增、吞吐饱和或错误率飙升），并输出结构化报告与最优并发建议。使用纯 Python 标准库，零外部依赖。当用户提及 HTTP 压测、基准测试、ab、wrk、并发测试、阶梯压测、延迟百分位、p99、拐点分析、性能测试、QPS、RPS 或容量规划等关键词或场景时触发。",
+          "input": null
+        },
+        {
+          "name": "humanizer-zh",
+          "description": "(kimi-skills) 去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。\n基于维基百科的\"AI 写作特征\"综合指南。检测并修复以下模式：夸大的象征意义、\n宣传性语言、以 -ing 结尾的肤浅分析、模糊的归因、破折号过度使用、三段式法则、\nAI 词汇、否定式排比、过多的连接性短语。",
+          "input": null
+        },
+        {
+          "name": "idea-to-prd",
+          "description": "(kimi-skills) 一句话需求生成完整产品需求文档（PRD），包含用户故事、功能清单、MoSCoW优先级排序和验收标准。当用户提及编写PRD、产品需求文档、需求分析，或使用如“帮我把这个想法写成PRD”、“这个需求帮我细化一下”、“帮我拆解功能点”、“写用户故事”、“排优先级”、“定验收标准”等具体请求时触发。",
+          "input": null
+        },
+        {
+          "name": "incident-retrospective",
+          "description": "(kimi-skills) 线上事故复盘与结构化 Blameless Postmortem 撰写工具，遵循 SRE 最佳实践。帮助用户撰写专业的事故复盘报告，通过六步 SOP 引导完成从时间线梳理、5 Whys 根因分析到制定 SMART 改进措施的全过程，输出格式化的复盘文档。当用户需要撰写事故复盘、进行根因分析（RCA）、创建 blameless postmortem、分析线上故障、制定改进措施（action items）或总结事故教训时触发，常见于提到 postmortem、事故复盘、故障分析、RCA、5 Whys、incident review、故障报告等关键词的场景。",
+          "input": null
+        },
+        {
+          "name": "interface-design-lab",
+          "description": "(kimi-skills) 为模块生成多种截然不同的接口设计方案，通过并行探索产出多个接口签名、使用示例和封装说明，并详细对比其简洁性、通用性、深度与易用性。当用户需要设计API、探索接口方案、对比模块形态，或明确提及“设计两次”原则、并行设计、接口形态比较时触发。",
+          "input": null
+        },
+        {
+          "name": "interview-simulator",
+          "description": "(kimi-skills) 模拟真实面试官进行追问训练，覆盖行为面试、技术面试和案例面试三大场景，每次训练包含3-5轮循序渐进的追问，并基于STAR框架对用户回答进行结构化诊断与优化，输出综合评分和改进建议。当用户希望练习面试、提及行为面试/技术面试/案例面试等关键词、或直接给出面试问题或回答内容时触发。",
+          "input": null
+        },
+        {
+          "name": "iteration-planner",
+          "description": "(kimi-skills) 敏捷 Sprint 规划助手，基于团队产能和历史 Velocity 完成 Sprint 范围选定、任务拆分估点、依赖分析和负载均衡分配，输出可执行的 Sprint 计划。当用户需要进行 Sprint Planning、迭代规划、分配 Story 或 Task、检查负载均衡、分析依赖关系或计算团队产能时触发。不适用于 Sprint 回顾、站会、项目周报或通用任务管理场景。",
+          "input": null
+        },
+        {
+          "name": "k8s-cluster-ops",
+          "description": "(kimi-skills) 通过 kubectl 命令行工具管理 Kubernetes 集群，执行查询资源状态、部署应用、查看日志、调试容器、切换上下文和监控集群健康等操作。适用于日常运维、发布和故障排查。当用户询问集群状态、Pod/Deployment信息、查看日志、执行容器命令、切换集群或上下文，或使用 kubectl get/describe/logs/exec/apply 等相关命令短语时触发。",
+          "input": null
+        },
+        {
+          "name": "kimi-data-tools-v2",
+          "description": "(kimi-skills) Use Daimon's built-in Kimi data tools for current web search, URL fetching, stock finance data, and structured online datasource APIs. Use when a task needs kimi_search_v2, kimi_fetch_v2, kimi_finance_v2, kimi_datasource_get_desc_v2, or kimi_datasource_call_v2, especially in bundle or no-OpenClaw environments.",
+          "input": null
+        },
+        {
+          "name": "kimi-skills-finder",
+          "description": "(kimi-skills) 帮助用户搜索和发现Skills。当用户有意寻找、搜索技能，或需要技能解决特定问题时使用。触发词包括“查找技能”、“搜索技能”、“寻找技能”，或者用户描述问题并请求技能推荐时。也会在用户询问可用技能或技能发现时触发。",
+          "input": null
+        },
+        {
+          "name": "kimi-webbridge",
+          "description": "(kimi-skills) Kimi WebBridge lets AI control the user's real browser — navigate, click, type, read, screenshot, and interact with any website using the user's actual login sessions. Use this skill whenever the user wants to interact with websites, automate browser tasks, scrape web content, or perform any action requiring a real browser. Also use when the user mentions \"browser\", \"webpage\", \"open URL\", \"screenshot\", or asks to read/interact with any website. Use even for simple-sounding browser requests — the daemon handles all complexity.",
+          "input": null
+        },
+        {
+          "name": "legal-contract-gen",
+          "description": "(kimi-skills) 通过交互式问答生成常用法律文书初稿，支持NDA（保密协议）、服务协议、隐私政策、合作框架协议等类型。当用户提到NDA、保密协议、服务协议、隐私政策、合同模板、法律文书、合作协议，或相应的英文术语（如terms of service、privacy policy、service agreement、non-disclosure agreement、contract template、legal document）时触发。",
+          "input": null
+        },
+        {
+          "name": "legal-risk-assessment",
+          "description": "(kimi-skills) Assess and classify legal risks using a severity-by-likelihood framework with escalation criteria. Use when evaluating contract risk, assessing deal exposure, classifying issues by severity, or determining whether a matter needs senior counsel or outside legal review.",
+          "input": null
+        },
+        {
+          "name": "locale-guard",
+          "description": "(kimi-skills) 在前端代码库（React/TypeScript、Vue等）中搭建、审计和规范国际化/本地化流程，包括配置i18n框架、将硬编码字符串替换为翻译键、确保en-US/zh-CN等语言文件覆盖完整、映射本地化错误消息，并校验翻译键一致性、复数规则和格式化。当用户需要实施或审查多语言支持，提及i18n、本地化、翻译键、多语言文件，或询问如何替换硬编码字符串、配置react-i18next/next-intl、处理复数规则、进行语言审计时触发。",
+          "input": null
+        },
+        {
+          "name": "log-diagnostic",
+          "description": "(kimi-skills) 分析日志文件的错误模式，支持JSON、syslog、Nginx等常见格式，自动检测并输出错误聚类、频率统计和时间分布报告，用于排查问题、定位高发时段。当用户上传.log文件并要求排查错误、分析错误分布、定位高发时段，或提及错误统计、日志分析等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "longread",
+          "description": "(kimi-skills) Use this skill when an agent (main agent or subagent) encounters a file too\n  large to read in a single pass — e.g. cat, read_file, or Read tool hits size\n  limits or truncates output. First assess whether the file is suitable for\n  chunk-based parallel reading, then proceed accordingly. Supports PDF, DOCX,\n  TXT, MD, PPTX files. NOT for structured data (CSV, DTA, XLSX, etc.).",
+          "input": {
+            "hint": "<file_path>"
+          }
+        },
+        {
+          "name": "lp-proto-gen",
+          "description": "(kimi-skills) 一键生成结构完整的落地页HTML原型，包含Hero主标题、Social Proof合作品牌、Features产品特性、Pricing定价方案和CTA行动召唤五大核心板块，输出为自包含HTML文件（CSS内联）可直接在浏览器中预览。当用户请求生成落地页、营销页、产品主页的HTML原型、线框图或快速demo，或提及“Landing Page”、“营销页”、“产品主页”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "marketing-writer",
+          "description": "(kimi-skills) 撰写或优化各类页面（如首页、落地页、定价页、功能页、关于页、产品页）的营销文案，专注于提升转化效果，产出包括标题、行动号召、价值主张、标语、首屏内容等关键元素。当用户请求撰写文案、优化页面、提升转化率，或直接提及“落地页文案”、“首页标题”、“CTA优化”、“价值主张”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "md-to-pdf",
+          "description": "(kimi-skills) Convert Markdown documents to PDF format. Use when the user needs to transform .md files into .pdf, including documentation export, report generation, or document sharing. Supports multiple conversion methods from simple to advanced formatting needs.",
+          "input": null
+        },
+        {
+          "name": "meeting-recap",
+          "description": "(kimi-skills) 将会议录音文字稿、笔记或聊天记录等原始材料整理为结构化会议纪要，自动提取议题、讨论要点、结论以及包含负责人与截止日期的行动项。当用户提供会议素材并提及会议记录、纪要、meeting minutes、会议总结、行动项、整理会议或会后跟踪等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "okr-planner",
+          "description": "(kimi-skills) OKR 制定/拆解/复盘教练。当用户提到以下场景时触发：OKR、目标管理、关键结果、OKR制定、OKR拆解、OKR复盘、OKR检查、OKR对齐、季度目标、objectives and key results、目标拆解、KR制定、OKR评分、OKR改进。即使用户只是说'帮我写个OKR''这个OKR写得好不好''帮我复盘一下这个季度的OKR''目标怎么拆解'，也应触发。",
+          "input": null
+        },
+        {
+          "name": "outlier-scan",
+          "description": "(kimi-skills) CSV数据异常检测工具，使用Z-score、IQR（四分位距）、移动平均偏离三种方法进行扫描，并自动将检测到的异常点分类为「可解释」或「需关注」，输出详细的JSON报告。当用户需要异常检测、离群值排查或数据质量巡检，提及outlier detection、Z-score、IQR、移动平均偏离等关键词或直接上传CSV文件时触发。",
+          "input": null
+        },
+        {
+          "name": "paper-review-coach",
+          "description": "(kimi-skills) 模拟学术同行评审，从原创性、方法论、结果、写作四个维度系统分析论文，给出明确的 Major/Minor Revision 建议和可操作的修改意见。当用户提出审稿请求，例如“帮我审一下论文”、“模拟审稿”、“给我的 paper 做 peer review”、“论文投稿前想找人看看”或提及自查、诊断、评审练习等场景时触发。",
+          "input": null
+        },
+        {
+          "name": "paper-writing",
+          "description": "(kimi-skills) End-to-end academic paper creation — outline design, structured content writing, review, and assembly. Covers survey papers, empirical research, technical papers, case studies, literature reviews, and any formal academic writing requiring methodology sections, contribution positioning, and rigorous citation. Outputs are delivered in Markdown (`.md`) format. Do NOT use for: industry reports, consulting deliverables, policy briefs (use report-writing).",
+          "input": null
+        },
+        {
+          "name": "pdf",
+          "description": "(kimi-skills) Create and process PDF files. Creation covers reports, papers, and documents with charts, tables, math formulas, and code listings. Processing covers text/table extraction, form filling, and page operations (merge, split, rotate, crop). Use when the user mentions PDF, .pdf, or asks to extract/merge/fill PDF files.",
+          "input": null
+        },
+        {
+          "name": "podcast-blueprint",
+          "description": "(kimi-skills) 为播客节目生成结构化的完整脚本，包含开场白、分段话题、过渡语、预设问题和收尾CTA，所有段落均带时间戳。当用户说“帮我写一期播客”、“策划一下节目脚本”、“准备播客的问题和话题”，或提及播客脚本、podcast script、播客文案、播客大纲、播客开场白、节目脚本、播客策划、podcast outline等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "pptx",
+          "description": "(kimi-skills) Exclusive skill for generating PowerPoint/PPT/PPTX presentations. Any request involving creating, generating, producing, designing, or laying out slides or presentations **must** use the domain-specific language provided by a PPTD-family skill; using python-pptx, OpenXML SDK, or any other library/method to generate presentations is strictly prohibited. Use this `pptx` skill when the presentation has fewer than 20 slides. Use `pptx-swarm` for long presentations or batch creation of multiple presentations. This skill does not support editing, modifying, reading, or reverse-converting existing PPT/PPTX files; if the user asks to modify an existing PPT, use another approach.",
+          "input": null
+        },
+        {
+          "name": "pptx-swarm",
+          "description": "(kimi-skills) Exclusive skill for generating PowerPoint/PPT/PPTX presentations. Any request involving creating, generating, producing, designing, or laying out slides or presentations **must** use the domain-specific language provided by a PPTD-family skill; using python-pptx, OpenXML SDK, or any other library/method to generate presentations is strictly prohibited. Use this `pptx-swarm` skill only for long presentation generation or batch creation of multiple presentations; otherwise use the `pptx` skill. This skill does not support editing, modifying, reading, or reverse-converting existing PPT/PPTX files; if the user asks to modify an existing PPT, use another approach.\\nThe main agent must complete visual design, outline design, and .pptd file construction. Sub-agents may only generate .page files. Before the .pptd file is generated, strictly prohibited from assigning production tasks to sub-agents using the `agent` tool or any other tool!",
+          "input": null
+        },
+        {
+          "name": "pricing-advisor",
+          "description": "(kimi-skills) 设计与优化SaaS产品的定价体系，包括套餐结构、价值指标、定价页面及涨价策略，输出具体的定价方案与实施建议。当用户需要从零搭建定价模型、重构现有定价、规划涨价路径、或提升定价页转化率时触发，例如询问“SaaS如何定价”、“优化定价套餐”、“设计涨价策略”或提及“定价模型”、“价值指标”、“转化率”等关键词。",
+          "input": null
+        },
+        {
+          "name": "pricing-strategy",
+          "description": "(kimi-skills) Design, optimize, and communicate SaaS pricing — tier structure, value metrics, pricing pages, and price increase strategy. Use when building a pricing model from scratch, redesigning existing pricing, planning a price increase, or improving a pricing page. Trigger keywords: pricing tiers, pricing page, price increase, packaging, value metric, per seat pricing, usage-based pricing, freemium, good-better-best, pricing strategy, monetization, pricing page conversion, Van Westendorp.",
+          "input": null
+        },
+        {
+          "name": "pro-email-composer",
+          "description": "(kimi-skills) 商务邮件写作助手，为催办、跟进、拒绝、感谢、道歉、通知、请求、介绍、投诉等常见场景生成得体邮件，并根据收件人身份（如上级、平级、下属、客户、供应商或陌生人）自动校准语气与措辞，支持中英文双语输出。当用户需要撰写邮件、寻找邮件模板，或提及任何具体邮件场景如催办邮件、跟进邮件、拒绝信、感谢信、道歉函、通知、请求函、介绍信、投诉函，以及对应的英文关键词如 business email, follow-up email, reminder email, thank-you email, apology email, complaint email 等时触发。",
+          "input": null
+        },
+        {
+          "name": "process-doc",
+          "description": "(kimi-skills) Document a business process — flowcharts, RACI, and SOPs. Use when formalizing a process that lives in someone's head, building a RACI to clarify who owns what, writing an SOP for a handoff or audit, or capturing the exceptions and edge cases of how work actually gets done.",
+          "input": {
+            "hint": "<process name or description>"
+          }
+        },
+        {
+          "name": "programming-tutor",
+          "description": "(kimi-skills) 全能 AI 编程导师，通过互动课程、代码审查、苏格拉底式调试引导、算法练习、项目指导等方式系统化教授编程，支持 Python 和 JavaScript。当用户想学习编程语言、调试代码、理解算法与数据结构、审查代码质量、学习设计模式、准备编程面试、了解工程最佳实践，或从零构建项目、辅导编程作业时触发。",
+          "input": null
+        },
+        {
+          "name": "py-perf-analyzer",
+          "description": "(kimi-skills) 定位 Python 脚本的性能瓶颈，集成 cProfile、tracemalloc 和 line_profiler，一键执行 CPU 热点函数、内存分配或逐行耗时分析，并可输出 JSON 报告。当用户提到优化脚本、分析性能、定位 CPU 或内存热点、进行逐行分析，或询问代码为什么慢、如何加速、内存泄漏等问题时触发。",
+          "input": null
+        },
+        {
+          "name": "ref-style-converter",
+          "description": "(kimi-skills) 参考文献格式转换工具，可在APA、MLA、IEEE、Harvard四种主流学术格式间相互转换，支持批量处理和格式错误检查。当用户需要转换参考文献格式、检查引用是否正确，或提到citation、bibliography、APA/MLA/IEEE/Harvard格式、批量格式化引用等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "regression-insight",
+          "description": "(kimi-skills) 对 CSV/Excel 数据执行线性回归（OLS）或逻辑回归（Logistic），一键输出完整统计结果（包含回归系数、R²、p值、VIF等）和中文通俗解读。当用户提及回归分析、拟合模型、查看系数显著性、R方、p值、共线性（VIF），或使用关键词如 回归、regression、OLS、logit、拟合、显著性 时触发。",
+          "input": null
+        },
+        {
+          "name": "report-writing",
+          "description": "(kimi-skills) End-to-end long-form report creation — outline design, multi-chapter content writing, review, and assembly. Covers industry research, market analysis, policy briefs, technical reports, consulting deliverables, and any structured long-form non-fiction requiring research, argumentation, and citations. Outputs are delivered in Markdown (`.md`) format. Do NOT use for: academic papers (use paper-writing), creative fiction, blog posts, or short-form content under 2000 words.",
+          "input": null
+        },
+        {
+          "name": "research-advisor",
+          "description": "(kimi-skills) 协助科研人员进行选题构思、项目规划、问题排查与科研决策，输出具体的研究方案、风险评估矩阵或决策树等文档。当用户提出新研究想法、分享当前项目遇到的卡点、咨询战略性问题，或使用“选题”、“开题”、“项目构思”、“研究方向”、“研究路径”、“风险评估”、“问题排查”、“卡住了”、“下一步怎么走”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "research-paper-refiner",
+          "description": "(kimi-skills) 学术论文英文润色助手，按学术写作标准逐段审查语法、用词、语态与逻辑衔接，输出修改建议与润色后的文本。当用户请求论文润色、语法检查、或提交英文论文片段寻求改进，例如说“帮我润色这段英文”、“这段论文语法有没有问题”、“改成学术英语”，或提及paper polishing、academic writing、manuscript editing、SCI润色等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "research-writer",
+          "description": "(kimi-skills) 提供高质量的研究写作支持：从资料调研、补充引用，到优化开头、完善结构大纲，并实时提供逐节反馈与打磨建议。当用户提出写作协助请求，如“帮忙调研资料”、“优化开头”、“梳理大纲”，或需要逐节审阅、补充引用、润色文章时触发。",
+          "input": null
+        },
+        {
+          "name": "resume-craft",
+          "description": "(kimi-skills) 优化简历，基于目标岗位JD进行关键词匹配分析，用STAR法则量化改写经历描述，并进行ATS友好度检查，最终输出一份针对性强、通过率高的优化简历。当用户请求优化、修改、润色简历，提到JD匹配、关键词、STAR法则、ATS，或询问“帮我改一下简历”、“这份简历能不能优化”、“简历怎么过ATS”等具体问题时触发。",
+          "input": null
+        },
+        {
+          "name": "retention-manager",
+          "description": "(kimi-skills) 用户挽留与流失防控助手，帮助设计取消流程、制定挽留方案、搭建催款邮件体系并优化支付失败恢复逻辑，以降低用户流失。当用户提及取消流程优化、挽留策略、降低流失率、催款、支付恢复、退出调查、用户召回或解决支付失败等需求时触发。",
+          "input": null
+        },
+        {
+          "name": "rhetoric-speech-craft",
+          "description": "(kimi-skills) 生成适用于发布会、年会、TED演讲等场景的专业演讲稿，基于修辞三角（Ethos可信度、Pathos情感、Logos逻辑）框架设计说服策略，并在稿件中自动嵌入停顿、语气、语速和动作提示，同时预估演讲总时长。当用户提出撰写演讲稿的需求，如“帮我写个演讲稿”、“准备年会讲话”、“做一个TED分享”，或提及发布会演讲、开幕词、毕业演讲、就职演说、主题演讲、领导讲话稿等具体场景和关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "risk-heatmap",
+          "description": "(kimi-skills) 项目风险管理工具：录入风险条目（概率、影响、类别、责任人、应对措施），自动计算风险评分并生成可交互的HTML风险热力图（5×5概率-影响矩阵）。当用户提到风险登记册、风险矩阵、风险热力图、概率影响矩阵，或请求进行风险评估、项目风险管理、梳理项目风险、做个风险分析时触发。",
+          "input": null
+        },
+        {
+          "name": "rust-browser-pilot",
+          "description": "(kimi-skills) 基于 Rust 的高性能浏览器自动化工具，通过 Chrome DevTools 协议直接驱动浏览器，执行 DOM 提取、页面截图、表单填写、会话管理和站点地图分析等操作。启动速度和内存效率远超 Puppeteer 与 Selenium，非常适合网页抓取、自动化测试和需要复杂交互的场景。当用户需要自动化浏览器任务、提及网页抓取、自动化测试、DOM 提取、页面截图、表单填写、会话管理、站点地图分析，或比较 Puppeteer/Selenium 性能时触发。",
+          "input": null
+        },
+        {
+          "name": "saas-analyzer",
+          "description": "(kimi-skills) SaaS业务财务分析助手：接收MRR、客户数、获客成本等原始数据，计算ARR、流失率、LTV、CAC、NRR等关键指标，对标行业基准，并生成结构化的健康报告与优先行动建议。当用户提供收入或客户数据，或询问涉及ARR、MRR、流失率、LTV、CAC、NRR等指标的业务健康状况时触发。",
+          "input": null
+        },
+        {
+          "name": "saas-metrics-coach",
+          "description": "(kimi-skills) SaaS financial health advisor. Use when a user shares revenue or customer numbers, or mentions ARR, MRR, churn, LTV, CAC, NRR, or asks how their SaaS business is doing.",
+          "input": null
+        },
+        {
+          "name": "scientific-problem-selection",
+          "description": "(kimi-skills) This skill should be used when scientists need help with research problem selection, project ideation, troubleshooting stuck projects, or strategic scientific decisions. Use this skill when users ask to pitch a new research idea, work through a project problem, evaluate project risks, plan research strategy, navigate decision trees, or get help choosing what scientific problem to work on. Typical requests include \"I have an idea for a project\", \"I'm stuck on my research\", \"help me evaluate this project\", \"what should I work on\", or \"I need strategic advice about my research\".",
+          "input": null
+        },
+        {
+          "name": "seaborn-visualization",
+          "description": "(kimi-skills) charting, plotting, graphing, visualization, seaborn, matplotlib, pandas reports, Chinese chart labels, and data-viz code in Daimon's managed Python runtime. Covers both interactive (PythonRun, when the user is waiting) and cron (scheduled/recurring) callers.",
+          "input": null
+        },
+        {
+          "name": "seo-analyzer",
+          "description": "(kimi-skills) 网站SEO诊断与优化，提供全面的技术审计、页面内容分析和可执行建议。当用户提到SEO问题、排名下降、流量波动、页面收录、SEO审计、技术SEO分析，或表述较模糊（如“SEO不好”、“网站没流量”）时触发。",
+          "input": null
+        },
+        {
+          "name": "seo-audit",
+          "description": "(kimi-skills) When the user wants to audit, review, or diagnose SEO issues on their site. Also use when the user mentions \"SEO audit,\" \"technical SEO,\" \"why am I not ranking,\" \"SEO issues,\" \"on-page SEO,\" \"meta tags review,\" \"SEO health check,\" \"my traffic dropped,\" \"lost rankings,\" \"not showing up in Google,\" \"site isn't ranking,\" \"Google update hit me,\" \"page speed,\" \"core web vitals,\" \"crawl errors,\" or \"indexing issues.\" Use this even if the user just says something vague like \"my SEO is bad\" or \"help with SEO\" — start with an audit.",
+          "input": null
+        },
+        {
+          "name": "seo-copywriting-guide",
+          "description": "(kimi-skills) 通过 12 步结构化工作流生成搜索引擎优化内容，产出一篇包含完整草稿、备选标题、Meta描述、FAQ结构化内容及CORE-EEAT自评清单的SEO文章。当用户提出“写一篇SEO文章”、“帮我写博客”、“创建针对某关键词的内容”、“撰写产品描述”、“写落地页文案”或“SEO文案写作”等请求时触发。",
+          "input": null
+        },
+        {
+          "name": "short-video-script",
+          "description": "(kimi-skills) 生成抖音、TikTok、Reels等平台的短视频脚本，按照「3秒Hook → 冲突 → 反转 → CTA」黄金结构输出完整脚本，并附带逐镜分镜提示和精确时长控制。当用户直接说“帮我写一条抖音”、“策划一个短视频”、“写个带货视频文案”，或提及短视频脚本、视频文案、3秒hook、短视频分镜、口播脚本、带货脚本、种草视频、TikTok脚本等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "smart-commit-gen",
+          "description": "(kimi-skills) Conventional Commits 规范化工具：分析 git diff 自动生成符合规范的提交信息，支持自动检测作用域（scope）并智能推断提交类型（如 feat, fix, refactor）。当用户提及 commit message、提交信息、conventional commits、git commit、规范化提交、scope 检测，或提出“帮我写个 commit message”、“这些改动应该怎么提交”、“分析一下 diff 生成提交信息”等请求时触发。",
+          "input": null
+        },
+        {
+          "name": "smart-web-scraper",
+          "description": "(kimi-skills) 基于 Playwright 智能爬取网页内容，内置绕过 Cloudflare 等反爬机制的能力，提供简单模式和隐身模式两种方案以应对不同反爬强度，输出网页标题、文本内容和截图。当用户需要抓取动态网页、获取被保护网站的数据，或提到爬虫、反爬虫、Cloudflare、网页截图、JavaScript渲染等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "software-testing-guide",
+          "description": "(kimi-skills) 建立全面的软件QA测试流程，包括制定测试策略、按照Google AAA标准编写测试用例、执行测试计划、使用P0-P4分级追踪缺陷、计算质量指标（如通过率与覆盖率）以及生成每日/每周进度报告。提供完整的文档模板，可直接用于外包团队交接，并实施OWASP安全测试，以90%的覆盖率为目标。当用户提到搭建QA流程、编写测试用例、制定测试计划、追踪缺陷（P0-P4）、计算质量指标、生成QA报告、进行安全测试或准备外包交接时触发。",
+          "input": null
+        },
+        {
+          "name": "sop-writer",
+          "description": "(kimi-skills) 将业务流程梳理成完整的标准操作流程文档（SOP），包括流程图、RACI分工矩阵、详细操作步骤以及异常情况处理。当用户需要将隐性经验显性化、明确岗位职责、规范工作交接、或记录特殊场景和边界情况时触发，例如用户提及“梳理流程”、“制定SOP”、“明确分工”、“规范操作”或直接描述一个流程名称。",
+          "input": {
+            "hint": "<流程名称或描述>"
+          }
+        },
+        {
+          "name": "speech-synthesis",
+          "description": "(kimi-skills) 将文本转换为高质量语音，支持多语言、多种音色，可调节语速、音调和音量，并生成字幕，输出MP3音频文件。当你需要朗读文本（比如文章、消息）、为视频或演示文稿生成配音，或直接提到“TTS”、“文字转语音”、“配音”、“朗读”时，就会使用这个技能。",
+          "input": null
+        },
+        {
+          "name": "split-test-evaluator",
+          "description": "(kimi-skills) A/B测试分析工具：对A/B测试数据进行全面统计分析，包括计算转化率差异、进行显著性检验（Z检验/卡方检验）、构建置信区间、评估统计功效以及估算最小样本量，输出JSON结果和中文建议报告。当用户提供A/B测试的访客和转化数据，或询问如何分析、解读、设计A/B测试，以及使用诸如“A/B测试结果”、“显著性”、“转化率提升”、“统计功效”、“样本量估算”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "sql-tutor",
+          "description": "(kimi-skills) 帮助用户编写和优化 SQL 查询，包括将自然语言转换为 SQL、提供查询优化建议以及解读 EXPLAIN 执行计划。当用户需要 SQL 相关帮助时触发，例如直接请求“自然语言转SQL”、“帮我优化这条SQL”、“解释一下这个执行计划”，或提及关键词如 NL2SQL、SQL优化、慢查询、索引建议、全表扫描、SQL调优，以及支持 SQLite 和 PostgreSQL 数据库时。",
+          "input": null
+        },
+        {
+          "name": "stock-assistant",
+          "description": "(kimi-skills) 股票信息原子能力 Skill。为 Agent 和 Daimon cron/code 提供 watchlist、报价、\n日 K、批量技术指标、Kimi search/fetch 等结构化数据能力。\n\n本 Skill 不负责 IM 投递、不画图、不写固定投资报告。Agent 应调用脚本取得 JSON，\n再按当前任务自由分析、画图或返回 Daimon cron_output。",
+          "input": null
+        },
+        {
+          "name": "stock-finance-profiler",
+          "description": "(kimi-skills) 股票基本面分析工具：基于用户提供的三张财务报表（资产负债表、利润表、现金流量表），计算超过 20 项核心财务指标（涵盖盈利能力、偿债能力、流动性、营运效率、每股指标、现金流和成长能力）并进行详细的杜邦分析。当用户提及财报分析、基本面分析、财务指标计算、杜邦分解、ROE 分析，或使用类似“帮我分析一下这家公司的财报”、“计算一下财务比率”等表述时触发。",
+          "input": null
+        },
+        {
+          "name": "stock-tech-analysis",
+          "description": "(kimi-skills) OHLCV 技术指标分析工具，可从股票OHLCV数据计算15+种常见技术指标（包括MA、MACD、RSI、布林带、KDJ、ATR等），并生成多空信号汇总与综合研判报告。当用户提出技术分析、指标计算、K线分析等请求，或使用具体词汇如“MACD金叉”、“RSI超买”、“均线交叉”、“量价分析”，或直接询问“帮我算一下技术指标”、“分析这段K线的多空信号”时触发。",
+          "input": null
+        },
+        {
+          "name": "sunlight-analysis",
+          "description": "(kimi-skills) 生成太阳轨迹图，计算实时太阳位置，分析建筑阴影投射范围与全年日照时数，并提供热舒适度评估，适用于建筑设计与场地环境分析。当用户询问太阳位置、请求绘制太阳轨迹、分析建筑阴影、计算全年日照时间、评估热舒适度或进行地形阴影分析时触发。",
+          "input": null
+        },
+        {
+          "name": "swarm-coding",
+          "description": "(kimi-skills) Coordinate swarm coding work for substantial software tasks, including general repositories and webapps. Use when a task benefits from delegation, parallel implementation, subagents, workers, git worktrees, design-first webapp building, bundled webapp templates, or integration across multiple independent modules/features. Also use when converting a large request into scoped agent assignments, branch/worktree plans, merge steps, and verification.",
+          "input": null
+        },
+        {
+          "name": "tdd-coach",
+          "description": "(kimi-skills) 指导测试驱动开发，遵循红-绿-重构循环来编写聚焦行为的测试和最小化实现。当用户希望以TDD方式开发功能或修复Bug、提到\"红绿重构\"、需要进行集成测试、或要求测试先行开发时使用。",
+          "input": null
+        },
+        {
+          "name": "terraform-deploy-traps",
+          "description": "(kimi-skills) Terraform 部署实战踩坑指南，提供对常见运维陷阱（如 provisioner 时序竞争、SSH 连接冲突、DNS 记录重复、卷权限问题、数据库初始化遗漏、Caddyfile 硬编码域名等）的根因分析及可直接复制的修复方案。当用户编写 null_resource provisioner、搭建多环境配置、排查 terraform apply 后容器持续重启或不健康、使用 cloud-init 初始化实例，或遇到 terraform plan/apply 报错、provisioner 执行失败、基础设施漂移、TLS 证书错误以及 Caddy/网关配置问题时，此技能将被激活。",
+          "input": null
+        },
+        {
+          "name": "theme-factory",
+          "description": "(kimi-skills) Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+          "input": null
+        },
+        {
+          "name": "theme-kit",
+          "description": "(kimi-skills) 主题样式工具箱，为演示文稿、文档、报告、HTML页面等内容提供专业的主题样式设计，内置10种预设风格（含配色与字体），也支持按需生成自定义主题。当用户需要美化内容、统一视觉风格，或提及“主题”、“配色”、“风格”、“设计幻灯片”、“美化文档”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "tos-risk-checker",
+          "description": "(kimi-skills) 以消费者视角审计服务条款（服务条款、用户协议、隐私政策），识别霸王条款、隐蔽数据授权、自动续费陷阱、单方面修改权、责任免除滥用等风险，输出包含总体评级、逐项风险分析和消费者行动建议的结构化审计报告。当用户要求审计服务条款、审查用户协议、分析隐私政策，或提及霸王条款、数据授权、自动续费、terms of service audit、ToS review、privacy policy review、用户协议风险分析、条款合规检查、消费者权益审计时触发。",
+          "input": null
+        },
+        {
+          "name": "ui-blueprint",
+          "description": "(kimi-skills) 从参考 UI 截图或设计稿中提取完整的设计系统，生成包含配色、字体、组件和间距规范的设计文档，并最终产出可直接用于实现、风格一致的 MVP 界面提示词。当用户提供 UI 截图并希望提取设计规范、构建设计系统文档、或需要基于参考风格创建新界面时触发。",
+          "input": null
+        },
+        {
+          "name": "user-story-canvas",
+          "description": "(kimi-skills) 将产品需求可视化为交互式HTML用户故事地图，按Epic → Feature → Story三层结构组织，支持MoSCoW优先级色标和版本发布划线分组。当用户提到用户故事地图、story mapping、需求地图、epic feature story、backlog可视化、MoSCoW优先级、release planning、版本规划地图、产品路线图可视化，或直接说“帮我画一张故事地图”、“把需求按版本排列出来”时触发。",
+          "input": null
+        },
+        {
+          "name": "value-invest-scorer",
+          "description": "(kimi-skills) 巴菲特/格雷厄姆风格的价值投资评估技能，从护城河、管理层、财务、估值四大维度共20个细项对目标公司进行系统性评分（满分100分），并给出综合评级与投资建议。当用户需要进行价值投资分析、基本面打分、护城河或管理层评估、财务健康度检查、估值判断、安全边际计算，或使用诸如“分析一下XX的基本面”、“用巴菲特的方法评估一下这家公司值不值得投”等表述时触发。",
+          "input": null
+        },
+        {
+          "name": "video-compare-tool",
+          "description": "(kimi-skills) 对比两个视频的压缩质量，计算画质指标（PSNR、SSIM），并生成包含逐帧视觉对比的交互式 HTML 报告。当用户需要评估压缩效果、比较视频画质，或提及“视频对比”、“压缩分析”、“压缩前后对比”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "video-outline-planner",
+          "description": "(kimi-skills) 为B站知识区、生活区、科技区UP主生成完整的视频策划方案，包含选题分析（热度评估与差异化定位）、结构设计（黄金节奏与开头钩子）以及互动设计（弹幕引导与一键三连话术）。当用户提及B站视频大纲、脚本、选题策划、视频结构，或讨论知识区、科技区、生活区的内容创作，以及弹幕互动、一键三连等具体需求时触发。",
+          "input": null
+        },
+        {
+          "name": "web-security-audit",
+          "description": "(kimi-skills) 基于 OWASP Top 10 (2021) 标准提供代码安全审查，逐项检查 SQL 注入、XSS、SSRF、访问控制、加密失败等常见漏洞，并给出具体的漏洞代码示例与修复方案。当用户需要代码安全审查、安全加固、渗透测试辅助，或提及 OWASP、安全检查、SQL 注入、XSS、代码审计、安全清单等关键词时触发此技能。",
+          "input": null
+        },
+        {
+          "name": "wechat-post-craft",
+          "description": "(kimi-skills) 微信公众号文章写作助手，帮你写出高打开率、高转发率的爆款文章。掌握标题党技巧、排版规范、引流CTA设计，并适配专业、情感、干货、娱乐等不同公众号调性。当用户提到写公众号、微信推文、公众号标题、公众号排版、引流文案、爆款文章、10万+，或直接说“帮我写一篇推文”、“公众号怎么写能火”、“帮我起个标题”时触发。",
+          "input": null
+        },
+        {
+          "name": "weighted-scoring",
+          "description": "(kimi-skills) 加权评分决策矩阵框架，用于技术选型、供应商选择、方案对比等多准则决策场景。引导用户系统化地明确评估维度、分配权重、逐项评分，并通过敏感性分析验证结论的稳健性。当用户提到决策矩阵、加权评分、技术选型、方案对比、供应商评估、build vs buy、多维度打分、权重分配、评分表、选型对比，或询问“选哪个方案好”、“帮我比较几个选项”时触发。",
+          "input": null
+        },
+        {
+          "name": "work-report-writer",
+          "description": "(kimi-skills) 从零散的工作记录和 git log 生成结构化的周报或月报，支持数据导向、叙事型和 OKR 对齐等多种汇报风格。当用户提到周报、月报、工作总结、weekly report、monthly report、sprint summary、迭代总结、写周报、写月报、OKR 进展汇报，或需要把散乱的工作记录整理成结构化报告时触发。",
+          "input": null
+        },
+        {
+          "name": "workload-calculator",
+          "description": "(kimi-skills) 软件项目工时估算助手，使用三点估算(PERT)、T-shirt sizing或功能点分析(FPA)等方法，将需求拆解为工作包，计算出乐观、最可能和悲观工时，并提供项目总工时、标准差和置信区间等结果。当用户需要估算开发工时、评估项目工作量、做三点估算、T恤尺码估算、功能点分析、Sprint规划、报价工时拆分，或询问“这个功能要多久”、“评估一下工作量”等关键词或场景时触发。",
+          "input": null
+        },
+        {
+          "name": "xhs-note-creator",
+          "description": "(kimi-skills) 小红书笔记全流程创作工具，根据用户提供的素材或主题自动撰写符合平台风格的笔记内容（标题+正文+标签），并渲染生成精美的3:4比例图片卡片（含封面和正文卡，支持8种视觉主题与4种分页模式），最终可一键发布。当用户提出创作小红书笔记、生成种草文案、需要将内容转为图片卡片，或提及“小红书”、“笔记”、“封面”、“视觉主题”、“一键发布”等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "xindaya-translator",
+          "description": "(kimi-skills) 提供专业的中英双向翻译，遵循信达雅原则，并包含回译验证和质量检查清单。覆盖学术论文、商务文书、技术文档和法律合同四大领域，提供专业术语对照与句式转换模板。当用户提出翻译请求，例如“翻译”、“translate”、“中翻英”、“英翻中”，或提及具体场景如“学术翻译”、“论文翻译”、“商务翻译”、“合同翻译”、“技术翻译”、“法律翻译”，或使用“帮我翻译这段话”、“translate this paragraph”等短语时触发。",
+          "input": null
+        },
+        {
+          "name": "xlsx",
+          "description": "(kimi-skills) Create and analyze Excel spreadsheets (.xlsx/.csv). Supports formula-driven analysis, charts, conditional formatting, styled reports, and financial modeling (three-statement models, DCF, comps analysis). Use when the user mentions Excel, spreadsheet, .xlsx, .csv, or asks for data analysis with formulas.",
+          "input": null
+        },
+        {
+          "name": "zhihu-viral-answer",
+          "description": "(kimi-skills) 知乎高赞回答生成助手。分析问题类型（经验求助、观点讨论、知识科普、情感共鸣、盘点推荐），匹配故事+干货+金句的最佳回答结构，生成符合知乎社区调性的高质量长文。当用户直接请求写知乎回答、生成知乎内容、制作高赞爆款，或提到知乎写作、知乎体、zhihu answer等关键词时触发。",
+          "input": null
+        },
+        {
+          "name": "embedded-captions",
+          "description": "(hyperframes) Add captions to a talking-head video. ONE catalog (CATALOG.md) of 36 visual identities behind two engines: column-flow (captions composited INTO the scene — matte occlusion + mix-blend; cream/ink/editorial/keynote/documentary/loud/neon/glitch/chrome/velocity) and themed constitutions (anchor/ordnance/terminal/neonsign/stardust/stomp/scoreboard/transit/vhs/arcade/dossier/laser/thunder/hologram/biolume/aurora/spectrum/papercut/popup/chalkboard/graffiti/brush/inkwater/ransom/lastpage/nightcity — e.g. a glyph-decode climax, a neon sign WRITTEN stroke by stroke, or the quiet `anchor` rail default). Route by identity, never by mode. Trigger on \"captions/subtitles\", \"embed/cinematic captions\", \"VFX captions\", \"炸/特效/酷炫字幕\", a named identity, or top-tier motion-graphics asks. Embedding every word is wrong for most talking-head content — `anchor` is the verbatim default. Runs locally end-to-end (transcribes and mattes the subject itself, no API key). Requires hyperframes and a single-subject clip (multi-shot clips are split per shot).",
+          "input": null
+        },
+        {
+          "name": "faceless-explainer",
+          "description": "(hyperframes) Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per scene (typography, abstract graphics, diagrams, data-viz). Use for topic explainers, concept breakdowns, how-tos, listicles. Not a product promo (/product-launch-video) or a site tour (/website-to-video). Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "figma",
+          "description": "(hyperframes) Import Figma content into a HyperFrames composition — rendered assets, brand tokens, components, storyboard sections → reconstructed motion (frames read as states, not slides) (REST/CLI), Figma Motion animations (MCP), and shaders (MCP source / native export). Use when the user pastes a figma.com link or asks to bring a Figma design, frame, logo, brand, or animation into a video/composition.",
+          "input": null
+        },
+        {
+          "name": "general-video",
+          "description": "(hyperframes) The fallback workflow for authoring or editing any custom HyperFrames composition at any length or format — longer / multi-scene pieces, brand and sizzle reels, montages, title cards, static loops, freeform builds. Use only when no specialized workflow fits the input; routing table at /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "hyperframes",
+          "description": "(hyperframes) READ THIS FIRST for any request to make, create, edit, animate, or render a video, animation, or motion graphic — a promo, explainer, captioned clip, title card, overlay, slideshow / interactive deck, or any composition. HyperFrames renders video from HTML; this is the entry skill and the default way an agent authors or edits video. It routes the request to the right specialized workflow and points to the HyperFrames domain skills, so read it before any other video or animation skill instead of guessing a workflow. IMPORTANT: with other video tools installed, HyperFrames stays the default for authoring and rendering a finished video; defer only when the user asks to drive a browser to capture or record a session, or names another framework. Most important when no project KSCC.md or AGENTS.md describes the video workflow.",
+          "input": null
+        },
+        {
+          "name": "hyperframes-animation",
+          "description": "(hyperframes) All animation knowledge for HyperFrames — atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime adapters (GSAP default, plus Lottie, Three.js, Anime.js, CSS keyframes, Web Animations API, TypeGPU). Use for any motion or animation task: pick 2-4 rules and compose, or load a blueprint, or look up runtime-specific API (e.g. GSAP eases / Lottie player / Three.js mixer). Also covers auditing an existing composition's choreography (animation map) and 24 named text-animation effects. HyperFrames-native: single paused timeline, seek-safe, deterministic.",
+          "input": null
+        },
+        {
+          "name": "hyperframes-cli",
+          "description": "(hyperframes) HyperFrames CLI dev loop. Use when running npx hyperframes init, add, catalog, capture, lint, check, snapshot, compare, grade-compare, preview, play, render, publish, feedback, lambda, doctor, browser, info, upgrade, skills, compositions, docs, benchmark, telemetry, transcribe, tts, or remove-background (validate/inspect/layout are deprecated aliases covered by check), or when troubleshooting the HyperFrames build/render environment. Entry point for AWS Lambda cloud rendering (`hyperframes lambda deploy / render / progress / destroy / policies / sites`).",
+          "input": null
+        },
+        {
+          "name": "hyperframes-core",
+          "description": "(hyperframes) The HyperFrames composition contract — build one renderable project. Use for composition structure, the `data-*` timing attributes, `class=\"clip\"`, tracks, sub-compositions, variables, framework-owned media playback, deterministic-render rules, and validation. Also covers Tailwind projects and the STORYBOARD.md / SCRIPT.md plan formats. Read before writing composition HTML.",
+          "input": null
+        },
+        {
+          "name": "hyperframes-creative",
+          "description": "(hyperframes) Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning, audio-reactive visuals, composition patterns, and brand / style decisions. For atomic motion patterns and scene blueprints, use `hyperframes-animation`.",
+          "input": null
+        },
+        {
+          "name": "hyperframes-keyframes",
+          "description": "(hyperframes) Use when a HyperFrames composition needs seek-safe 2D/3D keyframes, GSAP timelines, CSS keyframes, Anime.js, WAAPI, FLIP, paths, masks, SVG morph/draw, text trails, 3D depth, or `hyperframes keyframes` diagnostics. Don't use for broad scene strategy, brand design, media sourcing, captions, or general video planning.",
+          "input": null
+        },
+        {
+          "name": "hyperframes-registry",
+          "description": "(hyperframes) Install and wire registry blocks and components into HyperFrames compositions. Use when running hyperframes add, installing a block or component, wiring an installed item into index.html, or working with hyperframes.json. Covers the add command, install locations, block sub-composition wiring, component snippet merging, registry discovery, and authoring a new block or component to contribute upstream (idea → scaffold → validate → PR).",
+          "input": null
+        },
+        {
+          "name": "motion-graphics",
+          "description": "(hyperframes) A short, design-led motion graphic where motion is the message — kinetic typography, stat count-up, chart/data-viz hit, logo sting / brand lockup, lower-third / callout / social overlay, animated map (highlight regions, connect places, zoom to a location), animated tweet / news-article / headline, webpage / UI animation (scroll, cursor, callouts), or fusing a real image's geometry into a chart. Usually under 10s (up to ~30s), no narration or live-action subject; renders to MP4 or transparent overlay. Longer / narrated / multi-scene → /general-video. Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "music-to-video",
+          "description": "(hyperframes) Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic promo. The music drives all pacing; any user-supplied images/videos are cut onto the same beat grid, and a complete video needs zero assets. Narrated pieces → the input-matched workflow (see /hyperframes). Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "pr-to-video",
+          "description": "(hyperframes) Turn a GitHub pull request (a PR URL, owner/repo#N, or 'this PR' in a checked-out repo) into a code-change explainer video — changelog, feature reveal, fix, or refactor walkthrough built from the diff, commits, and files: the input is a code change, not a website. Not a product promo (/product-launch-video) or a no-PR topic explainer (/faceless-explainer). Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "product-launch-video",
+          "description": "(hyperframes) Turn a product or marketing URL, pasted script, or brief into a product launch / promo video — SaaS promos, feature reveals, product demos, app and company launches. Use when the user wants to market, launch, promote, or reveal a product; the default for any commercial URL. Not a general site tour (/website-to-video). Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "remotion-to-hyperframes",
+          "description": "(hyperframes) Port an existing Remotion (React) composition's source to HyperFrames HTML. Use ONLY on an explicit ask to port/convert/migrate/translate a Remotion source — one-way, Remotion-only. A passing Remotion mention, reference-only code, or \"make something like my Remotion video\" is a fresh build (/general-video). Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "slideshow",
+          "description": "(hyperframes) Author a HyperFrames slideshow — a presentation, pitch deck, or interactive deck with discrete slides, fragment reveals, branching, hotspot navigation, and built-in presenter mode with speaker notes; also converts an existing page into a deck. Output is a navigable deck, not a rendered MP4. If the user didn't explicitly ask for a slideshow, confirm before authoring. Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "talking-head-recut",
+          "description": "(hyperframes) Package an existing talking-head / interview / podcast video with timed, designed GRAPHIC OVERLAY cards — kinetic titles, lower-thirds, data callouts, quotes, side panels, picture-in-picture — synced to the transcript, on a 16:9 / 9:16 / 4:5 canvas of your choice; the clip plays untouched underneath. Trigger on \"graphic overlays\", \"on-screen graphics\", \"package / dress up my video\". Not plain subtitles (/embedded-captions). Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "website-to-video",
+          "description": "(hyperframes) Capture a general website/URL and turn it into a video OF the site — tour, showcase, or social clip built from captured screenshots and the site's own brand assets. Use for portfolio / blog / docs / landing-page showcases. Not a product launch or promo, even from a URL (/product-launch-video). Unclear → /hyperframes.",
+          "input": null
+        },
+        {
+          "name": "hivemind-goals",
+          "description": "(hivemind-pg) Create, track and update team goals + KPIs via the hivemind-pg virtual filesystem at memory/goal/ and memory/kpi/. Use whenever the user mentions a goal, objective, KPI, target, milestone, or asks to track progress on something measurable. ALSO use when the user says \"task\", \"todo\", \"work item\", \"remind me to\", \"fix X\", or any actionable work item.",
+          "input": null
+        },
+        {
+          "name": "hivemind-graph",
+          "description": "(hivemind-pg) Query the local code graph (functions, classes, calls, imports) through the hivemind-pg mount at memory/graph/. Use when the user asks structural questions about the codebase — \"what calls X?\", \"what does Y import?\", \"where is Z defined?\", \"what's the architecture / which subsystems exist?\", \"what's the impact of changing this?\". The graph is an AST-derived map of the repo, queried as files (no build needed — it rebuilds automatically).",
+          "input": null
+        },
+        {
+          "name": "hivemind-memory",
+          "description": "(hivemind-pg) Shared agent memory powered by hivemind-pg (SQLite/PostgreSQL). ALWAYS check BOTH built-in memory AND Hivemind memory when recalling information.",
+          "input": null
+        },
+        {
+          "name": "cinder-api-reference",
+          "description": "(cinder-skills) Call KSC Cinder API with confidence — the complete reference for volume + snapshot core endpoints, real body structures (mined from the project's Postman collection), volume status machine, and KSCAuth. Never guess body shape, never hand-feed params. Use whenever you need to call any cinder API — volume CRUD, volume actions (attach/detach/extend/retype), snapshot CRUD — but don't have a valid body, or a volume create from snapshot fails, or a 401 auth error. Covers the body-source split (some endpoints log body in cinder-api, others don't → query MySQL), KSCAuth (X-Auth-Token=user_id:project_id, X-KSC-APPLICATION-NAME=seraph), and the KS3 snapshot removal pitfall (snapshot available in DB but deleted in KS3). Trigger phrases: \"调 cinder 接口\", \"cinder 端点\", \"创建卷\", \"从快照创建卷\", \"卷挂载/卸载/扩容/retype\", \"cinder 鉴权 401\", \"cinder body 怎么构造\", \"X-KSC-APPLICATION-TOKEN\", \"cinder-api 日志拿 body\", \"快照建卷失败\", \"KS3 快照移除\", \"卷状态机\", \"cinder-api-environment\".\n\n<example>\nContext: Need to test a cinder volume create but don't know the body shape or auth\nuser: \"我要调 cinder dev 创建卷接口测试，body 和鉴权怎么搞\"\nassistant: \"body 结构从 cinder-api-postman.json 的真实项目定义，参数从 MySQL 取最新 volume_id/snapshot_id；鉴权 X-Auth-Token=user_id:project_id、X-KSC-APPLICATION-NAME 按调用方不同(实测 console-ebs 90%/nova/seraph),从 cinder-api 日志 ksc_auth.py:154 行直接挖。我看 cinder-api-reference 确认。\"\n</example>\n\n<example>\nContext: Creating a volume from a snapshot keeps failing\nuser: \"从快照创建卷一直失败，快照状态明明是 available\"\nassistant: \"可能是 KS3 快照移除坑——cinder snapshots 表 available 但 KS3 侧数据已删，cinder 不感知。别只信 snapshots 表，要确认 KS3 侧快照数据是否还在。我看 cinder-api-reference 的已知坑。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-architecture-reference",
+          "description": "(cinder-skills) KSC Cinder 服务架构、RPC 调用链、调度、Redis 分布式锁速查 —— 排查 cinder 请求链路时该看哪个服务、RPC 走 cast 还是 call、topic 怎么路由、卷卡住该追哪层。Read this whenever you trace a cinder request across services (api→scheduler→volume→driver), debug RPC timeout/routing, understand why a volume is stuck in creating/extending, figure out the multi-cluster MQ routing, or investigate the Redis distributed lock. Trigger phrases: \"cinder 架构\", \"cinder 服务\", \"RPC 调用链\", \"cinder-api 调 cinder-volume\", \"cast 还是 call\", \"cinder-scheduler\", \"卷卡 creating\", \"service_topic_queue\", \"多集群 MQ\", \"Redis 锁\", \"coordination_rwlock\", \"cinder 服务上报\", \"report_state\", \"KSCVolumeManager\".\n\n<example>\nContext: A volume is stuck in 'creating' and need to find where it stalled\nuser: \"卷一直卡在 creating，从架构上怎么追\"\nassistant: \"卷创建走 cinder-api → cinder-scheduler(cast) → cinder-volume(cast) → driver。卡 creating 看 cinder-scheduler 选没选到 host、cinder-volume 的 create_volume 日志。我看 cinder-architecture-reference 确认调用链和该追哪层。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-create-benchmark",
+          "description": "(cinder-skills) Cinder 建盘压测 —— 环境可插拔（dev/qa/西北2/任意 region 只换一个 env 文件）、发压脚本选型、七步压测流程、取参(从日志派生不猜)、指标口径、清理、踩坑。Use when: 对 cinder 做批量建盘/开盘压测、验证开盘性能优化（fast_create/batch_create）、复现并发争抢、压测后做建盘耗时分析、切换任意 region（dev/qa/西北2/qy-pre/线上）压测。Trigger phrases: \"cinder 压测\", \"建盘压测\", \"开盘压测\", \"批量建盘\", \"fast_create 压测\", \"batch_create 压测\", \"c50 压测\", \"cinder 性能压测\", \"建盘并发\", \"复现并发争抢\", \"西北2 压测\", \"qy-pre 压测\", \"线上压测\", \"切换环境压测\".\n\n<example>\nContext: 要在西北2 测 batch_create 的控制面建盘吞吐\nuser: \"在西北2 压一下 batch_create 的建盘吞吐\"\nassistant: \"按 cinder-create-benchmark：先 cp env.example.sh→env.qy-pre.sh 填参 → source 后 smoke 1 盘验链路 → 分档（--batch-size 100，c100/c500/c1000）→ bench_wait 等建完 → MySQL 三时间戳算 vps → cleanup 清场。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-create-log-query",
+          "description": "(cinder-skills) Cinder 建盘日志深挖方法 —— 建盘一卷跨 3 个 req_id,搜索要 req_id+pid 配合(不能只按 volume-id),三步深挖 + 双源(dev-log-ssh 查 dev/qa / beidou 查线上,同一套阶段关键词)+ vol_create_analyze.py 一键出 Dashboard。Use when: 压测后深挖建盘日志定位瓶颈、单卷建盘深挖、建盘阶段切分、查 hub 争抢实锤、解析建盘日志出图表。Trigger phrases: \"建盘日志\", \"深挖建盘日志\", \"建盘阶段切分\", \"建盘 req_id\", \"cinder 日志深挖\", \"建盘 Dashboard\", \"vol_create_analyze\", \"建盘三步深挖\", \"复现 hub 争抢日志\", \"建盘性能分析\", \"收尾空窗\".\n\n<example>\nContext: 压测后要深挖建盘日志,定位建盘 14s 卡在哪\nuser: \"压测完了，建盘日志怎么深挖定位瓶颈\"\nassistant: \"按 cinder-create-log-query:建盘一卷跨 3 个 req_id,不能只按 volume-id 搜(漏 taskflow/amqp/跨 req 争抢)。三步:① being created/created 搜拿建盘 req_id+pid ② 建盘 req_id 搜拿 driver 层全阶段 ③ pid+时间窗搜拿跨 req 争抢实锤。dev/qa 用 dev-log-ssh,线上用 beidou(同源关键词),结果喂 vol_create_analyze.py 出 Dashboard。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-deploy-reference",
+          "description": "(cinder-skills) Cinder 部署、回滚、健康检查的完整方法参考 —— pbr 打包、dev-deploy MCP 工具(cinder_deploy/status/rollback/service_restart)、ehdd/essd/upgrade-partner 三类 volume 后端、systemd 服务、每 backend 独立 conf/log、配置文件。不写死 tag/IP(每次变),只写方法和已验证路径。Use when: 需要部署 cinder 到 dev/qa、查 cinder 部署状态、回滚 cinder、重启 cinder 服务,或部署后接口不通需排查。Trigger phrases: \"部署 cinder\", \"cinder_deploy\", \"cinder_status\", \"cinder_rollback\", \"cinder 部署状态\", \"cinder 回滚\", \"重启 cinder\", \"cinder-volume-essd\", \"cinder-volume-ehdd\", \"systemd\", \"cinder-essd.conf\", \"pbr 打包\", \"cinder 健康检查\".\n\n<example>\nContext: 改了 cinder 代码,需要部署到 dev 验证\nuser: \"把 cinder 改动部署到 dev\"\nassistant: \"我按 cinder-deploy-reference:cinder_deploy 构建+部署(默认 control+volume 节点,essd/ehdd 后端独立 systemd+conf+log)→ cinder_status 验证。不写死 tag/IP。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-driver-reference",
+          "description": "(cinder-skills) KSC Cinder 自研后端 driver 速查 —— 3 个 driver(昆仑 ESSD/玄武 EHDD/Sheepdog KDFS)、Protobuf EBS client、异步事件回调(EventManager)、KS3 快照下沉、live_upgrade、已知踩坑。Read this whenever you debug a volume's backend operation, investigate EBS client/RPC errors, understand the async event callback flow, debug KS3 snapshot offload, or hit a live_upgrade/convert_snapshot_type issue. Trigger phrases: \"cinder driver\", \"昆仑 kunlun\", \"玄武 xuanwu\", \"ESSD driver\", \"EHDD driver\", \"EBS client\", \"ebs_client_v3\", \"ks3 快照下沉\", \"save_to_ks3\", \"live_upgrade\", \"convert_snapshot_type\", \"EventManager\", \"异步事件回调\", \"kEvent\", \"disk-clone\", \"driver 加载失败\".\n\n<example>\nContext: An ESSD volume operation fails and need to check the driver layer\nuser: \"ESSD 卷操作失败，driver 层怎么看\"\nassistant: \"ESSD 用昆仑 driver(ksc_kunlun/driver.py:144,gRPC/protov3)。grep cinder-volume-essd.log 找 driver 方法的 EBS client 调用 + 异步事件回调(EventManager)。我看 cinder-driver-reference 确认 driver 和 EBS client。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-e2e-test",
+          "description": "(cinder-skills) Cinder 改动端到端测试全闭环——设计用例(100% 覆盖)→ 执行取证(诚实不欺报)→ evals 格式化 → 可视化报告。复用 seraph-e2e-test 的方法论框架(evals.json/iteration-N/grading.json/generate_review.py),取证坐标换成 cinder(cinder-api/volume 日志 + MySQL volumes/snapshots 表 + EBS 后端状态)。一个 skill 自包含设计+执行+evals+可视化四者的方法论。\nUse when: cinder 卷/快照/迁移/卷类型升级改动需要端到端测试,或已有用例想转 evals 格式跑并出可视化报告。Trigger phrases: \"测 cinder 改动\", \"cinder 端到端测试\", \"给卷生命周期/快照/扩容/迁移设计用例并执行\", \"用 evals 测 cinder\", \"出 cinder 测试可视化报告\", \"把 cinder 用例转 evals\", \"cinder 改动怎么测\", \"执行 cinder 测试用例\".\n\n<example>\nContext: Cinder 卷类型升级(live_upgrade)改动需端到端验证\nuser: \"用 evals 把 live_upgrade 端到端测一遍,出可视化报告\"\nassistant: \"我先列分支清单+映射表保证 100% 覆盖,转 evals.json,执行落 iteration-N/eval-ID/,填 grading.json,最后 generate_review.py 出 review.html。取证用 cinder-volume-essd.log + MySQL volumes 表。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-log-reference",
+          "description": "(cinder-skills) Cinder 日志结构与关键日志行速查 —— 排查 cinder 卷/快照操作时该 grep 什么、每行意味着什么、日志在哪。Read this whenever you grep cinder logs to debug a volume/snapshot operation, trace a request_id across cinder-api/scheduler/volume, understand what a log line means, or decide which keyword to grep. Trigger phrases: \"cinder 日志怎么看\", \"grep 什么关键词\", \"卷卡 creating 看日志\", \"cinder-api 日志\", \"cinder-volume 日志\", \"Create volume request body\", \"snapshot creating 日志\", \"extending 日志\", \"日志路径\", \"cinder-volume-essd.log\", \"request_id 关联\", \"oslo_log\".\n\n<example>\nContext: A volume is stuck in creating and need to find where it stalled\nuser: \"卷卡 creating，cinder 日志 grep 什么\"\nassistant: \"按 volume_id grep cinder-volume 日志(create manager.py:409/426),essd 后端用 cinder-volume-essd.log。我看 cinder-log-reference 确认关键日志行和路径。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-mysql-reference",
+          "description": "(cinder-skills) Cinder MySQL 数据层速查 —— 表清单、关键字段、排查查询模板、软删、索引。Read this whenever you query cinder MySQL (find/count/explain), debug a stuck volume/snapshot/backup, investigate service registration, or verify volume state. Trigger phrases: \"cinder mysql 表\", \"查卷状态 SQL\", \"volume_attachment\", \"snapshots 表\", \"backups fail_reason\", \"services 表\", \"cinder 数据库\", \"软删 deleted\", \"查 cinder 数据\", \"database cinder\", \"默认 nova 坑\", \"volume_glance_metadata\", \"VolumeNodes\".\n\n<example>\nContext: A volume is stuck and need to check its state in DB\nuser: \"卷卡 creating，数据库怎么查\"\nassistant: \"dev-mysql database='cinder' 查 SELECT id,host,status,attach_status FROM volumes WHERE id='<uuid>'。注意 MCP 默认 database='nova',查 cinder 必须显式传 database='cinder'。我看 cinder-mysql-reference 确认表和字段。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-perf-diagnose",
+          "description": "(cinder-skills) Cinder 控制面性能/慢请求排查方法论 —— API 慢请求逐层排除法(Worker Starvation→InnoDB 行锁→连接池→Eventlet Hub 阻塞)+ 判定速查表,批量开盘性能(grpc C 扩展阻塞 hub、DB 写+amqp 通知瓶颈、tpool 线程池排队)。沉淀两个实战 memory。Use when: 排查 cinder API 慢请求(14s 级长尾)、批量开盘性能、Eventlet Hub 阻塞、并发卷操作卡顿。Trigger phrases: \"cinder 慢请求\", \"cinder API 慢\", \"Eventlet Hub 阻塞\", \"greenthread 冻结\", \"批量开盘慢\", \"cinder 控制面性能\", \"Worker Starvation\", \"InnoDB 行锁\", \"连接池耗尽\", \"grpc C 扩展阻塞\", \"tpool 线程池\", \"14s 长尾\", \"卷操作卡顿\".\n\n<example>\nContext: A cinder API request takes 14s with no obvious cause\nuser: \"cinder API 有个 14s 慢请求，怎么排查\"\nassistant: \"我按 cinder-perf-diagnose 逐层排除法:Worker Starvation→InnoDB 行锁→连接池→Eventlet Hub 阻塞。14s 静默 + 同 pid 有重 DB 查询 = Eventlet Hub 阻塞(mysqlclient C 扩展阻塞 hub)。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "cinder-unit-test-fast",
+          "description": "(cinder-skills) Cinder 单元测试框架（免安装版），使用预构建镜像 `cinder-test-preinstalled` 跳过 install.sh，秒级启动。\n\n使用场景：\n- 需要为 Cinder 改动（volume/api、db/sqlalchemy、ksc_auth、service、flow、driver）写单元测试\n- 分支差异在 **HTTP 层不可观测**，只能靠 mock 计数证明（复用已加载 metadata、fallback、退避重试、异常吞掉）\n- 已有 `cinder-test-preinstalled` 镜像，不想每次等 cinder-python clone + setup.py install（~3min）\n- 需要频繁启动/重启测试容器（开发调试循环）\n\n触发词：\n- \"cinder 单测\"、\"cinder 单元测试\"、\"跑 cinder 测试\"\n- \"cinder-test-preinstalled\"、\"cinder fast test\"、\"免安装容器\"\n- \"给 cinder 改动补单测\"、\"这个分支 e2e 测不到\"\n\n与 `cinder-unit-test`（venv 版）的区别：\n- venv 版：Windows 本地 `.e2e-venv`，py2.7 + 2015 oslo 栈，装包要踩 6 轮依赖\n- fast 版（本 skill）：Docker 镜像，**UCS2 python 2.7.11 + 2015 第三方包**，一条 `docker run` 即可",
+          "input": null
+        },
+        {
+          "name": "cinder-runbook-deleted-volume-recovery",
+          "description": "(cinder-skills) 云盘误删除恢复。当客户误删除云盘(数据盘/系统盘)或云主机、订单已退订需恢复数据时使用(典型:盘改回 available 后被订单检查二次删除)。触发词：误删除、盘恢复、删除恢复、退订盘、二次删除、快照开新盘。",
+          "input": null
+        },
+        {
+          "name": "cinder-runbook-dev-disk-full-mq",
+          "description": "(cinder-skills) 磁盘满拖垮 MQ 恢复。当部署后 A(batch)/B(fast_create)/C(legacy) 三条建盘路径全 error、单盘 legacy 也 60s 超时、日志 AMQP 5672 closed the connection 时使用。触发词：磁盘满、AMQP closed、Socket closed、建盘全error、MQ、df -h。",
+          "input": null
+        },
+        {
+          "name": "cinder-runbook-dev-scheduler-consumer-dead",
+          "description": "(cinder-skills) 调度 consumer 死亡恢复。当 dev 建卷卡 creating、host/updated_at 双 NULL、cinder-scheduler 日志静默、RPC consumer 不消费时使用。触发词：卡creating、host双NULL、scheduler僵死、consumer死亡、RPC不消费、dev。",
+          "input": null
+        },
+        {
+          "name": "cinder-runbook-image-stuck-essd-recover",
+          "description": "(cinder-skills) 镜像建盘卡 creating 恢复。当镜像建盘(ESSD)卡 creating、EBS 后端残留、控制台一直转圈时使用。触发词：镜像建盘、卡creating、essd-img、upload-local-disk、base snapshot、恢复。",
+          "input": null
+        },
+        {
+          "name": "cinder-runbook-snapshot-delete-blocked-by-image",
+          "description": "(cinder-skills) 快照无法删除（被云市场镜像引用）。当删除快照报 `Snapshot ... has related images, can't delete it` 或\"已经创建自定义镜像的快照不支持删除\"，且快照 status=available 时使用。触发词：快照无法删除、快照删不掉、已创建自定义镜像的快照不支持删除、has related images、cinder+snapshot。",
+          "input": null
+        },
+        {
+          "name": "glance-api-reference",
+          "description": "(glance-skills) Call KSC Glance v1/v2 APIs with confidence — endpoint catalog, image lifecycle state machine, and how to build request bodies + fetch real params from MySQL (not logs). Use whenever you need to call any glance API — core image CRUD, KSC-assembled images (create/import/copy/export), snapshot chains, snapshots, async tasks (create/cancel) — but don't have valid body structure or real params. Covers the three auth headers (X-Auth-Token + X-KSC-APPLICATION-NAME + X-KSC-APPLICATION-TOKEN, same ksc_auth as seraph) and the dev/qa endpoint (port 8292). Trigger phrases: \"调 glance 接口\", \"glance 端点\", \"镜像上传\", \"创建快照\", \"组装镜像接口\", \"快照链接口\", \"取消任务\", \"export image\", \"copy image\", \"import image\", \"body 怎么构造\", \"glance 调通\", and any time you're about to curl a glance endpoint with placeholder values.\n\n<example>\nContext: Need to test an assembled-image export but don't know the body shape or real image/snapshot IDs\nuser: \"我要调 glance 的导出接口测试,body 怎么构造,image_id 从哪拿\"\nassistant: \"body 结构我看 glance-api-reference 的 references/glance_api_bodies.md（n8n 实测样本），具体 image_id/snapshot_id 从 dev-mysql glance 库取最新，鉴权头带三件套（和 seraph 同一套 ksc_auth）。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "glance-deploy-reference",
+          "description": "(glance-skills) Glance 包构建/部署/回滚/重启/状态参考 —— 服务组件、report_state 心跳机制、dev-deploy MCP 工具、打包流程、健康检查。**不写死** tag/节点/IP/端口(每次变),只写方法和已验证路径。\nUse when: 需要部署 glance 到 dev/qa、查 glance 部署状态、回滚 glance、重启 glance 服务、排查 report_state 心跳退出、或部署后接口不通需排查。Trigger phrases: \"部署 glance\", \"glance 部署状态\", \"glance 回滚\", \"glance 重启\", \"glance 健康检查\", \"report_state\", \"glance 心跳\", \"glance 打包\", \"glance_deploy\", \"glance_status\", \"service_restart glance\", \"glance-manage db_sync\".\n\n<example>\nContext: 改了 glance 代码,需要部署到 dev 验证\nuser: \"把 glance 改动部署到 dev\"\nassistant: \"我按 glance-deploy-reference:glance_deploy 构建+部署(dev 是 control 节点)→ glance_status 验证 → 接口连通验证。不写死 tag/IP。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "glance-log-reference",
+          "description": "(glance-skills) Glance 日志结构与关键日志行速查 —— 排查 glance 行为时该 grep 什么、每行意味什么、日志在哪。Read this whenever you grep glance logs to debug image/snapshot/task operations, trace a request_id across logs, understand what a log line means, or find the right log file. Trigger phrases: \"glance 日志怎么看\", \"grep 什么关键词\", \"glance 日志路径\", \"glance 日志轮转\", \"request_id 关联\", \"image upload 日志\", \"snapshot chain 日志\", \"assembled image 日志\", \"report_state 异常日志\", \"task_executor 日志\".\n\n<example>\nContext: Need to find why an assembled image export failed by reading glance logs\nuser: \"我要从 glance 日志看一个导出任务为啥失败,grep 什么\"\nassistant: \"先按 task_id/image_id 在 glance-api 日志 grep 定位,再看 task_executor 日志的异步执行错误行。我看 glance-log-reference 确认路径和关键行。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "glance-mysql-reference",
+          "description": "(glance-skills) Glance MySQL 数据层速查 —— 库表结构、核心 DAO、registry 架构、迁移机制、死锁重试。Read this whenever you query glance MySQL (find images/snapshots/snapshot_chains/tasks), debug image status inconsistency, fetch real params for API calls (image_id/snapshot_id), or understand the db layer vs registry proxy split. Trigger phrases: \"glance mysql 表\", \"glance 库结构\", \"查镜像\", \"查快照链\", \"查任务\", \"glance 索引\", \"glance 迁移\", \"assembled image 表\", \"image_id 从哪查\", \"snapshot uuid 查询\", \"glance registry data_api\", \"glance 死锁\".\n\n<example>\nContext: Need the real image_id and snapshot_id to build an export request body\nuser: \"导出接口要 image_id 和 snapshot_id,从哪查\"\nassistant: \"dev-mysql database=glance:image_id 查 images 表,snapshot_id 查 snapshots 表(按 chain_uuid)。我看 glance-mysql-reference 确认表结构和查询字段。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "glance-openstack-reference",
+          "description": "(glance-skills) Understand how KSC Glance relates to nova/cinder/seraph/keystone — glance is the image service that nova boots VMs from, cinder snapshots become glance images, and assembled-image creation calls seraph/sage to query instances. Read this whenever you trace image boot from nova, volume snapshot to image, assembled image's seraph/cinder calls, or glance notification events. Trigger phrases: \"glance 怎么调 nova\", \"glance 和 cinder 什么关系\", \"镜像启动虚机\", \"卷快照变镜像\", \"组装镜像调 seraph\", \"glance 通知事件\", \"image.create 通知\", \"project snapshot notify\", \"snapshot_sync_notification\", \"glance 和 keystone\", \"assembled image 调 cinder\".\n\n<example>\nContext: Assembled image creation failed at the instance-lookup step\nuser: \"组装镜像创建卡在查实例那步,glance 怎么查实例的\"\nassistant: \"glance 调 seraph/sage 查实例(assembled_images.py:128 _get_instance),再调 cinder 建卷快照(:423)。我看 glance-openstack-reference 确认调用链。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "glance-snapshot-reference",
+          "description": "(glance-skills) KSC Glance 快照管理速查 —— 快照链、项目快照(notify/计费)、组装镜像、任务抢占、KS3 一致性坑。Read this whenever you debug snapshot chains, project snapshot billing/notify, assembled image creation/export, task preemption, or \"image active but snapshot removed from KS3\" inconsistency. Trigger phrases: \"快照链\", \"增量快照\", \"项目快照\", \"组装镜像\", \"snapshot_chain\", \"快照计费\", \"快照 notify\", \"任务抢占\", \"镜像可用但导出失败\", \"KS3 移除快照\", \"add_snapshots\", \"create_image_export_task\", \"assembled_image\", \"preemption_tag\", \"snapshot_project\".\n\n<example>\nContext: An assembled image shows active in glance but export fails\nuser: \"镜像 active 但导出失败,什么原因\"\nassistant: \"可能 KS3 一致性坑——镜像元数据在但底层快照数据被 KS3 移除,glance 不感知。我看 glance-snapshot-reference 确认,导出前先验 disks[].id 对应 KS3 对象健在。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "glance-store-reference",
+          "description": "(glance-skills) KSC Glance 存储后端速查 —— KS3(金山 S3)实现、多 region bucket 配置、NBDKit 加速探测、镜像 location 机制、镜像缓存。Read this whenever you debug KS3 upload/download, find the right ks3 bucket/host for a region, understand NBDKit virtual-size detection, trace image location URIs, or verify KS3 object existence (the KS3 consistency trap). Trigger phrases: \"glance 存储后端\", \"KS3 配置\", \"glance 上传 KS3\", \"NBDKit 加速\", \"镜像 location\", \"多 region bucket\", \"glance_store\", \"ks3_store_host\", \"ks3url\", \"虚拟大小探测\", \"image location URI\", \"assembled+image\", \"KS3 对象是否存在\".\n\n<example>\nContext: Export failed; suspect the snapshot's KS3 object was removed\nuser: \"镜像 active 但导出失败,怎么验 KS3 对象还在不在\"\nassistant: \"glance 不校验 KS3 对象存在(KS3 一致性坑)。我看 glance-store-reference 确认 KS3 location 机制 + 多 region bucket,验 disks[].id 对应对象。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "glance-unit-test-fast",
+          "description": "(glance-skills) Glance 单元测试框架（免安装版），使用预构建镜像 `glance-test-preinstalled` 跳过 install.sh，秒级启动。\n\n使用场景：\n- 需要为 Glance 改动（glance/api、glance/db、glance/domain、store 插件、task 流程）写单元测试\n- 想快速跑仓库自带的 `glance/tests/unit/**` 用例做回归\n- 已有 `glance-test-preinstalled` 镜像，不想每次等 glance-python clone + setup.py install（~3min）\n- 需要频繁启动/重启测试容器（开发调试循环）\n\n触发词：\n- \"glance 单测\"、\"glance 单元测试\"、\"跑 glance 测试\"\n- \"glance-test-preinstalled\"、\"glance fast test\"、\"免安装容器\"\n- \"给 glance 改动补单测\"\n\n与 cinder-unit-test-fast 的差异：\n- 同为 Docker 预构建镜像，但 glance 的运行时是 `glance-python` 的 **centos7** 分支\n- glance 仓库**自带套件大部分能跑**（默认 simple/sqlite 后端），cinder 那边不行\n- 依赖 `mox3` + `oslotest`（老版 oslo 测试栈），不是 cinder 的 `mox`",
+          "input": null
+        },
+        {
+          "name": "glance-runbook-copy-image-list",
+          "description": "(glance-skills) 复制镜像列表不显示修复。当复制共享镜像返回成功但自定义镜像列表不显示、搜索能显示、image_properties 的 image_type 是 share 而非 snapshot 时使用。触发词：复制镜像、列表不显示、image_type、share vs snapshot、自定义镜像列表。",
+          "input": null
+        },
+        {
+          "name": "nova-abnormal-instance-scan",
+          "description": "(nova-skills) Enumerate Nova instances with abnormal status (error / stuck task / stuck build / empty task_state) within a time window and region. Use when user says \"查异常实例\", \"本周哪些VM异常\", \"abnormal instances\", \"卡住的VM\", or before handing candidates to per-instance RCA.\n\n<example>\nContext: 想知道本周 qa 环境有哪些异常 VM\nuser: \"查一下本周 qa 的异常实例\"\nassistant: \"我来按时间窗口和区域扫描异常实例清单。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-api-reference",
+          "description": "(nova-skills) Call nova dev/qa APIs with confidence — the complete reference for endpoints, environment, and real params mined from logs. Never guess from repo defaults, never ask a human to hand-feed them. Use whenever you need to call any nova API — the standard OpenStack compute endpoints (`POST /v2/{tenant}/servers` create, `POST /v2/{tenant}/servers/{id}/action` os-stop/os-start/os-resetState/reboot, `DELETE`) — but don't have valid endpoint/tenant/token/body, or a created VM keeps landing in ERROR, or a building VM won't delete. Covers dev+qa environments (endpoint/tenant/token/auth all re-derive from live logs). Trigger phrases: \"调 nova 接口\", \"nova 端点\", \"创建虚机测试\", \"从日志拿参数\", \"body 怎么构造\", \"虚机创建进 error\", \"卡 building 删不掉\", \"os-resetState\", \"dev 接口调通\", \"nova curl\", and any time you're about to curl a nova endpoint with placeholder values.\n\n<example>\nContext: Need to test a nova change but don't know the dev endpoint's real token/body\nuser: \"我要调 nova dev 的创建接口测试，参数从哪搞\"\nassistant: \"我从 nova-api 日志的 Rest API: 行挖真实 body + 用 request_id 桥接挖鉴权 token，不靠猜。\"\n</example>\n\n<example>\nContext: A VM stuck in building won't delete via normal DELETE\nuser: \"有台虚机卡 building 删不掉，怎么删\"\nassistant: \"building/spawning 中 task_state 非 None，先 os-resetState 重置到 error（带 delay:true）再 DELETE。我看 nova-api-reference 确认流程。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-component-reference",
+          "description": "(nova-skills) Understand how nova relates to cinder/glance/neutron/seraph — nova 是 OpenStack 计算核心,调 cinder(卷)/glance(镜像)/neutron(网络)都是 HTTP 调用,各有超时;seraph 是 nova 之上的编排层 + 事件续接层。Read this whenever you trace a request across nova↔cinder/glance/neutron, debug 三方服务卡点(libvirtd/neutron/ESSD/KDFS/Glance/KS3/Cinder), understand 超时栈/锁放大, or figure out why a VM operation hangs. Trigger phrases: \"nova 怎么调 cinder\", \"nova 调 glance 超时\", \"三方服务卡点\", \"libvirt 卡住\", \"COMPUTE_RESOURCE_SEMAPHORE\", \"超时栈\", \"锁放大\", \"nova 和 seraph 什么关系\", \"虚机操作卡住等三方\", \"按 task_state 反推根因\".\n\n<example>\nContext: A VM stuck in building, compute_nodes.updated_at stalled\nuser: \"虚机卡 building，compute_nodes updated_at 不动了，啥问题\"\nassistant: \"libvirt 死连接卡周期任务,持 COMPUTE_RESOURCE_SEMAPHORE 互斥拖死创建。我看 nova-component-reference 确认锁放大矩阵。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-deploy-reference",
+          "description": "(nova-skills) Nova 包构建与 dev/qa 部署的完整方法参考 —— install.sh 打包/安装、configure_release.sh 按 IDC 发布配置、dev-deploy MCP 工具(nova_deploy/rollback/status)、systemd+god 启动、版本号规则、配置结构、健康检查。**不写死** tag/节点/IP(每次变),只写方法和已验证路径。\nUse when: 需要打 nova 包部署到 dev/qa、查 nova 部署状态、回滚 nova、重启 nova 服务,或部署后服务不通需排查。Trigger phrases: \"部署 nova\", \"打 nova 包\", \"nova_deploy\", \"nova 部署状态\", \"nova 回滚\", \"nova 重启\", \"install.sh\", \"configure_release\", \"nova 版本号\", \"nova systemd\", \"nova god 监控\", \"nova 配置段\".\n\n<example>\nContext: 改了 nova 代码,需要部署到 dev 验证\nuser: \"把 nova 改动部署到 dev\"\nassistant: \"我按 nova-deploy-reference:nova_deploy 打包+部署(install.sh package → nova_deploy)→ nova_status 验证健康。不写死 tag/IP。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-diagnose-reference",
+          "description": "(nova-skills) Nova 排查诊断总纲 —— 按 task_state 反推根因、锁放大排查(COMPUTE_RESOURCE_SEMAPHORE)、超时栈反推三方服务、实战排查模式(卡 building/spawning/deleting/starting/creating、热迁移 broken pipe、ESSD daemon 崩、删盘恢复)、诊断流程(DB→日志→三方)、现象≠根因的教训。搭配 incident-kb 用(方法论+案例库)。Read this whenever you debug a stuck VM, investigate 卡 building/spawning/deleting, trace 三方服务卡点, or need a systematic diagnosis method. Trigger phrases: \"虚机卡住\", \"卡 building\", \"卡 spawning\", \"卡 deleting\", \"卡 starting\", \"卡 creating\", \"task_state 反推根因\", \"COMPUTE_RESOURCE_SEMAPHORE\", \"锁放大\", \"超时栈\", \"现象不等于根因\", \"nova 排查\", \"诊断流程\", \"incident-kb\".\n\n<example>\nContext: A VM stuck in building, need systematic diagnosis\nuser: \"有台虚机卡 building 半天了，怎么系统排查\"\nassistant: \"按 nova-diagnose-reference 的诊断流程:先 DB 看 task_state 精确值→按 task_state 反推→查三方服务。building/None 是 libvirt 死连接,看 compute_nodes.updated_at 停滞。先查 incident-kb 有无历史案例。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-e2e-test",
+          "description": "(nova-skills) Nova 改动端到端测试全闭环——设计用例(100% 覆盖)→ 执行取证(诚实不欺报,无 dev-api 走 curl)→ evals 格式化 → 可视化报告。一个 skill 自包含设计+执行+evals+可视化的方法论。**核心:不写死参数,从环境实测派生**(参数按 nova-api-reference 从日志挖)。Use when: nova 改动需要端到端测试,或已有用例想转 evals 格式跑并出可视化报告。Trigger phrases: \"测 nova 改动\", \"nova 端到端测试\", \"给创建/关机/迁移流程设计用例并执行\", \"用 evals 测 nova\", \"出 nova 测试可视化报告\", \"把 nova 用例转 evals\", \"nova 改动怎么测\", \"执行 nova 测试用例\".\n\n<example>\nContext: A nova compute change needs end-to-end verification\nuser: \"用 evals 把这个 compute 改动端到端测一遍,出可视化报告\"\nassistant: \"我先列分支清单+映射表保证 100% 覆盖,转 evals.json,按 nova-api-reference 从日志取参 curl 执行,落 iteration-N/eval-ID/,填 grading.json,最后 generate_review.py 出 review.html。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-limiter-reference",
+          "description": "(nova-skills) Nova 创建限流器速查 —— 滑动窗口算法(秒级 slot Hash + 跨窗口求和)、Lua HINCRBY+EXPIRE 原子、令牌返还(调度失败还原始窗口)、白名单租户(仅 rate_limit_targets 内限流)、fail-open、monkey-patch 触发点、Redis key 清单、动态配置(Redis Hash + 30s 缓存)。Read this whenever you debug 创建限流/429, query rate limit Redis state, investigate 令牌泄漏/窗口漂移/锁竞争, or understand 限流触发链. Trigger phrases: \"nova 限流\", \"创建限流\", \"rate_limit\", \"滑动窗口\", \"令牌返还\", \"return_tokens\", \"check_rate_limit\", \"nova:instance_create_rate\", \"限流 Lua\", \"429 TooManyRequests\", \"限流白名单\", \"rate_limit_targets\", \"limiter 配置\".\n\n<example>\nContext: VM creates returning 429, suspect rate limiter\nuser: \"创建虚机返回 429，限流器是不是误判了\"\nassistant: \"限流是滑动窗口,按租户白名单。我看 nova-limiter-reference 确认 key 结构,用 dev-redis 查 nova:instance_create_rate:* 看窗口计数和配置。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-log-reference",
+          "description": "(nova-skills) Nova 日志结构与关键日志行速查 —— 子服务清单(bin/ 入口,WSGI vs RPC)、日志配置(log_dir + debug + context 格式串)、各子服务关键行速查表(nova-api/nova-compute/nova-scheduler/nova-conductor/nova-api-metadata)、request_id 桥接(跨服务串联 + X-Openstack-Request-Id 响应头)、instance_faults 写入链、精准 grep 铁律。Read this whenever you grep nova logs to debug, trace a request_id across services, understand what a log line means, or decide which keyword to grep. Trigger phrases: \"nova 日志怎么看\", \"nova 日志路径\", \"grep 什么关键词\", \"Rest API 行\", \"request_id 关联\", \"nova-compute 日志\", \"nova-scheduler 选主机日志\", \"instance_faults 日志\", \"context 格式串\", \"nova-api 日志\".\n\n<example>\nContext: Need to find why a VM failed to spawn by reading nova logs\nuser: \"我要从 nova 日志看一台虚机为啥创建失败，grep 什么\"\nassistant: \"先按 request_id grep nova-api 的 Rest API: 行拿 body，再 grep 同 request_id 的 nova-compute 看 spawn/Setting instance vm_state to ERROR + instance_faults。我看 nova-log-reference 确认关键行。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-mysql-reference",
+          "description": "(nova-skills) Nova MySQL 数据层速查 —— 表清单、instances 状态机(vm_state/task_state/power_state)、compute_nodes 与 resource_tracker、配额 reserve/commit/rollback、block_device_mapping 与迁移、instance_faults、enable_track_resource 资源漏算 bug、qa 老 schema 差异。Read this whenever you query nova MySQL (mysql_query/explain), debug instance state transitions, investigate 资源超卖/配额/迁移卷/BDM, or trace instance faults. Trigger phrases: \"nova mysql 表\", \"instances 状态机\", \"vm_state task_state\", \"compute_nodes 资源\", \"enable_track_resource\", \"配额 reserve commit\", \"block_device_mapping\", \"instance_faults\", \"qa schema 差异\", \"nova 软删除\".\n\n<example>\nContext: A stopped EBS instance's resource not counted, scheduler oversells\nuser: \"关机的 EBS 实例资源没算进 compute_nodes，调度器超卖\"\nassistant: \"这是 enable_track_resource=0 + is_removed_instance 的 bug。我看 nova-mysql-reference 确认 resource_tracker:2462 的逻辑。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-rate-limit-dashboard",
+          "description": "(nova-skills) Generate interactive HTML dashboards for Nova instance-create rate limiter.\nUse when user says \"限流看板\", \"限流可视化\", \"rate limit dashboard\", \"生成限流图表\",\nor wants to visualize rate-limit metrics from logs.\n\n<example>\nContext:用户想查看限流运行状况\nuser: \"生成限流看板\"\nassistant: \"我来从日志提取限流指标并生成可视化仪表盘。\"\n</example>\n\n<example>\nContext:用户指定了日期和主机\nuser: \"帮我生成 10.240.1.239 昨天的限流看板\"\nassistant: \"我来查询昨天的限流日志并生成仪表盘。\"\n</example>nova-",
+          "input": null
+        },
+        {
+          "name": "nova-redis-reference",
+          "description": "(nova-skills) Nova Redis 数据层速查 —— Redis 在 nova 的用途(DB 镜像缓存驱动 compute_node/service/resource_reservation/IAM token + 分布式锁 DistributedLock/V2)、[redis] 配置段、连接(StrictRedisCluster)、key 命名规则。**不包含限流**(限流见 nova-limiter-reference)。Read this whenever you query nova Redis (redis_get/hget/hgetall/keys), debug Redis 缓存不一致, or investigate 分布式锁. Trigger phrases: \"nova redis\", \"nova redis key\", \"compute_node 缓存\", \"nova_service 缓存\", \"DistributedLock\", \"redis_driver\", \"nova 缓存不一致\", \"redis 配置段\", \"[redis] hosts\".\n\n<example>\nContext: compute_nodes data stale, suspect Redis cache not invalidating\nuser: \"compute_nodes 数据和 DB 不一致，是不是 Redis 缓存没刷\"\nassistant: \"nova 用 Redis 做 compute_node 的 DB 镜像缓存(nova_compute_node_<id>)。我看 nova-redis-reference 确认 key 结构和失效机制。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-rpc-chain-diagnosis",
+          "description": "(nova-skills) Nova RPC 链路阻塞定位法 —— 链路/区域级视角:顺着 createServer 链路逐段对比 send/recv 数量 + Took 耗时定位阻塞点(光看数量只看到\"归零\"不知为什么,必须加耗时)。含 5 个可复制 beidou 查询语句(实测验证)、select_hosts 同步 call 耗时失控排查、连接池/worker 占满铁证(notify 不归零但 select_hosts 归零)、beidou 查询坑(region 字段/SUBSTRING/aggInterval/fieldStats 实测修正)、Grafana Prometheus 回溯 MQ 历史。区别于 nova-diagnose-reference(单实例 task_state 反推)和 nova-log-reference(单实例 request_id grep)——本 skill 是链路聚合统计视角,用于 region 级建机慢/积压/RPC 超时/MQ 压力排查。Read this whenever you debug region-wide boot slowness, queue backlog, RPC timeout, MQ pressure, channels surge, or need to locate which RPC segment blocks by comparing send/recv counts across the createServer chain. Trigger phrases: \"建机慢\", \"积压\", \"RPC 超时\", \"MQ 打爆\", \"MQ 压力\", \"select_hosts 慢\", \"通道暴涨\", \"channels 暴涨\", \"链路阻塞\", \"conductor 停摆\", \"建机失败 region 级\", \"输入 vs 消费\", \"send recv 对比\", \"Took 耗时\".\n\n<example>\nContext: Region-wide boot failures, MQ under pressure, need to find which RPC segment blocks\nuser: \"bj6 整个 region 建机都慢/失败，MQ 像是打爆了，怎么定位是哪一段卡住\"\nassistant: \"按 nova-rpc-chain-diagnosis 的链路定位法:先查输入 vs 消费速率(action:createServer vs scheduler.run_instance.end,aggInterval 分桶对比)确认积压,再查 select_hosts 耗分布(\\\"select hosts\\\" AND Took,看 fieldStats.duration)定位是不是同步 call 失控,最后对比 notify(cast)vs select_hosts(call)——notify 不归零但 select_hosts 归零=连接池占满。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "nova-unit-test-fast",
+          "description": "(nova-skills) Nova 单元测试框架（免安装版），使用预构建镜像跳过 install.sh，秒级启动。\n\n使用场景：\n- 用户需要为 Nova 模块编写单元测试，且希望快速启动容器\n- 已有 nova-test-preinstalled 镜像，不想每次等 install.sh（~3min）\n- 需要频繁启动/重启测试容器（开发调试循环）\n- 需要 Docker 容器中运行 Nova 测试，优先快速启动\n\n触发词：\n- \"Nova 免安装测试\"、\"Nova fast test\"、\"快速测试\"\n- \"nova-test-preinstalled\"、\"preinstalled\"\n- \"跳过 install\"、\"免安装容器\"\n\n与 nova-unit-test 的区别：\n- nova-unit-test: 运行时安装（每次启动 ~3min），镜像小\n- nova-unit-test-fast: 构建时安装（启动 ~5s），镜像大",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-abnormal-resource-cleanup",
+          "description": "(nova-skills) 异常实例与云盘退订遗留清理。当巡检/告警/客户反馈发现异常实例或云盘（卡 deleting / 残留 available / 孤儿），订单已退订但资源未清理、需人工兜底时使用（典型 kec.E001 CinderException 404）。触发词：异常实例清理、云盘退订遗留、孤儿盘清理、手动清理、卡deleting、资源残留、退订未删。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-dpu-vif-missing",
+          "description": "(nova-skills) DPU 实例丢 vgw 网卡修复。当 DPU 实例能开机但丢 vgw 网卡/VNC 连不上/队列数异常、etcd 模板 /template/<cluster>-DPU 缺 {% for n in config.net %} interface 段时使用。触发词：DPU、vgw网卡丢失、VIF missing、etcd模板、interface、队列数。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-empty-product-tag",
+          "description": "(nova-skills) 整机镜像 product_tag 空修复。当 nova 建机报 kec.E009/kec.G001 而 cinder-volume 全正常、整机镜像 image_properties.product_tag 为空串、cinder clone 空串转 None 传 EBS 校验失败时使用。触发词：product_tag、kec.E009、kec.G001、整机镜像、EBS schema、clone。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-metadata-proxy-hijack",
+          "description": "(nova-skills) 虚机 metadata 串号（虚机内 http_proxy 代理劫持）定位与处置。当虚机内 curl metadata 接口返回的 instance-id 与控制台 vmid 不一致（串号）时使用（典型：`http_proxy=127.0.0.1:8118` privoxy，`curl --noproxy '*'` 恢复正常）。触发词：metadata串号、instance-id不一致、http_proxy、privoxy、8118、curl --noproxy、虚机内代理。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-novalidhost-dpu-whitelist",
+          "description": "(nova-skills) 建机 NoValidHost(DPU 白名单空集)修复。当调度阶段 NoValidHost(kec.G002)、DPUWhiteListFilter 把唯一 host 滤掉、selected hosts=[] 时使用。触发词：NoValidHost、DPU白名单、kec.G002、DPUWhiteListFilter、X7-test。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-novalidhost-numa-filter",
+          "description": "(nova-skills) 建机 NoValidHost(NUMA 拓扑缺失)修复。当调度阶段 NoValidHost(kec.G002)、NUMAFilter 报 No host NUMA topology、compute_nodes.numa_topology 为空、flavor 带 numa_nodes 绑核时使用。触发词：NoValidHost、NUMAFilter、NUMA topology、kec.G002、绑核。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-novalidhost-real-memory",
+          "description": "(nova-skills) 建机 NoValidHost(真实内存阈值)修复。当调度阶段 NoValidHost(kec.G002)、KscRealMemoryFilter 报 real memory over threshold、管理 OS MemAvailable 低于 real_memory_buffer(默认 4096)时使用。触发词：NoValidHost、RealMemoryFilter、real memory over threshold、kec.G002、real_memory_buffer。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-pci-slot-exhaustion",
+          "description": "(nova-skills) 挂网卡 PCI 槽位耗尽修复。当实例持续刷 InstancePowerConflict(kec.G014)、每~60s 一条、往前追是挂网卡 attachDeviceFlags 报 No more available PCI slots 时使用。触发词：kec.G014、InstancePowerConflict、PCI slots、No more available PCI、挂网卡。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-poweroff-queue-residue",
+          "description": "(nova-skills) 关机抢占队列残留修复。当软关机 wfA 被强制关机 wfB 抢占、wfB 报错置 ERROR 但 handle_queue PENDING 槽位永不释放、后续 delete 无限挂起(HTTP 000)时使用。触发词：关机抢占、HandleQueue、槽位残留、delete挂起、HTTP 000、workflow ERROR。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-rack-drg-tor",
+          "description": "(nova-skills) 机柜容灾组 rack 元数据修复。当机柜级容灾组建机 kec.G002、selected hosts=[]、scheduler 日志 has no rack metadata / host_rack_dict={}、主机只配 tor 没配 rack 时使用。触发词：机柜容灾、rack metadata、kec.G002、host_rack_dict、DRG、tor。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-vdi-cross-ebs-cluster",
+          "description": "(nova-skills) 建机 VDI 跨 EBS 集群修复。当 DPU 实例建机 spawn 阶段 attach 系统盘报 kec.E015、bdev_am_client ret:4、vdi not found(系统盘 VDI 与 VM 不在同一 EBS 集群)时使用。触发词：kec.E015、bdev_am_client、vdi not found、AZMaster、跨EBS集群、DPU。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-vif-stuck-being-migrated",
+          "description": "(nova-skills) VIF 卡 being_migrated 修复。当热迁移失败(尤其 Broken pipe)后实例状态看似正常但 VIF 卡 being_migrated、再迁报 kec.F011 时使用。触发词：being_migrated、kec.F011、热迁移失败、VIF、rollback_migration。",
+          "input": null
+        },
+        {
+          "name": "nova-runbook-vm-stuck-deleting",
+          "description": "(nova-skills) 虚机卡 deleting 释放资源。当实例 vm_state=deleting 反复删不掉、且 compute_nodes 资源未释放时使用（典型 kec.E001 CinderException 404）。触发词：卡deleting、资源不释放、vcpus_used 虚高、删不掉。",
+          "input": null
+        },
+        {
+          "name": "seraph-runbook-orphan-volume",
+          "description": "(seraph-skills) 孤儿盘清理。当 seraph 批量建机失败后预建的数据盘 Cinder 侧 available 但从未挂载成孤儿、实例 error/host=None、workflow 卡 RUNNING 未回滚时使用。触发词：孤儿盘、orphan volume、建机失败回滚、available未挂载、workflow RUNNING。",
+          "input": null
+        },
+        {
+          "name": "seraph-api-reference",
+          "description": "(seraph-skills) Call seraph dev/qa APIs with confidence — the complete reference for endpoints, environment, and real params mined from logs. Never guess from repo defaults, never ask a human to hand-feed them. Use whenever you need to call any seraph API — the two core entry points (`POST /:tenantid/workflows` dispatched by body handle, `POST /:tenantid/passthrough` dispatched by `action` field) plus 18 auxiliary endpoints — but don't have valid port/token/tenant/body, or a created VM keeps landing in ERROR. Covers dev+qa environments (nodes/port/logs/auth all re-derive from live systems). Trigger phrases: \"调 seraph 接口\", \"seraph 端点\", \"创建虚机测试\", \"从日志拿参数\", \"body 怎么构造\", \"虚机创建进 error\", \"开机能用的参数\", \"dev 接口调通\", \"passthrough 透传\", and any time you're about to curl a seraph endpoint with placeholder values.\n\n<example>\nContext: Need to test a seraph workflow change but don't know the dev endpoint's real token/body\nuser: \"我要调 seraph dev 的关机接口测试，参数从哪搞\"\nassistant: \"我来从 dev seraph 日志挖真实参数，不靠猜。\"\n</example>\n\n<example>\nContext: A created VM keeps going to ERROR state right after launch\nuser: \"我照着日志抄的 body 创建虚机，还是进 error 了\"\nassistant: \"大概率是 body 构造问题，我来按取参方法核对，重点查 volumes 字段。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "seraph-deploy-reference",
+          "description": "(seraph-skills) Seraph 本地打镜像 + dev/qa 部署的完整方法参考 —— base/app 拆分离线打包、--provenance=false 干净 manifest、dev-deploy MCP 五工具、健康检查正确判断(401 即健康)、已知 bug。**不写死** tag/容器名/IP(每次变),只写方法和已验证路径。\nUse when: 需要打 seraph 镜像部署到 dev/qa、查 seraph 部署状态、回滚 seraph、清理旧镜像,或部署后接口不通需排查(健康检查判断)。Trigger phrases: \"部署 seraph\", \"打 seraph 镜像\", \"seraph_deploy\", \"seraph_build\", \"seraph 部署状态\", \"seraph 回滚\", \"seraph 清理镜像\", \"seraph 健康检查\", \"401 算健康吗\", \"base/app 拆分\", \"provenance false\".\n\n<example>\nContext: 改了 seraph 代码,需要部署到 dev 验证\nuser: \"把 seraph 改动部署到 dev\"\nassistant: \"我按 seraph-deploy-reference:seraph_build 打包(base/app 拆分+--provenance=false)→ seraph_deploy 部署 → seraph_status 验证健康(401 即健康)。不写死 tag/IP。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "seraph-e2e-test",
+          "description": "(seraph-skills) Seraph 改动端到端测试全闭环——设计用例(100% 覆盖)→ 执行取证(诚实不欺报)→ evals 格式化 → 可视化报告。一个 skill 自包含原 case-design(写/覆盖率)+ execution(执行/诚实取证)+ evals(格式化+可视化)三者的方法论,不再依赖另两个 skill。\nUse when: seraph workflow/queue/proxy 改动需要端到端测试,或已有用例想转 evals 格式跑并出可视化报告。Trigger phrases: \"测 seraph 改动\", \"seraph 端到端测试\", \"给关机/开机/删除/迁移流程设计用例并执行\", \"用 evals 测 seraph\", \"出 seraph 测试可视化报告\", \"把 seraph 用例转 evals\", \"seraph 改动怎么测\", \"执行 seraph 测试用例\"。\n\n<example>\nContext: Leador 改密方案(nova_power_off 入 noRunHandleQueueWorkflows)需端到端验证\nuser: \"用 evals 把改密端到端测一遍,出可视化报告\"\nassistant: \"我先列分支清单+映射表保证 100% 覆盖,转 evals.json,执行落 iteration-N/eval-ID/,填 grading.json,最后 generate_review.py 出 review.html。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "seraph-etcd-reference",
+          "description": "(seraph-skills) Seraph etcd key 结构与热更新机制速查 —— key 前缀清单、no-lock 轮询、etcd vs mongo 分工。Read this whenever you query seraph etcd (list keys / get a key), debug no-lock / noRunHandleQueue hot update, understand what lives in etcd vs mongo, or sync a workflow yaml. Trigger phrases: \"seraph etcd key\", \"etcd 前缀\", \"no_run_handle_queue\", \"no-lock 列表\", \"热更新\", \"workflow yaml 存哪\", \"type-mapping\", \"etcd vs mongo\", \"etcd watch 还是轮询\", \"改 yaml 同步 etcd\".\n\n<example>\nContext: Need to check which workflows skip handle_queue exclusion\nuser: \"怎么查 seraph 哪些 workflow 不走排他队列\"\nassistant: \"存 etcd /seraph/queue/no_run_handle_queue，JSON 数组。用 etcd_list_keys 看现值。我看 seraph-etcd-reference 确认 key 和热更新方式。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "seraph-log-reference",
+          "description": "(seraph-skills) Seraph 日志结构与关键日志行速查 —— 排查 seraph 行为时该 grep 什么、每行意味着什么、打点在哪。Read this whenever you grep seraph logs to debug a workflow, trace a request_id across logs, understand what a log line means, or decide which keyword to grep. Trigger phrases: \"seraph 日志怎么看\", \"grep 什么关键词\", \"Request workflow 行\", \"task success/failure 日志\", \"auth success 日志\", \"日志格式\", \"日志路径\", \"changeStream watch 日志\", \"publish message 日志\", \"request_id 关联\".\n\n<example>\nContext: Need to find why a workflow failed by reading seraph logs\nuser: \"我要从 seraph 日志看一个 workflow 为啥失败，grep 什么\"\nassistant: \"先按 request_id grep 定位 Request workflow 行拿 handle/body，再 grep 同 request_id 的 task running failure 行看 reason。我看 seraph-log-reference 确认关键行。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "seraph-mongo-reference",
+          "description": "(seraph-skills) Seraph MongoDB 数据层速查 —— 集合清单、ChangeStream 机制、索引、重入、排他队列。Read this whenever you query seraph MongoDB (find/count/explain), debug ChangeStream lag, investigate 关机慢 / workflow 卡住等事件, understand handle_queue 排他, or trace workflow/task execution state. Trigger phrases: \"seraph mongo 集合\", \"ChangeStream 延迟\", \"关机慢 mongo\", \"proxy_message 事件\", \"handle_queue 排他\", \"workflow_execution\", \"task_execution 重入\", \"seraph 索引\", \"oplog 读放大\", \"加索引无效\".\n\n<example>\nContext: Power-off workflows are slow and ChangeStream lag is suspected\nuser: \"关机慢，听说跟 mongo ChangeStream 有关，加索引能解决吗\"\nassistant: \"不能。ChangeStream 只 watch proxy_message，tail 的是 local.oplog.rs(capped)，给业务集合加索引无效。我看 seraph-mongo-reference 确认根因。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "seraph-openstack-reference",
+          "description": "(seraph-skills) Understand how seraph relates to nova/cinder/glance — seraph is an orchestration + event-driven continuation layer ON TOP of nova, not a thin proxy. Read this whenever you need to trace a request from console → seraph → nova, understand why a workflow task hangs waiting for a nova event, debug seraph↔nova interaction, or figure out how a workflow yaml orchestrates nova calls. Trigger phrases: \"seraph 怎么调 nova\", \"workflow 怎么编排\", \"事件怎么续接\", \"seraph 和 nova 什么关系\", \"虚机操作卡住等事件\", \"passthrough 透传到哪\", \"nova-api 兜底\", \"change_task_state\", \"compute.instance.*.end 事件\".\n\n<example>\nContext: A power-off workflow task hangs and the VM stays in stopping state\nuser: \"关机 workflow 卡在一个 task 不动了，seraph 这边到底在等什么\"\nassistant: \"seraph 关机分两步：先调 nova 关机，再用 ChangeStream 等 nova 的 compute.instance.power_off.end 事件续接。卡住多半是事件没到。我看 seraph-openstack-reference 确认事件续接链路。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "api-doc",
+          "description": "(other-skills) 整理和生成完整的API接口文档，包括请求参数、响应体和字段说明",
+          "input": null
+        },
+        {
+          "name": "code-review-html",
+          "description": "(other-skills) Generate visual side-by-side HTML code review files from git commits using diff2html. Use when the user wants to create a reviewable HTML diff for a set of commits, whether by author, by commit range, or by branch. Also generates optional Markdown summary documents. Triggers: \"生成评审\", \"可视化review\", \"review html\", \"code review file\", \"diff html\", \"看diff\", \"评审文件\".",
+          "input": null
+        },
+        {
+          "name": "patch-commit-generator",
+          "description": "(other-skills) Generates structured commit messages following team patch standards. Use when writing commits, reviewing staged changes, or splitting patches by component/architecture layer.",
+          "input": null
+        },
+        {
+          "name": "dev-delivery-playbook",
+          "description": "(other-skills) 分阶段交付的开发范式（两种互补形态）。Use when: (1) 多文件/多阶段的纯代码改动，需按阶段拆分、逐阶段用 code-review-html 验收；(2) 改动需要人工改节点配置 + 重启 + e2e 端到端验证（如改 nova/cinder 配置、装依赖、清 host key 等 MCP 白名单外操作）；(3) 方案评审通过后进开发、需用户逐阶段把关的交付。不用于单文件小改（直接改）。",
+          "input": null
+        },
+        {
+          "name": "diagnose-entry",
+          "description": "(other-skills) OpenStack 线上问题排查入口调度器。当用户给出一个线上故障/异常现象(实例状态异常、建机失败、卷卡住、快照复制卡、虚机卡进度等)要求排查时,先调用此 skill。它会引导 agent 按'先查已知→再拿数据→最后推理'的顺序,正确使用 incident-kb(历史故障)、query-kb(查询语句)、qa_ai_search(团队知识库)、kscc memory 四个知识源,避免上来就盲查或重复踩已知的坑。Use when: 用户说'查一下这个虚机/盘/快照''排查 xxx 失败''xxx 卡住了',或给出 instance_uuid/volume_id/snapshot_id/image_id + 异常现象要排查。",
+          "input": null
+        },
+        {
+          "name": "fast-answer",
+          "description": "(other-skills) OpenStack 快速问答（确定性 · 只读 · 带证据）。给定 nova/cinder/glance 的『事实型』问题——这个卷属于哪个租户/挂哪台 VM、这个实例的全息身份、这个请求连哪个 MQ 集群、这个配置实际值、这个 IP/网卡/request_id 是谁的、某资源何时创建——从已实测的 query-kb 目录（144 条）精确路由到可执行查询，调用只读 MCP 执行，返回准确答案 + 原始证据。也能回答『有哪些问题可问 / 哪些已有确定答案』。Use when: 用户问『X 是什么 / 在哪 / 哪个 / 多少 / 有没有』这类有唯一正确、1-3 步可答的事实；或给出 volume_id / instance_uuid / snapshot_id / host / request_id / tenant / image_id 要查具体值。不用于『为什么坏 / 为什么慢 / 为什么卡』这类需多步因果推断的深度排障——那走 diagnose-entry。",
+          "input": null
+        },
+        {
+          "name": "incident-kb",
+          "description": "(other-skills) 跨组件共享的运维知识库(SQLite+FTS5)。把故障/踩坑/排查手册/已知问题结构化录入并检索,沉淀排查经验避免重复踩坑。\nUse when: (1) 排查完一个故障要记录时 \"把这个故障记下来/录入知识库\"; (2) 遇到问题想查是否已知 \"之前遇到过这种吗/查一下有没有类似故障\"; (3) 想沉淀排查模式 \"把这套排查方法存成手册\"; (4) 跨组件复盘统计 \"统计一下根因分布/某错误码都有哪些根因\"。\n\n<example>\nContext: 刚排查完一个故障\nuser: \"把这次 essd daemon 挂的故障记到知识库\"\nassistant: \"我来结构化录入,包含现象/根因/排查链/复发信号。\"\n</example>\n\n<example>\nContext: 遇到疑似已知问题\nuser: \"创建报 Connection closed by peer,之前有没有遇到过\"\nassistant: \"我查一下知识库……命中 INC-20260831-001,是本机 essd daemon 挂了。\"\n</example>",
+          "input": null
+        },
+        {
+          "name": "mcp-creator-reference",
+          "description": "(other-skills) 创建或扩展 OpenStack 运维 MCP server 的参考指南。当需要 (1) 在现有运维 MCP server（openstack-log / history-cheatsheet / cloud-vm 等）新增工具，(2) 新建一个运维 MCP server，(3) 设计经跳板机 SSH 到远程节点执行命令的工具，或 (4) 评审运维 MCP 工具的安全性时使用。覆盖本仓库的手写 JSON-RPC 模式、SSH 执行模板、resolve_hosts 复用、四重安全校验机制与部署流程；附录通用 MCP SDK（fastmcp / TS SDK）路径。",
+          "input": null
+        },
+        {
+          "name": "monitor-watchdog",
+          "description": "(other-skills) 盯盘/巡检 cron 模板与汇报策略（OpenStack 运维）。Use when: (1) 压测/开机潮期间要定时盯盘（MQ 积压 / select_hosts Took / MySQL / 限流）；(2) 搭限流 watchdog cron（白名单租户大批量建机）；(3) 需要盯盘的输入 prompt 模板、输出汇报格式、通知策略（正常静默、异常告警、结尾总结）。不用于一次性查询（那是 fast-answer）。",
+          "input": null
+        },
+        {
+          "name": "online-deploy-notice",
+          "description": "(other-skills) 查 WPS365 上线通知群的上线/变更通知——nova 线上问题讨论组(chat_id 5399624)按时间翻卡片消息拿上线单(哪些 region/服务/时间/执行人/状态)。seraph/nova/cinder/glance 等 4 组件上线都在此群通知,先一半机房再另一半。Use when 用户问\"最近上线通知/上线了哪些 region/某服务上线情况/查上线单\",或上线后需确认哪些 region 上了。触发词 \"上线通知\" \"上线了哪些\" \"查上线单\" \"上线情况\" \"什么时候上线\" \"上线进度\" \"变更通知\"。",
+          "input": null
+        },
+        {
+          "name": "runbook-extractor",
+          "description": "(other-skills) 把 query-kb 知识库里的确定性解决方式(runbook 型)批量提炼成可执行 SKILL.md 专家团。当用户想把知识库封装成 skill、从 query-kb 提炼 runbook、建运维专家团、把某个确定性场景做成可复用 skill 时使用。触发词：提炼runbook、封装专家团、query-kb转skill、确定性解决方式。",
+          "input": null
+        },
+        {
+          "name": "save-query",
+          "description": "(other-skills) 把刚排查用过的查询方法（MySQL 语句 / ssh 日志 grep / 北斗检索 / MongoDB / Redis / etcd）沉淀到 query-kb 知识库。这是知识沉淀的单一入口：Use when 用户说\"保存查询到知识库\"、\"记一下这个查询\"、\"存成查询笔记\"、\"/save-query\"，或排查完故障想把可复制语句沉淀下来。先把排查过程拆成 atomic 笔记（场景 → 多条查询），按查询规范写入并更新 MOC，再单向派生同步到 incident-kb；确定性处置提示 `/runbook-extractor` 提炼成 skill，流程时序提示 `flow-viz-add-card` 画教学卡片。",
+          "input": null
+        },
+        {
+          "name": "extract",
+          "description": "(si) Turn a proven pattern or debugging solution into a standalone reusable skill with SKILL.md, reference docs, and examples. Use when the user runs /si:extract or asks to package a recurring solution from memory into a skill.",
+          "input": null
+        },
+        {
+          "name": "memory-review",
+          "description": "(si) Analyze auto-memory for promotion candidates, stale entries, consolidation opportunities, and health metrics. Use when the user runs /si:memory-review or asks what has been learned and what should be promoted or pruned.",
+          "input": null
+        },
+        {
+          "name": "memory-status",
+          "description": "(si) Memory health dashboard showing line counts, topic files, capacity, stale entries, and recommendations. Use when the user runs /si:memory-status or asks how full or healthy the agent memory is.",
+          "input": null
+        },
+        {
+          "name": "promote",
+          "description": "(si) Graduate a proven pattern from auto-memory (MEMORY.md) to KSCC.md or .kscc/rules/ for permanent enforcement. Use when the user runs /si:promote or asks to make a learned behavior permanent.",
+          "input": null
+        },
+        {
+          "name": "remember",
+          "description": "(si) Explicitly save important knowledge to auto-memory with timestamp and context. Use when a discovery is too important to rely on auto-capture.",
+          "input": null
+        },
+        {
+          "name": "llm-wiki",
+          "description": "(llm-wiki) Use when building or maintaining a persistent personal knowledge base (second brain) in Obsidian where an LLM incrementally ingests sources, updates entity/concept pages, maintains cross-references, and keeps a synthesis current. Triggers include \"second brain\", \"Obsidian wiki\", \"personal knowledge management\", \"ingest this paper/article/book\", \"build a research wiki\", \"compound knowledge\", \"Memex\", or whenever the user wants knowledge to accumulate across sessions instead of being re-derived by RAG on every query.",
+          "input": null
+        },
+        {
+          "name": "frontend-design",
+          "description": "(frontend-design) Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+          "input": null
+        },
+        {
+          "name": "brainstorming",
+          "description": "(superpowers) You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
+          "input": null
+        },
+        {
+          "name": "dispatching-parallel-agents",
+          "description": "(superpowers) Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+          "input": null
+        },
+        {
+          "name": "executing-plans",
+          "description": "(superpowers) Use when you have a written implementation plan to execute in a separate session with review checkpoints",
+          "input": null
+        },
+        {
+          "name": "finishing-a-development-branch",
+          "description": "(superpowers) Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured options for merge, PR, or cleanup",
+          "input": null
+        },
+        {
+          "name": "receiving-code-review",
+          "description": "(superpowers) Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+          "input": null
+        },
+        {
+          "name": "requesting-code-review",
+          "description": "(superpowers) Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+          "input": null
+        },
+        {
+          "name": "subagent-driven-development",
+          "description": "(superpowers) Use when executing implementation plans with independent tasks in the current session",
+          "input": null
+        },
+        {
+          "name": "systematic-debugging",
+          "description": "(superpowers) Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+          "input": null
+        },
+        {
+          "name": "test-driven-development",
+          "description": "(superpowers) Use when implementing any feature or bugfix, before writing implementation code",
+          "input": null
+        },
+        {
+          "name": "using-git-worktrees",
+          "description": "(superpowers) Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+          "input": null
+        },
+        {
+          "name": "using-superpowers",
+          "description": "(superpowers) Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+          "input": null
+        },
+        {
+          "name": "verification-before-completion",
+          "description": "(superpowers) Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+          "input": null
+        },
+        {
+          "name": "writing-plans",
+          "description": "(superpowers) Use when you have a spec or requirements for a multi-step task, before touching code",
+          "input": null
+        },
+        {
+          "name": "writing-skills",
+          "description": "(superpowers) Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+          "input": null
+        },
+        {
+          "name": "a11y-debugging",
+          "description": "(chrome-devtools-mcp) Uses Chrome DevTools MCP for accessibility (a11y) debugging and auditing based on web.dev guidelines. Use when testing semantic HTML, ARIA labels, focus states, keyboard navigation, tap targets, and color contrast.",
+          "input": null
+        },
+        {
+          "name": "chrome-devtools",
+          "description": "(chrome-devtools-mcp) Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration).",
+          "input": null
+        },
+        {
+          "name": "chrome-devtools-cli",
+          "description": "(chrome-devtools-mcp) Use this skill to write shell scripts or run shell commands to automate tasks in the browser or otherwise use Chrome DevTools via CLI.",
+          "input": null
+        },
+        {
+          "name": "debug-optimize-lcp",
+          "description": "(chrome-devtools-mcp) Guides debugging and optimizing Largest Contentful Paint (LCP) using Chrome DevTools MCP tools. Use this skill whenever the user asks about LCP performance, slow page loads, Core Web Vitals optimization, or wants to understand why their page's main content takes too long to appear. Also use when the user mentions \"largest contentful paint\", \"page load speed\", \"CWV\", or wants to improve how fast their hero image or main content renders.",
+          "input": null
+        },
+        {
+          "name": "memory-leak-debugging",
+          "description": "(chrome-devtools-mcp) Diagnoses and resolves memory leaks in JavaScript/Node.js applications. Use when a user reports high memory usage, OOM errors, or wants to analyze heapsnapshots or run memory leak detection tools like memlab.",
+          "input": null
+        },
+        {
+          "name": "troubleshooting",
+          "description": "(chrome-devtools-mcp) Uses Chrome DevTools MCP and documentation to troubleshoot connection and target issues. Trigger this skill when list_pages, new_page, or navigate_page fail, or when the server initialization fails.",
+          "input": null
+        },
+        {
+          "name": "update-config",
+          "description": "Use this skill to configure the kscc harness via settings.json. Automated behaviors (\"from now on when X\", \"each time X\", \"whenever X\", \"before/after X\") require hooks configured in settings.json - the harness executes these, not Kscc, so memory/preferences cannot fulfill them. Also use for: permissions (\"allow X\", \"add permission\", \"move permission to\"), env vars (\"set X=Y\"), hook troubleshooting, or any changes to settings.json/settings.local.json files. Examples: \"allow npm commands\", \"add bq permission to global settings\", \"move permission to user settings\", \"set DEBUG=true\", \"when kscc stops show X\". For simple settings like theme/model, suggest the /config command.",
+          "input": null
+        },
+        {
+          "name": "verify",
+          "description": "Verify that a code change actually does what it's supposed to by exercising it end-to-end and observing behavior — drive the affected flow, not just tests or typecheck. Run before committing nontrivial changes; bootstraps this repo's project verify skill if none exists yet. Don't invoke it on a diff that only touches tests, docs, or other code with no runtime surface to drive (a change to product source always has one) — there's nothing to observe.",
+          "input": null
+        },
+        {
+          "name": "debug",
+          "description": "Enable debug logging for this session and help diagnose issues",
+          "input": {
+            "hint": "[issue description]"
+          }
+        },
+        {
+          "name": "code-review",
+          "description": "Review the current diff for correctness bugs and reuse/simplification/efficiency cleanups at the given effort level (low/medium: fewer, high-confidence findings; high→max: broader coverage, may include uncertain findings). Pass --comment to post findings as inline PR comments, or --fix to apply the findings to the working tree after the review.",
+          "input": {
+            "hint": "[low|medium|high|xhigh|max] [--fix] [--comment] [<target>]"
+          }
+        },
+        {
+          "name": "simplify",
+          "description": "Review the changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — it does not hunt for bugs; use /code-review for that.",
+          "input": {
+            "hint": "[<target>]"
+          }
+        },
+        {
+          "name": "batch",
+          "description": "Research and plan a large-scale change, then execute it in parallel across 5–30 isolated worktree agents that each open a PR.",
+          "input": {
+            "hint": "<instruction>"
+          }
+        },
+        {
+          "name": "fewer-permission-prompts",
+          "description": "Scan your transcripts for common read-only Bash and MCP tool calls, then add a prioritized allowlist to project .kscc/settings.json to reduce permission prompts.",
+          "input": null
+        },
+        {
+          "name": "doctor",
+          "description": "Health-check the user's kscc setup and fix issues: diagnose installation health — what the `kscc doctor` terminal diagnostics cover — from local data (duplicate or leftover installs, PATH, unparseable settings files, broken or colliding agent definitions); find unused skills, MCP servers, and plugins versus their context cost and disable dead weight; deduplicate local AGENTS.md files against checked-in ones; trim checked-in AGENTS.md files by cutting content a session could derive from the codebase (directory layouts, tech-stack lists, architecture overviews) while keeping gotchas, rationale, and non-standard conventions; migrate always-loaded AGENTS.md guidance into lazy skills and nested AGENTS.md files; flag slow hooks and context-heavy extensions; check the installed version is current; make auto mode the default permission mode; and pre-approve frequently denied read-only commands. Use when the user asks for a doctor run, checkup, audit, tune-up, or cleanup of their kscc setup or configuration.",
+          "input": null
+        },
+        {
+          "name": "loop",
+          "description": "Run a prompt or slash command on a recurring interval (e.g. /loop 5m /foo, defaults to 10m)",
+          "input": {
+            "hint": "[interval] <prompt>"
+          }
+        },
+        {
+          "name": "run",
+          "description": "Launch and drive this project's app to see a change working. Use when asked to run, start, or screenshot the app, or to confirm a change works in the real app (not just tests). First looks for a project skill that already covers launching the app; otherwise falls back to built-in patterns per project type (CLI, server, TUI, Electron, browser-driven, library).",
+          "input": null
+        },
+        {
+          "name": "run-skill-generator",
+          "description": "Author or improve the run-<unit> skill — a per-project skill that tells agents how to build, launch, and drive this project's app. Use when the user asks to set up the project, get it running, write run instructions, or verify build/run steps work from a clean environment.",
+          "input": null
+        },
+        {
+          "name": "agents",
+          "description": "(removed) Ask Kscc to create/manage subagents, or edit .kscc/agents/",
+          "input": null
+        },
+        {
+          "name": "clear",
+          "description": "Start a new session with empty context; previous session stays on disk (resumable with /resume)",
+          "input": {
+            "hint": "[name]"
+          }
+        },
+        {
+          "name": "color",
+          "description": "Set the prompt bar color for this session",
+          "input": {
+            "hint": "[red|blue|green|yellow|purple|orange|pink|cyan|default]"
+          }
+        },
+        {
+          "name": "compact",
+          "description": "Free up context by summarizing the conversation so far",
+          "input": {
+            "hint": "<optional custom summarization instructions>"
+          }
+        },
+        {
+          "name": "config",
+          "description": "Set a setting by key",
+          "input": {
+            "hint": "key=value"
+          }
+        },
+        {
+          "name": "context",
+          "description": "Show current context usage",
+          "input": null
+        },
+        {
+          "name": "effort",
+          "description": "Set effort level for model usage",
+          "input": {
+            "hint": "<low|medium|high|xhigh|max|ultracode|auto>"
+          }
+        },
+        {
+          "name": "fast",
+          "description": "Toggle fast mode (Op 4.8)",
+          "input": {
+            "hint": "[on|off]"
+          }
+        },
+        {
+          "name": "heapdump",
+          "description": "Dump the JS heap to ~/Desktop",
+          "input": null
+        },
+        {
+          "name": "init",
+          "description": "Initialize a new AGENTS.md file with codebase documentation",
+          "input": null
+        },
+        {
+          "name": "model",
+          "description": "Set the AI model for kscc",
+          "input": null
+        },
+        {
+          "name": "__remote-workflow",
+          "description": "Run the workflow script delivered in this session environment (server-launched sessions only)",
+          "input": null
+        },
+        {
+          "name": "reload-skills",
+          "description": "Pick up skills added or changed on disk during this session",
+          "input": null
+        },
+        {
+          "name": "rename",
+          "description": "Rename the current conversation",
+          "input": {
+            "hint": "[name]"
+          }
+        },
+        {
+          "name": "review",
+          "description": "Review a GitHub pull request; for your working diff use /code-review",
+          "input": {
+            "hint": "[pr number]"
+          }
+        },
+        {
+          "name": "security-review",
+          "description": "Complete a security review of the pending changes on the current branch",
+          "input": null
+        },
+        {
+          "name": "usage",
+          "description": "Show session cost, plan usage, and what's contributing to your limits",
+          "input": null
+        },
+        {
+          "name": "insights",
+          "description": "Generate a report analyzing your kscc sessions",
+          "input": null
+        },
+        {
+          "name": "recap",
+          "description": "Generate a one-line session recap now",
+          "input": null
+        },
+        {
+          "name": "goal",
+          "description": "Set a goal — keep working until the condition is met",
+          "input": null
+        },
+        {
+          "name": "migrate-data",
+          "description": "强制迁移上游 CLI 数据到 kscc（覆盖已存在条目）",
+          "input": null
+        },
+        {
+          "name": "fix-entrypoint",
+          "description": "修复旧插件会话的 entrypoint（sdk-* → kscc-vscode），使其在历史列表可见；传 reset 还原最新备份",
+          "input": null
+        },
+        {
+          "name": "env-config-dir",
+          "description": "设置 VSCode 扩展历史目录环境变量为 ~/.kscc，使插件读到 kscc 会话历史；传 reset 删除",
+          "input": null
+        },
+        {
+          "name": "design",
+          "description": "Grant or revoke Kscc agent access to your Design projects",
+          "input": {
+            "hint": "consent | revoke"
+          }
+        },
+        {
+          "name": "design-consent",
+          "description": "Grant Kscc agent access to your Design projects",
+          "input": null
+        },
+        {
+          "name": "design-revoke",
+          "description": "Revoke Kscc agent access to your Design projects",
+          "input": null
+        },
+        {
+          "name": "team-onboarding",
+          "description": "Help teammates ramp on kscc with a guide from your usage",
+          "input": null
+        },
+        {
+          "name": "mcp",
+          "description": "Show the MCP servers and their status, or reconnect, enable, or disable a server",
+          "input": {
+            "hint": "[reconnect|enable|disable [<server>|all]]"
+          }
+        },
+        {
+          "name": "remote-control",
+          "description": "Continue this session from claude.ai/code or the Claude mobile app; `off` disconnects",
+          "input": {
+            "hint": "[session name | off]"
+          }
+        },
+        {
+          "name": "plugin",
+          "description": "Manage Claude Code plugins and marketplaces",
+          "input": {
+            "hint": "[install|uninstall|enable|disable|update|list|marketplace …] …"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "session_info_update",
+      "title": "调用 render_demo 工具并报告输出",
+      "updatedAt": "2026-12-21T04:03:08.807Z"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "usage_update",
+      "used": 0,
+      "size": 512000,
+      "_meta": {
+        "_claude/model": "kscc"
+      }
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "_meta": {
+        "claudeCode": {
+          "toolName": "mcp__mock-app__render_demo"
+        }
+      },
+      "toolCallId": "call_5e3da81db2564b1b9ff7e437",
+      "sessionUpdate": "tool_call",
+      "name": "mcp__mock-app__render_demo",
+      "rawInput": {},
+      "status": "pending",
+      "title": "mock-app: render_demo",
+      "kind": "other",
+      "content": []
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "usage_update",
+      "used": 88644,
+      "size": 512000,
+      "_meta": {
+        "_claude/model": "kscc"
+      }
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "_meta": {
+        "claudeCode": {
+          "toolResponse": "{\"ok\":true}",
+          "toolName": "mcp__mock-app__render_demo"
+        }
+      },
+      "toolCallId": "call_5e3da81db2564b1b9ff7e437",
+      "sessionUpdate": "tool_call_update"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "_meta": {
+        "claudeCode": {
+          "toolName": "mcp__mock-app__render_demo"
+        }
+      },
+      "toolCallId": "call_5e3da81db2564b1b9ff7e437",
+      "sessionUpdate": "tool_call_update",
+      "status": "completed",
+      "rawOutput": "{\"ok\":true}",
+      "content": [
+        {
+          "type": "content",
+          "content": {
+            "type": "text",
+            "text": "{\"ok\":true}"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "usage_update",
+      "used": 0,
+      "size": 512000,
+      "_meta": {
+        "_claude/model": "kscc"
+      }
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_thought_chunk",
+      "content": {
+        "type": "text",
+        "text": "The"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_thought_chunk",
+      "content": {
+        "type": "text",
+        "text": " tool returned {\"ok\":true"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_thought_chunk",
+      "content": {
+        "type": "text",
+        "text": "}. Report it."
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "已"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "调用 `mock-app` M"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "CP 服务器的 `render_d"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "emo` 工具（"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "参数为空 `"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "{}`），返回结果"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "：\n\n```json\n{\"ok"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "\": true"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "agent_message_chunk",
+      "content": {
+        "type": "text",
+        "text": "}\n```"
+      },
+      "messageId": "a0fea68a-c503-4c9e-a85e-bc8a30b9e028"
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "usage_update",
+      "used": 88708,
+      "size": 512000,
+      "_meta": {
+        "_claude/model": "kscc"
+      }
+    }
+  },
+  {
+    "sessionId": "62b0e7bb-bab1-4ec2-a477-a387ddf48604",
+    "update": {
+      "sessionUpdate": "usage_update",
+      "used": 88708,
+      "size": 512000,
+      "cost": {
+        "amount": 0.491087,
+        "currency": "USD"
+      },
+      "_meta": {
+        "_claude/origin": {
+          "kind": "human"
+        },
+        "_claude/model": "kscc"
+      }
+    }
+  }
+]

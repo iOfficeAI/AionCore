@@ -37,6 +37,7 @@ impl ISettingsRepository for SqliteSettingsRepository {
         command_queue_enabled: bool,
         save_upload_to_workspace: bool,
         cross_session_message_enabled: bool,
+        mcp_apps_enabled: bool,
     ) -> Result<SystemSettings, DbError> {
         let now = aionui_common::now_ms();
 
@@ -44,8 +45,8 @@ impl ISettingsRepository for SqliteSettingsRepository {
             "INSERT INTO system_settings \
                 (user_id, language, notification_enabled, cron_notification_enabled, \
                  command_queue_enabled, save_upload_to_workspace, \
-                 cross_session_message_enabled, updated_at) \
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?) \
+                 cross_session_message_enabled, mcp_apps_enabled, updated_at) \
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) \
              ON CONFLICT(user_id) DO UPDATE SET \
                 language = excluded.language, \
                 notification_enabled = excluded.notification_enabled, \
@@ -53,6 +54,7 @@ impl ISettingsRepository for SqliteSettingsRepository {
                 command_queue_enabled = excluded.command_queue_enabled, \
                 save_upload_to_workspace = excluded.save_upload_to_workspace, \
                 cross_session_message_enabled = excluded.cross_session_message_enabled, \
+                mcp_apps_enabled = excluded.mcp_apps_enabled, \
                 updated_at = excluded.updated_at",
         )
         .bind(user_id)
@@ -62,6 +64,7 @@ impl ISettingsRepository for SqliteSettingsRepository {
         .bind(command_queue_enabled)
         .bind(save_upload_to_workspace)
         .bind(cross_session_message_enabled)
+        .bind(mcp_apps_enabled)
         .bind(now)
         .execute(&self.pool)
         .await?;
@@ -74,6 +77,7 @@ impl ISettingsRepository for SqliteSettingsRepository {
             command_queue_enabled,
             save_upload_to_workspace,
             cross_session_message_enabled,
+            mcp_apps_enabled,
             updated_at: now,
         })
     }
@@ -112,7 +116,7 @@ mod tests {
     async fn upsert_creates_settings() {
         let (repo, _db) = setup().await;
         let s = repo
-            .upsert_settings(USER_A, "zh-CN", false, true, true, false, true)
+            .upsert_settings(USER_A, "zh-CN", false, true, true, false, true, true)
             .await
             .unwrap();
 
@@ -128,7 +132,7 @@ mod tests {
     #[tokio::test]
     async fn upsert_then_get_returns_same() {
         let (repo, _db) = setup().await;
-        repo.upsert_settings(USER_A, "en-US", true, false, false, true, true)
+        repo.upsert_settings(USER_A, "en-US", true, false, false, true, true, true)
             .await
             .unwrap();
 
@@ -143,11 +147,11 @@ mod tests {
     #[tokio::test]
     async fn upsert_overwrites_existing() {
         let (repo, _db) = setup().await;
-        repo.upsert_settings(USER_A, "en-US", true, false, false, false, true)
+        repo.upsert_settings(USER_A, "en-US", true, false, false, false, true, true)
             .await
             .unwrap();
         let s = repo
-            .upsert_settings(USER_A, "ja-JP", false, true, true, true, true)
+            .upsert_settings(USER_A, "ja-JP", false, true, true, true, true, true)
             .await
             .unwrap();
 
@@ -165,10 +169,10 @@ mod tests {
     #[tokio::test]
     async fn settings_are_scoped_by_user() {
         let (repo, _db) = setup().await;
-        repo.upsert_settings(USER_A, "en-US", true, false, false, false, true)
+        repo.upsert_settings(USER_A, "en-US", true, false, false, false, true, true)
             .await
             .unwrap();
-        repo.upsert_settings(USER_B, "zh-CN", false, true, true, true, true)
+        repo.upsert_settings(USER_B, "zh-CN", false, true, true, true, true, true)
             .await
             .unwrap();
 
@@ -183,11 +187,21 @@ mod tests {
     #[tokio::test]
     async fn cross_session_flag_round_trips() {
         let (repo, _db) = setup().await;
-        repo.upsert_settings(USER_A, "en-US", true, false, false, false, false)
+        repo.upsert_settings(USER_A, "en-US", true, false, false, false, false, false)
             .await
             .unwrap();
         let fetched = repo.get_settings(USER_A).await.unwrap().unwrap();
         assert!(!fetched.cross_session_message_enabled);
+    }
+
+    #[tokio::test]
+    async fn mcp_apps_flag_round_trips() {
+        let (repo, _db) = setup().await;
+        repo.upsert_settings(USER_A, "en-US", true, false, false, false, true, false)
+            .await
+            .unwrap();
+        let fetched = repo.get_settings(USER_A).await.unwrap().unwrap();
+        assert!(!fetched.mcp_apps_enabled);
     }
 
     /// Migration 040 is `NOT NULL DEFAULT 1`, so a row written by pre-040 code
@@ -210,5 +224,7 @@ mod tests {
 
         let fetched = repo.get_settings(USER_B).await.unwrap().unwrap();
         assert!(fetched.cross_session_message_enabled);
+        // Migration 045 is also `NOT NULL DEFAULT 1`.
+        assert!(fetched.mcp_apps_enabled);
     }
 }

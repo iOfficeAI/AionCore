@@ -59,6 +59,39 @@ pub struct AcpToolCallUpdateData {
     pub content: Option<Vec<AcpToolCallContentItem>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub locations: Option<Vec<AcpToolCallLocationItem>>,
+    /// Set when this tool call is backed by an MCP App view.
+    ///
+    /// Skipped when `None` (merge-patch semantics: later update frames
+    /// legitimately repeat the call without it, and a null would DELETE the
+    /// stored attribution).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ui: Option<McpAppRef>,
+}
+
+/// A tool call that renders an MCP App view.
+///
+/// The adapters used by P1 drop MCP tool `_meta`, so `resource_uri` is often
+/// absent; the renderer then resolves the app from the catalog by
+/// `server_name` + `tool_name`.  Tool names arrive in Claude's MCP convention
+/// `mcp__<server>__<tool>` (see
+/// `crates/aionui-mcp/tests/fixtures/mcp_apps/README.md`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct McpAppRef {
+    /// MCP server name parsed from `mcp__<server>__<tool>`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub server_name: Option<String>,
+    /// MCP tool name (the `<tool>` part).
+    pub tool_name: String,
+    /// `ui://` resource advertised through `_meta.ui`; `None` when the
+    /// adapter dropped it.
+    #[serde(rename = "resourceUri", default, skip_serializing_if = "Option::is_none")]
+    pub resource_uri: Option<String>,
+    /// Display title the MCP server gave the tool, when available.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// Raw `_meta` object, preserved verbatim for the view.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meta: Option<Value>,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
@@ -96,6 +129,29 @@ pub enum AcpToolCallContentItem {
         #[serde(skip_serializing_if = "Option::is_none")]
         old_text: Option<String>,
         new_text: String,
+    },
+    /// A reference to a resource the agent can read (e.g. an MCP App view).
+    ResourceLink {
+        uri: String,
+        name: String,
+        #[serde(rename = "mimeType", skip_serializing_if = "Option::is_none")]
+        mime_type: Option<String>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        description: Option<String>,
+        #[serde(rename = "_meta", skip_serializing_if = "Option::is_none")]
+        meta: Option<Value>,
+    },
+    /// Resource contents embedded directly in the tool result.
+    Resource {
+        uri: String,
+        #[serde(rename = "mimeType", skip_serializing_if = "Option::is_none")]
+        mime_type: Option<String>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        text: Option<String>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        blob: Option<String>,
+        #[serde(rename = "_meta", skip_serializing_if = "Option::is_none")]
+        meta: Option<Value>,
     },
 }
 

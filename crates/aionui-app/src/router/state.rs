@@ -680,12 +680,26 @@ pub fn build_mcp_state(services: &AppServices) -> McpRouterState {
         aionui_db::SqliteOAuthTokenRepository::new(services.database.pool().clone()),
     );
     let http_client = reqwest::Client::new();
+    let config_service = McpConfigService::new(repo.clone());
+    let settings_repo: Arc<dyn aionui_db::ISettingsRepository> = Arc::new(aionui_db::SqliteSettingsRepository::new(
+        services.database.pool().clone(),
+    ));
+    // Shared by the OAuth routes and the MCP Apps host so a 401-driven token
+    // refresh is serialized with the interactive login flow.
+    let oauth_service = aionui_mcp::McpOAuthService::new(oauth_token_repo, http_client.clone());
 
     McpRouterState {
-        config_service: McpConfigService::new(repo.clone()),
+        config_service: config_service.clone(),
         sync_service: McpSyncService::new(repo, adapters),
         connection_test_service: McpConnectionTestService::new(http_client.clone(), services.event_bus.clone()),
-        oauth_service: aionui_mcp::McpOAuthService::new(oauth_token_repo, http_client),
+        oauth_service: oauth_service.clone(),
+        apps_host: aionui_mcp::McpAppsHost::new(
+            config_service,
+            settings_repo,
+            oauth_service,
+            services.event_bus.clone(),
+            http_client,
+        ),
     }
 }
 
